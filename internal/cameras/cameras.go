@@ -264,7 +264,7 @@ func (s *Service) TestCamera(raw map[string]any) (PreviewResponse, error) {
 	// one slow camera does not block previews, renames, deletes, or other tests.
 	resolved, err := s.resolve(v)
 	if err != nil {
-		return PreviewResponse{}, errf(502, err.Error())
+		return PreviewResponse{}, errf(422, err.Error())
 	}
 	name := randomPreviewName()
 	s.mu.Lock()
@@ -334,7 +334,7 @@ func (s *Service) AddCamera(raw map[string]any) (AddResponse, error) {
 	}
 	streams, _, err := s.cfg.Streams()
 	if err != nil {
-		return AddResponse{}, errf(502, "Konfigurasi kamera tidak bisa dibaca.")
+		return AddResponse{}, errf(500, "Konfigurasi kamera tidak bisa dibaca.")
 	}
 	if _, exists := streams[v.Name]; exists {
 		return AddResponse{}, errf(409, "Nama kamera sudah dipakai.")
@@ -354,7 +354,7 @@ func (s *Service) AddCamera(raw map[string]any) (AddResponse, error) {
 	if resolved.URL == "" {
 		resolved, err = s.resolve(v)
 		if err != nil {
-			return AddResponse{}, errf(502, err.Error())
+			return AddResponse{}, errf(422, err.Error())
 		}
 	}
 	subURL := ""
@@ -372,13 +372,13 @@ func (s *Service) AddCamera(raw map[string]any) (AddResponse, error) {
 	defer s.mu.Unlock()
 	latest, _, err := s.cfg.Streams()
 	if err != nil {
-		return AddResponse{}, errf(502, "Konfigurasi kamera tidak bisa dibaca.")
+		return AddResponse{}, errf(500, "Konfigurasi kamera tidak bisa dibaca.")
 	}
 	if _, exists := latest[v.Name]; exists {
 		return AddResponse{}, errf(409, "Nama kamera sudah dipakai.")
 	}
 	if err := s.cfg.PutStream(v.Name, resolved.URL); err != nil {
-		return AddResponse{}, errf(502, "Gagal menyimpan kamera.")
+		return AddResponse{}, errf(500, "Gagal menyimpan kamera.")
 	}
 	if previewName != "" {
 		delete(s.previews, previewName)
@@ -513,7 +513,7 @@ func (s *Service) RenameCamera(raw map[string]any) (map[string]any, error) {
 	if oldName != newName {
 		streams, _, err := s.cfg.Streams()
 		if err != nil {
-			return nil, errf(502, "Konfigurasi kamera tidak bisa dibaca.")
+			return nil, errf(500, "Konfigurasi kamera tidak bisa dibaca.")
 		}
 		if _, exists := streams[oldName]; !exists {
 			return nil, errf(404, "Kamera tidak ditemukan.")
@@ -535,7 +535,7 @@ func (s *Service) RenameCamera(raw map[string]any) (map[string]any, error) {
 			sub = derived
 		}
 		if err := s.cfg.PutStream(newName, sources[0]); err != nil {
-			return nil, errf(502, "Gagal mengubah kamera.")
+			return nil, errf(500, "Gagal mengubah kamera.")
 		}
 		if sub != "" {
 			_ = s.cfg.PutStream(newName+"_sub", sub)
@@ -594,7 +594,7 @@ func (s *Service) DeleteCamera(name string) error {
 	defer s.mu.Unlock()
 	_ = s.cfg.DeleteStream(name + "_sub")
 	if err := s.cfg.DeleteStream(name); err != nil {
-		return errf(502, "Konfigurasi kamera tidak bisa diubah.")
+		return errf(500, "Konfigurasi kamera tidak bisa diubah.")
 	}
 	meta := s.st.ReadMeta()
 	delete(meta, name)
