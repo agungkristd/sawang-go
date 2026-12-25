@@ -1,0 +1,92 @@
+package recordings
+
+import (
+	"os"
+	"path/filepath"
+	"testing"
+	"time"
+
+	"sawang/internal/store"
+)
+
+func testStore(t *testing.T) (*store.Store, string) {
+	t.Helper()
+	base := filepath.Join("..", "..", ".cache", "testtmp")
+	if err := os.MkdirAll(base, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	dir, err := os.MkdirTemp(base, "rec-*")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.RemoveAll(dir) })
+	abs, err := filepath.Abs(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	st, err := store.Open(abs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = st.Close() })
+	return st, abs
+}
+
+func TestSettingsListAndFile(t *testing.T) {
+	st, dir := testStore(t)
+	svc := New(st)
+	recDir := filepath.Join(dir, "rec")
+	if _, err := svc.UpdateSettings(map[string]any{"dir": recDir, "maxDays": 7.0, "maxGB": 30.0, "segmentMinutes": 0.0}); err == nil || err.Error() != "Durasi rekaman harus 1–15 menit." {
+		t.Fatalf("bad segment = %v", err)
+	}
+	got, err := svc.UpdateSettings(map[string]any{
+		"dir": recDir, "maxDays": 7.0, "maxGB": 30.0, "segmentMinutes": 5.0, "cameras": []any{"teras"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Dir != recDir || got.SegmentMinutes != 5 || len(got.Cameras) != 1 || got.Cameras[0] != "teras" {
+		t.Fatalf("settings = %+v", got)
+	}
+	if s := svc.Settings(); s.SegmentMinutes != 5 {
+		t.Fatalf("persisted = %+v", s)
+	}
+	day := time.Date(2026, 12, 25, 12, 0, 0, 0, time.Local)
+	from := day.UnixMilli()
+	if err := os.MkdirAll(filepath.Join(recDir, "2026-12-25"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	filePath := filepath.Join("2026-12-25", "teras.mp4")
+	if err := os.WriteFile(filepath.Join(recDir, filePath), []byte("0123456789"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := st.InsertSegment(store.SegmentInput{
+		Camera: "teras", Dir: recDir, Path: filePath, StartedAt: from, EndedAt: from + 60000, Bytes: 10,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	res, err := svc.List("teras", "2026-12-25")
+	if err != nil {
+		t.Fatal(err)
+	}
+	segs := res["segments"].([]SegmentDTO)
+	if len(segs) != 1 || segs[0].Camera != "teras" {
+		t.Fatalf("segments = %+v", segs)
+	}
+	if _, err := svc.List("", "25-12-2026"); err == nil {
+		t.Fatal("bad date accepted")
+	}
+	row, abs, err := svc.ResolveFile(segs[0].ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if abs != filepath.Join(recDir, filePath) {
+		t.Fatalf("abs = %q", abs)
+	}
+	if name := DownloadName(row); name != "teras-2026-12-25-12-00-00.mp4" {
+		t.Fatalf("download name = %q", name)
+	}
+	if _, _, err := svc.ResolveFile(9999); err == nil || err.Error() != "Rekaman tidak ditemukan." {
+		t.Fatalf("missing = %v", err)
+	}
+}

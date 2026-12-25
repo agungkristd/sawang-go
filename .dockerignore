@@ -1,0 +1,11 @@
+.git
+.cache
+.toolchain
+tmp
+dist
+sawang-data
+cctv-data
+*.log
+Dockerfile
+docker-compose.yml
+.dockerignore

@@ -1,0 +1,15 @@
+services:
+  sawang:
+    build: .
+    image: sawang-go:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      SAWANG_DATA_DIR: /data
+    volumes:
+      - sawang-data:/data
+
+volumes:
+  sawang-data:

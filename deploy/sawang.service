@@ -1,0 +1,23 @@
+[Unit]
+Description=Sawang CCTV server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=sawang
+Group=sawang
+WorkingDirectory=/opt/sawang
+Environment=PORT=8080
+Environment=SAWANG_DATA_DIR=/var/lib/sawang
+ExecStart=/opt/sawang/sawang
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/sawang
+
+[Install]
+WantedBy=multi-user.target

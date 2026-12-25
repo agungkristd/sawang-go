@@ -1,0 +1,124 @@
+// Package recordings ports settings validation, date listing and MP4 file lookup.
+package recordings
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strings"
+	"time"
+
+	"sawang/internal/config"
+	"sawang/internal/domain"
+	"sawang/internal/store"
+)
+
+type Error struct {
+	Status  int
+	Message string
+}
+
+func (e *Error) Error() string { return e.Message }
+
+type Service struct {
+	st *store.Store
+}
+
+func New(st *store.Store) *Service { return &Service{st: st} }
+
+func (s *Service) Settings() domain.RecordingSettings { return s.st.GetSettings() }
+
+func (s *Service) UpdateSettings(raw any) (domain.RecordingSettings, error) {
+	cur := s.st.GetSettings()
+	next, err := domain.ValidateSettings(raw, cur)
+	if err != nil {
+		return cur, &Error{400, err.Error()}
+	}
+	if err := os.MkdirAll(next.Dir, 0o755); err != nil {
+		return cur, &Error{400, "Folder tidak bisa ditulis."}
+	}
+	probe := filepath.Join(next.Dir, ".sawang-write-test")
+	if err := os.WriteFile(probe, nil, 0o644); err != nil {
+		return cur, &Error{400, "Folder tidak bisa ditulis."}
+	}
+	_ = os.Remove(probe)
+	if err := s.st.SaveSettings(next); err != nil {
+		return cur, &Error{500, "Gagal menyimpan pengaturan."}
+	}
+	return next, nil
+}
+
+type SegmentDTO struct {
+	ID        int64  `json:"id"`
+	Camera    string `json:"camera"`
+	StartedAt int64  `json:"startedAt"`
+	EndedAt   int64  `json:"endedAt"`
+	Bytes     int64  `json:"bytes"`
+}
+
+var dateRE = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
+
+func (s *Service) List(camera, date string) (map[string]any, error) {
+	if !dateRE.MatchString(date) {
+		return nil, &Error{400, "Tanggal tidak valid."}
+	}
+	t, err := time.ParseInLocation("2006-01-02", date, time.Local)
+	if err != nil {
+		return nil, &Error{400, "Tanggal tidak valid."}
+	}
+	if camera != "" && !config.NameRE.MatchString(camera) {
+		return nil, &Error{400, "Nama kamera tidak valid."}
+	}
+	from := t.UnixMilli()
+	rows, err := s.st.ListSegments(camera, from, from+86_400_000)
+	if err != nil {
+		return nil, &Error{500, "Gagal memuat rekaman."}
+	}
+	segments := make([]SegmentDTO, 0, len(rows))
+	for _, r := range rows {
+		segments = append(segments, SegmentDTO{
+			ID: r.ID, Camera: r.Camera, StartedAt: r.StartedAt, EndedAt: r.EndedAt, Bytes: r.Bytes,
+		})
+	}
+	return map[string]any{"date": date, "segments": segments}, nil
+}
+
+// ResolveFile returns the absolute path for a recording row after path safety checks.
+func (s *Service) ResolveFile(id int64) (store.SegmentRow, string, error) {
+	if id <= 0 {
+		return store.SegmentRow{}, "", &Error{400, "ID rekaman tidak valid."}
+	}
+	row, err := s.st.GetSegment(id)
+	if err != nil {
+		return store.SegmentRow{}, "", &Error{500, "Gagal memuat rekaman."}
+	}
+	if row == nil {
+		return store.SegmentRow{}, "", &Error{404, "Rekaman tidak ditemukan."}
+	}
+	if !domain.IsSafeRelPath(row.Path) {
+		return store.SegmentRow{}, "", &Error{400, "Path rekaman tidak valid."}
+	}
+	root, err := filepath.Abs(row.Dir)
+	if err != nil {
+		return store.SegmentRow{}, "", &Error{400, "Path rekaman tidak valid."}
+	}
+	abs, err := filepath.Abs(filepath.Join(root, row.Path))
+	if err != nil || !strings.HasPrefix(abs, root+string(filepath.Separator)) {
+		return store.SegmentRow{}, "", &Error{400, "Path rekaman tidak valid."}
+	}
+	st, err := os.Stat(abs)
+	if err != nil || st.IsDir() {
+		return store.SegmentRow{}, "", &Error{404, "File rekaman tidak ada."}
+	}
+	return *row, abs, nil
+}
+
+// DownloadName builds the same filename as the TS recorder-service.
+func DownloadName(row store.SegmentRow) string {
+	d := time.UnixMilli(row.StartedAt)
+	p := func(n int) string { return fmt.Sprintf("%02d", n) }
+	date := fmt.Sprintf("%d-%s-%s", d.Year(), p(int(d.Month())), p(d.Day()))
+	clock := fmt.Sprintf("%s-%s-%s", p(d.Hour()), p(d.Minute()), p(d.Second()))
+	return fmt.Sprintf("%s-%s-%s.mp4", row.Camera, date, clock)
+}

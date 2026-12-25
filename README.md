@@ -1,0 +1,91 @@
+# Sawang Go
+
+Sawang is a self-hosted CCTV web server. This repository contains the Go backend with the built web assets embedded in the binary.
+
+## Build and run locally
+
+Use the project-local Go toolchain:
+
+```sh
+./scripts/go test ./...
+./scripts/go run ./cmd/sawang
+```
+
+The server listens on port `8080` by default. Open `http://localhost:8080`.
+
+Configuration is controlled with environment variables:
+
+- `PORT`: HTTP port, default `8080`.
+- `SAWANG_DATA_DIR`: data directory. By default Sawang uses `sawang-data` next to the executable.
+
+The data directory contains `go2rtc.yaml`, recordings, snapshots, and the local database. Camera stream sources are stored in the `streams:` section of `go2rtc.yaml` and can also be edited through the web UI.
+
+## Release binaries
+
+Build all release artifacts into `dist/` without Docker:
+
+```sh
+./scripts/build-release.sh
+```
+
+The script uses the project-local Go toolchain, disables CGO, embeds the web assets, and builds:
+
+- `sawang-linux-armv7`
+- `sawang-linux-arm64`
+- `sawang-linux-amd64`
+- `sawang-darwin-arm64`
+- `sawang-windows-amd64.exe`
+
+Copy the appropriate binary to the target host. No runtime Go installation is required.
+
+## Docker
+
+Build and run with Docker Compose:
+
+```sh
+docker compose up -d --build
+```
+
+Or without Compose:
+
+```sh
+docker build -t sawang-go .
+docker run -d --name sawang \
+  -p 8080:8080 \
+  -v sawang-data:/data \
+  sawang-go
+```
+
+The image is multi-stage, does not use Bun, runs as a non-root user, and stores data in `/data`. It includes CA certificates and a healthcheck against `GET /api/health`.
+
+## systemd deployment
+
+Example installation for a Linux host:
+
+```sh
+sudo useradd --system --home /var/lib/sawang --shell /usr/sbin/nologin sawang
+sudo mkdir -p /opt/sawang /var/lib/sawang
+sudo cp dist/sawang-linux-amd64 /opt/sawang/sawang
+sudo chmod 0755 /opt/sawang/sawang
+sudo chown -R sawang:sawang /var/lib/sawang
+sudo cp deploy/sawang.service /etc/systemd/system/sawang.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now sawang
+```
+
+Adjust the binary name for the target architecture. Edit `/etc/systemd/system/sawang.service` if a different port or data directory is needed. Check logs with:
+
+```sh
+journalctl -u sawang -f
+```
+
+## EZVIZ PTZ helper
+
+`scripts/adapters/ezviz.py` is included as an optional EZVIZ PTZ adapter. Python dependencies are intentionally not vendored. To use it, copy the adapter beside the deployed binary and install its dependencies in `/opt/sawang/.venv`, or set `SAWANG_PYTHON` to the Python executable:
+
+```sh
+sudo mkdir -p /opt/sawang/scripts/adapters
+sudo cp scripts/adapters/ezviz.py /opt/sawang/scripts/adapters/ezviz.py
+```
+
+Cameras that cannot use the adapter continue to use the ONVIF PTZ path when available.

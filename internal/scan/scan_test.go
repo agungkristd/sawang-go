@@ -1,0 +1,30 @@
+package scan
+
+import (
+	"slices"
+	"testing"
+)
+
+func TestParseDiscoveryResponse(t *testing.T) {
+	xml := `<s:Envelope><s:Body><d:ProbeMatches><d:ProbeMatch><d:XAddrs>http://192.168.110.169/onvif/device_service http://192.168.110.169:8899/onvif/device_service</d:XAddrs></d:ProbeMatch></d:ProbeMatches></s:Body></s:Envelope>`
+	d := ParseDiscoveryResponse(xml, "192.168.110.169")
+	if d == nil || d.IP != "192.168.110.169" || !d.Onvif || d.Xaddr != "http://192.168.110.169/onvif/device_service" {
+		t.Fatalf("parsed = %+v", d)
+	}
+	if ParseDiscoveryResponse("<xml/>", "1.2.3.4") != nil {
+		t.Fatal("missing XAddrs should return nil")
+	}
+}
+
+func TestSubnetHelpers(t *testing.T) {
+	hosts := SubnetHosts("192.168.110", []string{"192.168.110.7", "192.168.110.170"})
+	if len(hosts) != 252 {
+		t.Fatalf("hosts len = %d", len(hosts))
+	}
+	if slices.Contains(hosts, "192.168.110.7") || slices.Contains(hosts, "192.168.110.170") {
+		t.Fatal("own ip included")
+	}
+	if !IsCameraHost([]int{80, 554}) || IsCameraHost([]int{80, 443}) {
+		t.Fatal("IsCameraHost mismatch")
+	}
+}

@@ -1,0 +1,4 @@
+#!/bin/sh
+ROOT="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
+. "$ROOT/scripts/env.sh"
+exec "$GOROOT/bin/go" "$@"
