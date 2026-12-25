@@ -342,6 +342,7 @@ func (s *Server) serveHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		current, next := "", ""
+		reset := false
 		if m := asObject(body); m != nil {
 			if v, ok := m["current"].(string); ok {
 				current = v
@@ -349,8 +350,11 @@ func (s *Server) serveHTTP(w http.ResponseWriter, r *http.Request) {
 			if v, ok := m["password"].(string); ok {
 				next = v
 			}
+			if v, ok := m["reset"].(bool); ok {
+				reset = v
+			}
 		}
-		res := s.auth.ChangePassword(current, next)
+		res := s.auth.ChangePassword(current, next, reset)
 		if !res.OK {
 			writeError(w, res.Status, res.Error)
 			return

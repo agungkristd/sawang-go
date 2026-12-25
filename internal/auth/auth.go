@@ -95,14 +95,14 @@ type PasswordChange struct {
 	Error  string
 }
 
-func (s *Service) ChangePassword(current, next string) PasswordChange {
+func (s *Service) ChangePassword(current, next string, reset bool) PasswordChange {
 	if s.EnvPasswordSet() {
 		return PasswordChange{Status: 409, Error: "Kata sandi diatur lewat variabel lingkungan SAWANG_PASSWORD."}
 	}
 	if len(next) < 6 {
 		return PasswordChange{Status: 400, Error: "Kata sandi minimal 6 karakter."}
 	}
-	if s.HasPassword() {
+	if s.HasPassword() && !reset {
 		if current == "" {
 			return PasswordChange{Status: 400, Error: "Kata sandi saat ini belum diisi."}
 		}

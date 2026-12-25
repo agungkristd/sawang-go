@@ -131,23 +131,32 @@ func TestChangePasswordAndEnvPassword(t *testing.T) {
 	if svc.HasPassword() {
 		t.Fatal("fresh store has password")
 	}
-	if r := svc.ChangePassword("", "123"); r.OK || r.Status != 400 {
+	if r := svc.ChangePassword("", "123", false); r.OK || r.Status != 400 {
 		t.Fatalf("short password = %+v", r)
 	}
-	if r := svc.ChangePassword("", "rahasia1"); !r.OK {
+	if r := svc.ChangePassword("", "rahasia1", false); !r.OK {
 		t.Fatalf("create password = %+v", r)
 	}
 	if !svc.HasPassword() || !svc.VerifyPassword("rahasia1") {
 		t.Fatal("created password not usable")
 	}
-	if r := svc.ChangePassword("salah", "rahasia2"); r.OK || r.Status != 401 {
+	if r := svc.ChangePassword("salah", "rahasia2", false); r.OK || r.Status != 401 {
 		t.Fatalf("wrong current = %+v", r)
 	}
-	if r := svc.ChangePassword("rahasia1", "rahasia2"); !r.OK {
+	if r := svc.ChangePassword("", "rahasia2", false); r.OK || r.Status != 400 {
+		t.Fatalf("missing current without reset = %+v", r)
+	}
+	if r := svc.ChangePassword("rahasia1", "rahasia2", false); !r.OK {
 		t.Fatalf("change password = %+v", r)
 	}
 	if svc.VerifyPassword("rahasia1") || !svc.VerifyPassword("rahasia2") {
 		t.Fatal("password was not replaced")
+	}
+	if r := svc.ChangePassword("", "rahasia3", true); !r.OK {
+		t.Fatalf("reset password = %+v", r)
+	}
+	if svc.VerifyPassword("rahasia2") || !svc.VerifyPassword("rahasia3") {
+		t.Fatal("password was not replaced by reset")
 	}
 	env = "dari-env"
 	envSvc := NewWith(st, func(k string) string {
@@ -159,8 +168,11 @@ func TestChangePasswordAndEnvPassword(t *testing.T) {
 	if !envSvc.EnvPasswordSet() || !envSvc.VerifyPassword("dari-env") || envSvc.VerifyPassword("rahasia2") {
 		t.Fatal("env password verify mismatch")
 	}
-	if r := envSvc.ChangePassword("dari-env", "rahasia3"); r.OK || r.Status != 409 {
+	if r := envSvc.ChangePassword("dari-env", "rahasia3", false); r.OK || r.Status != 409 {
 		t.Fatalf("env change = %+v", r)
+	}
+	if r := envSvc.ChangePassword("", "rahasia3", true); r.OK || r.Status != 409 {
+		t.Fatalf("env reset = %+v", r)
 	}
 	if envSvc.CreatePassword("x") == nil {
 		t.Fatal("CreatePassword should fail when env password is set")
