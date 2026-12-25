@@ -866,7 +866,7 @@
     >
       <input
         value=${y}
-        placeholder="/Volumes/..."
+        placeholder="/recordings"
         autocomplete="off"
         spellcheck=${!1}
         aria-label="Path folder"

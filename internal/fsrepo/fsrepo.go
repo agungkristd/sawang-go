@@ -59,13 +59,13 @@ func homeDir() string {
 func ListDirs(input string) (Listing, error) {
 	target := strings.TrimSpace(input)
 	if target == "" {
-		if runtime.GOOS == "darwin" {
-			target = "/Volumes"
-			if _, err := os.Stat(target); err != nil {
-				target = "/"
+		// /recordings is the documented docker bind mount, /Volumes covers macOS dev.
+		target = "/"
+		for _, p := range []string{"/recordings", "/Volumes"} {
+			if st, err := os.Stat(p); err == nil && st.IsDir() {
+				target = p
+				break
 			}
-		} else {
-			target = homeDir()
 		}
 	}
 	if !strings.HasPrefix(target, "/") {
