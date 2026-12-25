@@ -145,46 +145,91 @@ func (s *Service) resolve(v domain.CameraForm) (Resolved, error) {
 		ptz := info.PTZ
 		return Resolved{URL: target, Brand: info.Brand, Model: info.Model, Xaddr: xaddr, Profile: info.Token, PTZ: &ptz}, nil
 	}
-	paths := config.Candidates
 	if v.Path != "" {
-		paths = []string{v.Path}
+		target := domain.RtspURL(v, v.Path)
+		if mapped, ok := s.probeMapped(target); ok {
+			if extra := s.detectOnvifMeta(v.IP, v.User, v.Pass); extra != nil {
+				extra.URL = target
+				return *extra, nil
+			}
+			return Resolved{URL: target}, nil
+		} else if strings.HasPrefix(mapped, "Nama pengguna atau kata sandi") {
+			return Resolved{}, errors.New(mapped)
+		}
+	}
+	// ONVIF first: resolving the exact stream URL avoids blind RTSP path guessing.
+	onvifMeta := s.detectOnvifMeta(v.IP, v.User, v.Pass)
+	if onvifMeta != nil {
+		target := domain.WithCreds(onvifMeta.URL, v.User, v.Pass)
+		if _, ok := s.probeMapped(target); ok {
+			r := *onvifMeta
+			r.URL = target
+			return r, nil
+		}
+	}
+	if v.Path != "" {
+		return Resolved{}, errors.New("path RTSP tidak ditemukan")
+	}
+	// Blind candidates are probed in parallel batches so worst-case resolution
+	// stays within tunnel-friendly request times.
+	const batchSize = 6
+	type probeResult struct {
+		url    string
+		ok     bool
+		errMsg string
 	}
 	lastError := "path RTSP tidak ditemukan"
-	for _, path := range paths {
-		target := domain.RtspURL(v, path)
-		mapped, ok := s.probeMapped(target)
-		if ok {
+	for start := 0; start < len(config.Candidates); start += batchSize {
+		end := start + batchSize
+		if end > len(config.Candidates) {
+			end = len(config.Candidates)
+		}
+		part := config.Candidates[start:end]
+		results := make([]probeResult, len(part))
+		var wg sync.WaitGroup
+		for j, p := range part {
+			wg.Add(1)
+			go func(j int, p string) {
+				defer wg.Done()
+				target := domain.RtspURL(v, p)
+				mapped, ok := s.probeMapped(target)
+				results[j] = probeResult{url: target, ok: ok, errMsg: mapped}
+			}(j, p)
+		}
+		wg.Wait()
+		authErr := ""
+		for _, r := range results {
+			if !r.ok && strings.HasPrefix(r.errMsg, "Nama pengguna atau kata sandi") {
+				authErr = r.errMsg
+				break
+			}
+		}
+		if authErr != "" {
+			return Resolved{}, errors.New(authErr)
+		}
+		hit := -1
+		for j := range results {
+			if results[j].ok {
+				hit = j
+				break
+			}
+		}
+		if hit >= 0 {
+			target := results[hit].url
+			if onvifMeta != nil {
+				r := *onvifMeta
+				r.URL = target
+				return r, nil
+			}
 			if extra := s.detectOnvifMeta(v.IP, v.User, v.Pass); extra != nil {
 				extra.URL = target
 				return *extra, nil
 			}
 			return Resolved{URL: target}, nil
 		}
-		lastError = mapped
-		if strings.HasPrefix(mapped, "Nama pengguna atau kata sandi") {
-			return Resolved{}, errors.New(mapped)
+		if n := len(results); n > 0 {
+			lastError = results[n-1].errMsg
 		}
-	}
-	for _, port := range []int{8899, 80} {
-		if !scan.TCPOpen(v.IP, port, 300*time.Millisecond) {
-			continue
-		}
-		xaddr := "http://" + v.IP
-		if port != 80 {
-			xaddr += fmt.Sprintf(":%d", port)
-		}
-		xaddr += "/onvif/device_service"
-		info, err := onvif.ResolveStream(xaddr, onvif.Creds{User: v.User, Pass: v.Pass})
-		if err != nil {
-			continue
-		}
-		target := domain.WithCreds(info.URL, v.User, v.Pass)
-		if mapped, ok := s.probeMapped(target); !ok {
-			lastError = mapped
-			continue
-		}
-		ptz := info.PTZ
-		return Resolved{URL: target, Brand: info.Brand, Model: info.Model, Xaddr: xaddr, Profile: info.Token, PTZ: &ptz}, nil
 	}
 	return Resolved{}, errors.New(lastError)
 }

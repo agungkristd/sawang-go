@@ -473,7 +473,7 @@
             ref=${te("name",ge)}
             name="name"
             required
-            pattern="[a-z0-9_-]{1,32}"
+            pattern="[a-z0-9_\-]{1,32}"
             placeholder="contoh: teras"
             autocomplete="off"
             class=${i.name?"invalid":null}
