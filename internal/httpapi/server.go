@@ -322,6 +322,11 @@ func (s *Server) serveHTTP(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, 200, map[string]any{"ok": true})
 		return
 	}
+	if (urlPath == "/api/branding" && r.Method == http.MethodGet) ||
+		(urlPath == "/api/branding/background" && (r.Method == http.MethodGet || r.Method == http.MethodHead)) {
+		s.handleBrandingPublic(w, r)
+		return
+	}
 	if tunnel && !s.authed(r) && strings.HasPrefix(urlPath, "/api/") {
 		writeError(w, 401, "Perlu masuk.")
 		return
@@ -560,6 +565,12 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request, urlPath string
 		default:
 			writeError(w, 405, "Metode tidak didukung.")
 		}
+	case urlPath == "/api/branding" || urlPath == "/api/branding/background":
+		if urlPath == "/api/branding/background" {
+			s.handleBrandingImageWrite(w, r)
+		} else {
+			s.handleBrandingWrite(w, r)
+		}
 	case urlPath == "/api/recordings/status" && r.Method == http.MethodGet:
 		writeJSON(w, 200, map[string]any{"settings": s.rec.Settings(), "cameras": s.recd.Status()})
 	case urlPath == "/api/recordings" && r.Method == http.MethodGet:
@@ -699,7 +710,7 @@ func (s *Server) serveStatic(w http.ResponseWriter, r *http.Request, urlPath str
 			host = r.Host
 		}
 		publicURL := strings.TrimRight(envOr("SAWANG_PUBLIC_URL", proto+"://"+host), "/")
-		html := strings.ReplaceAll(string(data), "__PUBLIC_URL__", publicURL)
+		html := s.renderIndexHTML(data, publicURL)
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
 		_, _ = io.WriteString(w, html)
@@ -730,10 +741,16 @@ func (s *Server) serveStatic(w http.ResponseWriter, r *http.Request, urlPath str
 		http.NotFound(w, r)
 		return
 	}
-	data, err := fs.ReadFile(s.assets, name)
-	if err != nil {
-		http.NotFound(w, r)
-		return
+	var data []byte
+	if name == "manifest.json" {
+		data = s.manifestJSON()
+	} else {
+		var err error
+		data, err = fs.ReadFile(s.assets, name)
+		if err != nil {
+			http.NotFound(w, r)
+			return
+		}
 	}
 	w.Header().Set("Content-Type", contentType)
 	switch {

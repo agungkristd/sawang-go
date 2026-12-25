@@ -1,4 +1,4 @@
-const CACHE = "sawang-shell-v6";
+const CACHE = "sawang-shell-v7";
 const SHELL = ["/", "/app.css?v=2", "/app.js?v=2", "/manifest.json", "/icons/icon-192.png?v=3", "/icons/icon-512.png?v=3", "/icons/apple-touch-icon.png?v=3"];
 
 self.addEventListener("install", (event) => {
@@ -38,7 +38,7 @@ self.addEventListener("fetch", (event) => {
     );
     return;
   }
-  if (url.pathname === "/app.css" || url.pathname === "/app.js") {
+  if (url.pathname === "/app.css" || url.pathname === "/app.js" || url.pathname === "/manifest.json") {
     // Always try the network first so a rebuilt frontend is never stuck behind a stale cache.
     event.respondWith(
       fetch(req)
