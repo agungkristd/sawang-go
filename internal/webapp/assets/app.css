@@ -329,8 +329,7 @@
   .pass-toggle[aria-pressed="true"] .eye-shut { display: inline; }
   .hint { padding: 10px 16px 0; font-size: 12px; color: var(--muted); }
   #addForm.editing .form-grid { grid-template-columns: 1fr; }
-  #addForm.editing .form-grid > label:not(:first-child),
-  #addForm.editing .form-grid > .vendor-field,
+  #addForm.editing .form-grid > label:not(:first-child):not(#serialWrap),
   #addForm.editing .add-hint,
   #addForm.editing #addTest { display: none; }
   .preview { padding: 12px 16px 0; }

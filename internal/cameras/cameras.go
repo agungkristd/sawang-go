@@ -607,6 +607,8 @@ func (s *Service) DeleteCamera(name string) error {
 func (s *Service) Meta() map[string]any {
 	ptz := make(map[string]bool)
 	diag := make(map[string]bool)
+	vendor := make(map[string]string)
+	serial := make(map[string]string)
 	meta := s.st.ReadMeta()
 	legacy := s.st.ReadPtzSerials()
 	for name, m := range meta {
@@ -614,12 +616,21 @@ func (s *Service) Meta() map[string]any {
 		hasOnvifPtz := (m.PTZ != nil && *m.PTZ) || (m.PTZ == nil && (m.Xaddr != "" || m.Brand != ""))
 		if hasAdapter || hasOnvifPtz {
 			ptz[name] = true
+		}
+		// Vendor adapters can only move in cardinal directions; continuous
+		// diagonal moves require ONVIF PTZ.
+		if hasOnvifPtz && !hasAdapter {
 			diag[name] = true
+		}
+		if m.Vendor != "" {
+			vendor[name] = m.Vendor
+		}
+		if m.Serial != "" {
+			serial[name] = m.Serial
 		}
 	}
 	for name := range legacy {
 		ptz[name] = true
-		diag[name] = true
 	}
 	ptzList := make([]string, 0, len(ptz))
 	for name := range ptz {
@@ -629,5 +640,5 @@ func (s *Service) Meta() map[string]any {
 	for name := range diag {
 		diagList = append(diagList, name)
 	}
-	return map[string]any{"ptz": ptzList, "ptzDiag": diagList}
+	return map[string]any{"ptz": ptzList, "ptzDiag": diagList, "vendor": vendor, "serial": serial}
 }
