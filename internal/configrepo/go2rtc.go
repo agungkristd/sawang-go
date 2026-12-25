@@ -18,7 +18,7 @@ const DefaultConfig = `api:
 webrtc:
   listen: ":8555"
   ice_servers: []
-streams: {}
+streams:
 `
 
 type Repo struct {
@@ -34,6 +34,15 @@ func (r *Repo) Path() string { return r.path }
 // EnsureDefault writes the default config when the file does not exist.
 func (r *Repo) EnsureDefault() error {
 	if _, err := os.Stat(r.path); err == nil {
+		// go2rtc cannot patch an inline empty streams map; rewrite it as a block key.
+		data, err := os.ReadFile(r.path)
+		if err != nil {
+			return err
+		}
+		fixed := strings.Replace(string(data), "streams: {}", "streams:", 1)
+		if fixed != string(data) {
+			return os.WriteFile(r.path, []byte(fixed), 0o644)
+		}
 		return nil
 	}
 	if err := os.MkdirAll(filepath.Dir(r.path), 0o755); err != nil {
