@@ -83,8 +83,7 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   .brand-bg { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; pointer-events: none; background-color: var(--brand-bg-color, var(--paper)); background-image: var(--brand-bg-image, none); background-size: cover; background-position: center; background-repeat: no-repeat; }
-  .brand-bg::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: transparent; }
-  .brand-bg.has-image::after { background: var(--brand-scrim-image); }
+  .brand-bg::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: var(--brand-scrim-image); pointer-events: none; }
   .app-shell { position: relative; z-index: 1; display: flex; min-height: 100vh; min-height: 100dvh; }
   .app-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   @media (min-width: 900px) { .app-main { min-height: 100vh; min-height: 100dvh; } }
@@ -646,7 +645,7 @@
   .brand-actions { display: flex; justify-content: flex-end; }
   .brand-preview-panel h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
   .brand-preview { position: relative; flex: 1; overflow: hidden; min-height: 280px; border: 1px solid var(--line); border-radius: var(--radius-sm); background-color: var(--brand-preview-color, var(--paper)); background-image: var(--brand-preview-image, none); background-size: cover; background-position: center; background-repeat: no-repeat; }
-  .brand-preview.has-image::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: var(--brand-scrim-image); }
+  .brand-preview::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: var(--brand-scrim-image); pointer-events: none; }
   .brand-preview-mock { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; min-height: 280px; padding: 14px; }
   .brand-preview-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .brand-preview-brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--glass-border); background: var(--glass-strong); box-shadow: var(--glass-shadow); }
