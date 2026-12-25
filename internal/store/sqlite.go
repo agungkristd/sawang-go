@@ -127,6 +127,12 @@ func (s *Store) GetSettings() domain.RecordingSettings {
 	} else {
 		raw["dir"] = def.Dir
 	}
+	// A stored dir equal to the volume-internal default was never a deliberate
+	// choice (it got pinned by saving settings before /recordings was mounted);
+	// treat it as unset so the docker mount wins.
+	if raw["dir"] == filepath.Join(s.dataDir, "recordings") && def.Dir != raw["dir"] {
+		raw["dir"] = def.Dir
+	}
 	if v, ok := values["record_max_days"]; ok {
 		raw["maxDays"] = v
 	}
