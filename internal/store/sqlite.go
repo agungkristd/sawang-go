@@ -99,7 +99,12 @@ func (s *Store) SetSetting(key, value string) error {
 // GetSettings returns recording settings with the same defaults and validation
 // fallback as src/repositories/recording-repo.ts.
 func (s *Store) GetSettings() domain.RecordingSettings {
-	def := domain.DefaultSettings(filepath.Join(s.dataDir, "recordings"))
+	// docker-compose bind-mounts the host recordings folder at /recordings.
+	defDir := filepath.Join(s.dataDir, "recordings")
+	if st, err := os.Stat("/recordings"); err == nil && st.IsDir() {
+		defDir = "/recordings"
+	}
+	def := domain.DefaultSettings(defDir)
 	raw := make(map[string]any)
 	rows, err := s.db.Query("SELECT key, value FROM settings")
 	if err != nil {
