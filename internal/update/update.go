@@ -42,6 +42,8 @@ type Status struct {
 	State           string `json:"state"` // idle, downloading, verifying, restarting, error
 	Error           string `json:"error,omitempty"`
 	CheckedAt       int64  `json:"checkedAt,omitempty"`
+	Progress        int64  `json:"progress,omitempty"` // bytes downloaded
+	Total           int64  `json:"total,omitempty"`    // total bytes (Content-Length)
 }
 
 type Service struct {
@@ -54,6 +56,8 @@ type Service struct {
 	state     string
 	err       string
 	applying  bool
+	progress  int64  // bytes downloaded
+	total     int64  // total bytes (Content-Length)
 	target    string // where the downloaded binary is installed and started from
 	client    *http.Client
 	download  *http.Client // longer deadline: the binary is ~13 MB
@@ -85,6 +89,8 @@ func (s *Service) Status() Status {
 		State:           s.state,
 		Error:           s.err,
 		CheckedAt:       s.checkedAt,
+		Progress:        s.progress,
+		Total:           s.total,
 	}
 }
 
@@ -138,8 +144,26 @@ func (s *Service) Apply() {
 	s.applying = true
 	s.state = "downloading"
 	s.err = ""
+	s.progress = 0
+	s.total = 0
 	s.mu.Unlock()
 	go s.apply()
+}
+
+// progressReader wraps an io.Reader and updates Service.progress on each read.
+type progressReader struct {
+	r io.Reader
+	s *Service
+}
+
+func (p *progressReader) Read(b []byte) (int, error) {
+	n, err := p.r.Read(b)
+	if n > 0 {
+		p.s.mu.Lock()
+		p.s.progress += int64(n)
+		p.s.mu.Unlock()
+	}
+	return n, err
 }
 
 func (s *Service) apply() {
@@ -159,6 +183,11 @@ func (s *Service) apply() {
 		s.setErr(fmt.Errorf("Unduhan gagal. Coba lagi."))
 		return
 	}
+	// Store total size for progress calculation
+	s.mu.Lock()
+	s.total = dl.ContentLength
+	s.mu.Unlock()
+
 	f, err := os.OpenFile(tmp, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o755)
 	if err != nil {
 		dl.Body.Close()
@@ -167,7 +196,8 @@ func (s *Service) apply() {
 		return
 	}
 	h := sha256.New()
-	_, copyErr := io.Copy(io.MultiWriter(f, h), dl.Body)
+	pr := &progressReader{r: dl.Body, s: s}
+	_, copyErr := io.Copy(io.MultiWriter(f, h), pr)
 	dl.Body.Close()
 	closeErr := f.Close()
 	if copyErr != nil || closeErr != nil {

@@ -19,7 +19,7 @@ func (a assets) RoundTrip(r *http.Request) (*http.Response, error) {
 	if !ok {
 		status = 404
 	}
-	return &http.Response{StatusCode: status, Body: io.NopCloser(strings.NewReader(body))}, nil
+	return &http.Response{StatusCode: status, ContentLength: int64(len(body)), Body: io.NopCloser(strings.NewReader(body))}, nil
 }
 
 func newFake(t *testing.T, a assets) (*Service, string) {
@@ -43,6 +43,9 @@ func TestApplyInstallsVerifiedBinaryAtTarget(t *testing.T) {
 	got, err := os.ReadFile(target)
 	if err != nil || string(got) != payload {
 		t.Fatalf("installed = %q, %v; want %q", got, err, payload)
+	}
+	if st := s.Status(); st.Progress != int64(len(payload)) || st.Total != int64(len(payload)) {
+		t.Fatalf("progress = %d/%d, want %d/%d", st.Progress, st.Total, len(payload), len(payload))
 	}
 }
 
