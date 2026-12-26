@@ -654,7 +654,9 @@
   }
 
   .settings-layout { display: flex; align-items: flex-start; }
-  .settings-nav { display: flex; flex-direction: column; flex: none; width: 210px; margin-right: 20px; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--glass-shadow); }
+  .settings-side { position: -webkit-sticky; position: sticky; top: 14px; flex: none; width: 210px; margin-right: 20px; }
+  @media (min-width: 900px) { .settings-side { top: 18px; } }
+  .settings-nav { display: flex; flex-direction: column; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--glass-shadow); }
   .settings-link { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; }
   .settings-link + .settings-link { margin-top: 2px; }
   .settings-link > svg { width: 18px; height: 18px; margin-right: 12px; flex: none; color: var(--muted); }
@@ -676,13 +678,13 @@
   #passForm .pass-grid, #passForm .settings-actions { max-width: 460px; }
   @media (max-width: 760px) {
     .settings-layout { display: block; }
-    .settings-nav { width: auto; margin: 0; }
+    .settings-side { position: static; width: auto; margin: 0; }
     .settings-link { min-height: 50px; }
     .settings-link:not(.settings-logout)::after { content: ""; width: 8px; height: 8px; margin-left: auto; border-top: 2px solid var(--muted); border-right: 2px solid var(--muted); transform: rotate(45deg); }
     .settings-link .upd-dot { top: 21px; right: 36px; }
     .settings-link.active { background: transparent; color: var(--ink); }
     .settings-link.active > svg { color: var(--muted); }
-    .settings-content, .has-tab .settings-title, .has-tab .settings-nav { display: none; }
+    .settings-content, .has-tab .settings-side { display: none; }
     .has-tab .settings-content { display: block; }
     .settings-content .settings-back { display: inline-flex; }
   }

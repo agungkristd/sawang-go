@@ -1230,26 +1230,28 @@
       value=${ze()}
       onChange=${d}
     />`;else if(p.id==="password")P=o.canChangePassword?_e`<${ir} hasPassword=${!!o.hasPassword} onSaved=${w} />`:_e`<p class="settings-panel hint">${n("Kata sandi hanya bisa diubah dari jaringan lokal.")}</p>`;else if(p.id==="update")P=_e`<${ur} />`;else P=_e`<${tr} />`;return _e`<section id="settingsPage" class=${"camera-page settings-page"+(e?" has-tab":"")}>
-    <div class="page-head settings-title">
-      <h2>${n("Setelan")}</h2>
-    </div>
     <div class="settings-layout">
-      <nav class="settings-nav" aria-label=${n("Bagian setelan")}>
-        ${$t.filter((v)=>!_[v.id]).map((v)=>_e`<a
-            key=${v.id}
-            href=${"#/setelan/"+v.path}
-            class=${"settings-link"+(v.id===p.id?" active":"")}
-            aria-current=${v.id===p.id?"page":void 0}
-          >
-            <${J} name=${v.icon} />
-            <span>${n(v.label)}</span>
-            ${v.id==="update"&&s&&_e`<span class="upd-dot" role="img" aria-label=${n("Ada pembaruan")}></span>`}
-          </a>`)}
-        ${o.protected&&_e`<button id="logoutBtn" type="button" class="settings-link settings-logout" onClick=${m}>
-          <${J} name="logout" />
-          <span>${n("Keluar")}</span>
-        </button>`}
-      </nav>
+      <div class="settings-side">
+        <div class="page-head">
+          <h2>${n("Setelan")}</h2>
+        </div>
+        <nav class="settings-nav" aria-label=${n("Bagian setelan")}>
+          ${$t.filter((v)=>!_[v.id]).map((v)=>_e`<a
+              key=${v.id}
+              href=${"#/setelan/"+v.path}
+              class=${"settings-link"+(v.id===p.id?" active":"")}
+              aria-current=${v.id===p.id?"page":void 0}
+            >
+              <${J} name=${v.icon} />
+              <span>${n(v.label)}</span>
+              ${v.id==="update"&&s&&_e`<span class="upd-dot" role="img" aria-label=${n("Ada pembaruan")}></span>`}
+            </a>`)}
+          ${o.protected&&_e`<button id="logoutBtn" type="button" class="settings-link settings-logout" onClick=${m}>
+            <${J} name="logout" />
+            <span>${n("Keluar")}</span>
+          </button>`}
+        </nav>
+      </div>
       <div class="settings-content">
         <div class="page-head">
           <a class="btn settings-back" href="#/setelan" aria-label=${n("Kembali ke daftar setelan")}>← ${n("Setelan")}</a>
