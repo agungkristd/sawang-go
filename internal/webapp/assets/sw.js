@@ -1,5 +1,5 @@
 const CACHE = "sawang-shell-v7";
-const SHELL = ["/", "/app.css?v=c2a82f7a", "/app.js?v=c2a82f7a", "/manifest.json", "/icons/icon-192.png?v=3", "/icons/icon-512.png?v=3", "/icons/apple-touch-icon.png?v=3"];
+const SHELL = ["/", "/app.css?v=951a4400", "/app.js?v=951a4400", "/manifest.json", "/icons/icon-192.png?v=3", "/icons/icon-512.png?v=3", "/icons/apple-touch-icon.png?v=3"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

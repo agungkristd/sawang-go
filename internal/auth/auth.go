@@ -117,6 +117,10 @@ func (s *Service) ChangePassword(current, next string, reset bool) PasswordChang
 	if err := s.st.SetSetting("auth_password_hash", hash); err != nil {
 		return PasswordChange{Status: 500, Error: "Kata sandi gagal disimpan."}
 	}
+	// A new key ends every session, for example on a lost phone.
+	if err := s.st.SetSetting("auth_secret", ""); err != nil {
+		return PasswordChange{Status: 500, Error: "Kata sandi gagal disimpan."}
+	}
 	return PasswordChange{OK: true}
 }
 

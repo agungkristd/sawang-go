@@ -178,3 +178,26 @@ func TestChangePasswordAndEnvPassword(t *testing.T) {
 		t.Fatal("CreatePassword should fail when env password is set")
 	}
 }
+
+func TestChangePasswordEndsSessions(t *testing.T) {
+	s := NewWith(testStore(t), func(string) string { return "" }, time.Now)
+	if err := s.CreatePassword("rahasia1"); err != nil {
+		t.Fatal(err)
+	}
+	old, err := s.IssueToken()
+	if err != nil || !s.CheckToken(old) {
+		t.Fatalf("new token rejected: %v", err)
+	}
+	if r := s.ChangePassword("salah", "rahasia2", false); r.OK || !s.CheckToken(old) {
+		t.Fatal("a failed change must keep sessions")
+	}
+	if r := s.ChangePassword("rahasia1", "rahasia2", false); !r.OK {
+		t.Fatalf("change failed: %+v", r)
+	}
+	if s.CheckToken(old) {
+		t.Fatal("old session still works")
+	}
+	if token, err := s.IssueToken(); err != nil || !s.CheckToken(token) {
+		t.Fatalf("cannot sign in after the change: %v", err)
+	}
+}

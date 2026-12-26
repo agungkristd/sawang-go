@@ -271,8 +271,9 @@ func (s *Server) serveHTTP(w http.ResponseWriter, r *http.Request) {
 			writeError(w, 409, "Kata sandi belum dibuat.")
 			return
 		}
+		// Counted before the slow check, or parallel requests would all pass.
+		s.limiter.fail(ip)
 		if !s.auth.VerifyPassword(password) {
-			s.limiter.fail(ip)
 			time.Sleep(400 * time.Millisecond)
 			writeError(w, 401, "Kata sandi salah.")
 			return
