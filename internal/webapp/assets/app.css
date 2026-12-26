@@ -467,7 +467,18 @@
   .rec-empty { padding: 14px 0 0; font-size: 13px; color: var(--muted); }
   .rec-days { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
   .rec-hour { margin-top: 8px; }
-  .rec-pager { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .rec-pager { padding-top: 10px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pager-row { display: flex; justify-content: center; }
+  .pager-btn, .pager-gap { flex: 0 1 38px; min-width: 0; height: 36px; margin: 0 1px; padding: 0; text-align: center; line-height: 34px; }
+  .pager-btn { border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--ink); font-weight: 600; cursor: pointer; }
+  .pager-btn:hover:not(:disabled) { background: var(--hover); }
+  .pager-btn:disabled { opacity: .35; }
+  .pager-btn.active { background: var(--accent); color: var(--on-accent); }
+  .pager-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .pager-jump { display: flex; align-items: center; justify-content: center; margin-top: 8px; }
+  .pager-jump input { width: 74px; height: 36px; margin: 0 8px 0 6px; padding: 0 12px; border: 1px solid var(--glass-border); border-radius: 999px; background: var(--glass); color: var(--ink); font-size: 16px; text-align: center; }
+  .pager-jump input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
+  .pager-jump .btn { min-height: 36px; padding: 0 14px; }
   .rec-list { list-style: none; margin: 8px 0 0; padding: 0; max-height: 240px; overflow: auto; border-top: 1px solid var(--line); }
   .rec-list li { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--line); }
   .rec-list li:hover { background: var(--hover); }
