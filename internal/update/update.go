@@ -1,7 +1,7 @@
 // Package update implements self-update checks and application for single-binary
-// deployments (the STB). Releases are rolling assets on the GitHub "latest" tag:
-// version.txt holds the commit sha the binary was built from, the binary asset is
-// verified against its .sha256 sidecar before the swap.
+// deployments (the STB). It reads the assets of the newest GitHub release:
+// version.txt holds the release tag (v0.x), and the binary asset is verified
+// against its .sha256 sidecar before the swap.
 package update
 
 import (
@@ -9,8 +9,10 @@ import (
 	"encoding/hex"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"os"
+	"path/filepath"
 	"runtime"
 	"strings"
 	"sync"
@@ -19,10 +21,9 @@ import (
 )
 
 const repo = "agungkristd/sawang-go"
-const tag = "latest"
 
 func assetURL(name string) string {
-	return "https://github.com/" + repo + "/releases/download/" + tag + "/" + name
+	return "https://github.com/" + repo + "/releases/latest/download/" + name
 }
 
 // assetName mirrors scripts/build-release.sh naming for the supported target.
@@ -45,7 +46,7 @@ type Status struct {
 
 type Service struct {
 	mu        sync.Mutex
-	buildSHA  string
+	version   string
 	supported bool
 	latest    string
 	available bool
@@ -53,17 +54,23 @@ type Service struct {
 	state     string
 	err       string
 	applying  bool
+	target    string // where the downloaded binary is installed and started from
 	client    *http.Client
+	download  *http.Client // longer deadline: the binary is ~13 MB
 }
 
-func New(buildSHA string) *Service {
+// New takes target separately from the running executable: on the STB the app
+// user cannot write next to the binary it was deployed as.
+func New(version, target string) *Service {
 	// Only linux binaries are published; arm (v7) is the STB target.
 	supported := runtime.GOOS == "linux" && (runtime.GOARCH == "arm" || runtime.GOARCH == "arm64" || runtime.GOARCH == "amd64")
 	return &Service{
-		buildSHA:  buildSHA,
+		version:   version,
+		target:    target,
 		supported: supported,
 		state:     "idle",
 		client:    &http.Client{Timeout: 30 * time.Second},
+		download:  &http.Client{Timeout: 10 * time.Minute},
 	}
 }
 
@@ -72,7 +79,7 @@ func (s *Service) Status() Status {
 	defer s.mu.Unlock()
 	return Status{
 		Supported:       s.supported,
-		Current:         s.buildSHA,
+		Current:         s.version,
 		Latest:          s.latest,
 		UpdateAvailable: s.available,
 		State:           s.state,
@@ -89,38 +96,39 @@ func (s *Service) setErr(err error) {
 	s.mu.Unlock()
 }
 
-// Check downloads version.txt and records whether the published sha differs
+// Check downloads version.txt and records whether the published version differs
 // from the running build.
 func (s *Service) Check() error {
 	if !s.supported {
-		return fmt.Errorf("pembaruan mandiri tidak didukung di platform ini")
+		return fmt.Errorf("Perangkat ini tidak bisa memperbarui sendiri.")
 	}
 	res, err := s.client.Get(assetURL("version.txt"))
 	if err != nil {
-		return fmt.Errorf("gagal menghubungi server rilis")
+		log.Printf("update check: %v", err)
+		return fmt.Errorf("Tidak bisa terhubung ke GitHub. Cek koneksi internet perangkat.")
 	}
 	defer res.Body.Close()
+	if res.StatusCode == 404 {
+		return fmt.Errorf("Belum ada rilis di GitHub.")
+	}
 	if res.StatusCode != 200 {
-		return fmt.Errorf("rilis belum tersedia (HTTP %d)", res.StatusCode)
+		return fmt.Errorf("GitHub menolak permintaan (HTTP %d). Coba lagi nanti.", res.StatusCode)
 	}
 	body, err := io.ReadAll(io.LimitReader(res.Body, 256))
-	if err != nil {
-		return fmt.Errorf("gagal membaca info versi")
-	}
 	latest := strings.TrimSpace(string(body))
-	if latest == "" {
-		return fmt.Errorf("info versi kosong")
+	if err != nil || latest == "" {
+		return fmt.Errorf("Info versi tidak terbaca. Coba lagi nanti.")
 	}
 	s.mu.Lock()
 	s.latest = latest
-	s.available = latest != s.buildSHA
+	s.available = latest != s.version
 	s.checkedAt = time.Now().Unix()
 	s.mu.Unlock()
 	return nil
 }
 
-// Apply downloads the published binary, verifies its sha256, swaps it over the
-// running executable and re-execs. It runs asynchronously; poll Status.
+// Apply downloads the published binary, verifies its sha256, installs it at
+// target and re-execs it. It runs asynchronously; poll Status.
 func (s *Service) Apply() {
 	s.mu.Lock()
 	if s.applying || !s.supported {
@@ -135,30 +143,27 @@ func (s *Service) Apply() {
 }
 
 func (s *Service) apply() {
-	exe, err := os.Executable()
-	if err != nil {
-		s.setErr(fmt.Errorf("lokasi binary tidak diketahui"))
+	if err := os.MkdirAll(filepath.Dir(s.target), 0o755); err != nil {
+		log.Printf("update: %v", err)
+		s.setErr(fmt.Errorf("Tidak bisa menyimpan pembaruan. Cek ruang penyimpanan."))
 		return
 	}
-	// Resolve symlinks so the rename lands on the real file.
-	if resolved, err := os.Readlink(exe); err == nil && strings.HasPrefix(resolved, "/") {
-		exe = resolved
-	}
-	tmp := exe + ".new"
+	tmp := s.target + ".new"
 	defer os.Remove(tmp)
 
-	dl, err := s.client.Get(assetURL(assetName()))
+	dl, err := s.download.Get(assetURL(assetName()))
 	if err != nil || dl.StatusCode != 200 {
 		if dl != nil {
 			dl.Body.Close()
 		}
-		s.setErr(fmt.Errorf("gagal mengunduh binary"))
+		s.setErr(fmt.Errorf("Unduhan gagal. Coba lagi."))
 		return
 	}
 	f, err := os.OpenFile(tmp, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o755)
 	if err != nil {
 		dl.Body.Close()
-		s.setErr(fmt.Errorf("tidak bisa menulis file sementara"))
+		log.Printf("update: %v", err)
+		s.setErr(fmt.Errorf("Tidak bisa menyimpan pembaruan. Cek ruang penyimpanan."))
 		return
 	}
 	h := sha256.New()
@@ -166,7 +171,7 @@ func (s *Service) apply() {
 	dl.Body.Close()
 	closeErr := f.Close()
 	if copyErr != nil || closeErr != nil {
-		s.setErr(fmt.Errorf("unduhan tidak lengkap"))
+		s.setErr(fmt.Errorf("Unduhan terputus. Coba lagi."))
 		return
 	}
 
@@ -179,12 +184,13 @@ func (s *Service) apply() {
 		return
 	}
 	if hex.EncodeToString(h.Sum(nil)) != want {
-		s.setErr(fmt.Errorf("checksum binary tidak cocok"))
+		s.setErr(fmt.Errorf("Berkas unduhan rusak. Coba lagi."))
 		return
 	}
 
-	if err := os.Rename(tmp, exe); err != nil {
-		s.setErr(fmt.Errorf("gagal mengganti binary"))
+	if err := os.Rename(tmp, s.target); err != nil {
+		log.Printf("update: %v", err)
+		s.setErr(fmt.Errorf("Tidak bisa memasang pembaruan."))
 		return
 	}
 	s.mu.Lock()
@@ -193,8 +199,9 @@ func (s *Service) apply() {
 	go func() {
 		// Let the HTTP response reach the client before the process is replaced.
 		time.Sleep(500 * time.Millisecond)
-		if err := syscall.Exec(exe, os.Args, os.Environ()); err != nil {
-			s.setErr(fmt.Errorf("gagal memulai ulang proses"))
+		if err := syscall.Exec(s.target, os.Args, os.Environ()); err != nil {
+			log.Printf("update: %v", err)
+			s.setErr(fmt.Errorf("Pembaruan terpasang, tetapi aplikasi gagal mulai ulang. Cabut lalu pasang lagi daya perangkat."))
 		}
 	}()
 }
@@ -205,17 +212,14 @@ func (s *Service) fetchSHA256() (string, error) {
 		if res != nil {
 			res.Body.Close()
 		}
-		return "", fmt.Errorf("gagal mengunduh checksum")
+		return "", fmt.Errorf("Unduhan gagal. Coba lagi.")
 	}
 	defer res.Body.Close()
 	body, err := io.ReadAll(io.LimitReader(res.Body, 256))
-	if err != nil {
-		return "", fmt.Errorf("gagal membaca checksum")
-	}
 	// sha256sum format: "<hex>  <name>".
 	fields := strings.Fields(string(body))
-	if len(fields) == 0 || len(fields[0]) != 64 {
-		return "", fmt.Errorf("format checksum tidak valid")
+	if err != nil || len(fields) == 0 || len(fields[0]) != 64 {
+		return "", fmt.Errorf("Berkas unduhan rusak. Coba lagi.")
 	}
 	return fields[0], nil
 }

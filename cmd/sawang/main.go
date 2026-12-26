@@ -17,6 +17,7 @@ import (
 )
 
 func main() {
+	useFallbackDNS()
 	cfg := config.Load()
 	srv, err := httpapi.New(cfg)
 	if err != nil {

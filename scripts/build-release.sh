@@ -26,8 +26,8 @@ build_target() {
 }
 
 cd "$ROOT"
-SHA="$(git rev-parse --short HEAD 2>/dev/null || echo dev)"
-export LDFLAGS="-s -w -X sawang/internal/httpapi.BuildSHA=$SHA"
+VERSION="$(git describe --tags --always 2>/dev/null || echo dev)"
+export LDFLAGS="-s -w -X sawang/internal/httpapi.Version=$VERSION"
 build_target linux arm 7 sawang-linux-armv7
 build_target linux arm64 "" sawang-linux-arm64
 build_target linux amd64 "" sawang-linux-amd64

@@ -16,6 +16,7 @@ import (
 	"sync"
 	"time"
 
+	"path/filepath"
 	"sawang/internal/auth"
 	"sawang/internal/cameras"
 	"sawang/internal/config"
@@ -33,12 +34,9 @@ import (
 	"sawang/internal/ws"
 )
 
-// Version is the Go port version reported by GET /api/version.
-const Version = "1.0.0"
-
-// BuildSHA is stamped at release build time via
-// -ldflags "-X sawang/internal/httpapi.BuildSHA=<sha>". Dev builds stay "dev".
-var BuildSHA = "dev"
+// Version is the release tag, stamped at build time via
+// -ldflags "-X sawang/internal/httpapi.Version=v0.x". Dev builds stay "dev".
+var Version = "dev"
 
 type Server struct {
 	cfg       config.Config
@@ -70,7 +68,7 @@ func New(cfg config.Config) (*Server, error) {
 	streamMgr := stream.NewManager(repo)
 	recSvc := recorder.New(st, repo, streamMgr)
 	recSvc.Sync()
-	upd := update.New(BuildSHA)
+	upd := update.New(Version, filepath.Join(cfg.DataDir, "bin", "sawang"))
 	upd.StartAuto()
 	return &Server{
 		cfg:     cfg,
@@ -234,7 +232,7 @@ func (s *Server) serveHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if urlPath == "/api/version" && r.Method == http.MethodGet {
-		writeJSON(w, 200, map[string]any{"version": Version, "sha": BuildSHA})
+		writeJSON(w, 200, map[string]any{"version": Version})
 		return
 	}
 

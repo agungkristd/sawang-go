@@ -1,9 +1,9 @@
 name: release
 
+# Push a tag such as v0.1 to publish a release; the STB updates from the newest one.
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    tags: ["v*"]
 
 permissions:
   contents: write
@@ -20,17 +20,16 @@ jobs:
 
       - name: build armv7 binary
         run: |
-          SHA=$(git rev-parse --short HEAD)
           GOOS=linux GOARCH=arm GOARM=7 CGO_ENABLED=0 \
             go build -buildvcs=false -trimpath \
-            -ldflags="-s -w -X sawang/internal/httpapi.BuildSHA=$SHA" \
+            -ldflags="-s -w -X sawang/internal/httpapi.Version=$GITHUB_REF_NAME" \
             -o sawang-linux-armv7 ./cmd/sawang
-          echo "$SHA" > version.txt
+          echo "$GITHUB_REF_NAME" > version.txt
           sha256sum sawang-linux-armv7 > sawang-linux-armv7.sha256
 
-      - name: publish rolling release
+      - name: publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create latest --title latest --notes "Rolling build of main." 2>/dev/null || true
-          gh release upload latest sawang-linux-armv7 version.txt sawang-linux-armv7.sha256 --clobber
+          gh release create "$GITHUB_REF_NAME" --generate-notes \
+            sawang-linux-armv7 version.txt sawang-linux-armv7.sha256
