@@ -557,6 +557,21 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request, urlPath string
 		} else {
 			s.handleBrandingWrite(w, r)
 		}
+	case urlPath == "/api/recordings" && r.Method == http.MethodDelete:
+		camera := r.URL.Query().Get("camera")
+		if !config.NameRE.MatchString(camera) {
+			writeError(w, 400, "Nama kamera tidak valid.")
+			return
+		}
+		if err := s.recd.DeleteRecordings(camera); err != nil {
+			status := 500
+			if errors.Is(err, recorder.ErrCameraExists) {
+				status = 409
+			}
+			writeError(w, status, err.Error())
+			return
+		}
+		writeJSON(w, 200, map[string]any{"ok": true})
 	case urlPath == "/api/recordings/usage" && r.Method == http.MethodGet:
 		usage, err := s.recd.Usage()
 		if err != nil {

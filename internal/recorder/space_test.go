@@ -171,3 +171,45 @@ func TestUsageSumsPerCameraAcrossFolders(t *testing.T) {
 		t.Fatalf("usage = %+v", u)
 	}
 }
+
+func TestDeleteRecordingsOnlyForDeletedCameras(t *testing.T) {
+	svc, usb := newDrive(t, 100_000_000_000)
+	if err := os.WriteFile(svc.repo.Path(), []byte("streams:\n  teras:\n    - rtsp://192.168.1.2/live\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	keep := addSegment(t, svc, usb, "teras", 10, 100)
+	gone := addSegment(t, svc, usb, "probe1", 5, 100)
+	addSegment(t, svc, usb, "probe1", 6, 100)
+	away := addSegment(t, svc, filepath.Join(filepath.Dir(usb), "other"), "probe1", 7, 100)
+	if err := os.Rename(filepath.Dir(filepath.Dir(away)), filepath.Join(filepath.Dir(usb), "unplugged")); err != nil {
+		t.Fatal(err)
+	}
+	if err := svc.DeleteRecordings("teras"); err != ErrCameraExists || !exists(keep) {
+		t.Fatalf("existing camera: err = %v, file kept = %v", err, exists(keep))
+	}
+	if err := svc.DeleteRecordings("probe1"); err != nil {
+		t.Fatal(err)
+	}
+	if exists(gone) || exists(filepath.Dir(gone)) || !exists(usb) || !exists(keep) {
+		t.Fatal("must remove the files and folder of the deleted camera only")
+	}
+	if rows, _ := svc.st.ListAllSegments(); len(rows) != 2 {
+		t.Fatalf("rows = %d, want the kept camera and the one on the removed drive", len(rows))
+	}
+}
+
+func TestDeleteRecordingsReportsFilesItCannotDelete(t *testing.T) {
+	svc, usb := newDrive(t, 100_000_000_000)
+	path := addSegment(t, svc, usb, "probe1", 5, 100)
+	dir := filepath.Dir(path)
+	if err := os.Chmod(dir, 0o555); err != nil {
+		t.Fatal(err)
+	}
+	defer os.Chmod(dir, 0o755)
+	if err := svc.DeleteRecordings("probe1"); err != ErrNotDeleted {
+		t.Skipf("filesystem or user ignores permissions: %v", err)
+	}
+	if rows, _ := svc.st.ListAllSegments(); len(rows) != 1 {
+		t.Fatal("a file that still exists must stay listed")
+	}
+}

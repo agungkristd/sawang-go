@@ -95,6 +95,52 @@ func segmentPath(r store.SegmentRow) (string, bool) {
 	return abs, strings.HasPrefix(abs, root+string(filepath.Separator))
 }
 
+var (
+	ErrCameraExists = errors.New("Kamera ini masih ada. Hapus kameranya dulu.")
+	ErrNotDeleted   = errors.New("Sebagian rekaman tidak bisa dihapus. Periksa izin folder rekaman.")
+)
+
+// DeleteRecordings removes all reachable recordings of a camera that was
+// deleted. Recordings on a removed drive are kept.
+func (s *Service) DeleteRecordings(camera string) error {
+	streams, _, err := s.repo.Streams()
+	if err != nil {
+		return errors.New("Konfigurasi kamera tidak bisa dibaca.")
+	}
+	if _, ok := streams[camera]; ok {
+		return ErrCameraExists
+	}
+	s.spaceMu.Lock()
+	defer s.spaceMu.Unlock()
+	rows, err := s.st.ListAllSegments()
+	if err != nil {
+		return errors.New("Gagal memuat rekaman.")
+	}
+	failed := false
+	for _, r := range rows {
+		if r.Camera != camera || !isDir(r.Dir) {
+			continue
+		}
+		if path, ok := segmentPath(r); ok {
+			if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+				failed = true
+				continue
+			}
+			// Removes the day and camera folders once they are empty.
+			_ = os.Remove(filepath.Dir(path))
+			_ = os.Remove(filepath.Dir(filepath.Dir(path)))
+		}
+		if s.st.DeleteSegment(r.ID) != nil {
+			failed = true
+		}
+	}
+	s.notifySegment()
+	if failed {
+		return ErrNotDeleted
+	}
+	return nil
+}
+
 type CameraUsage struct {
 	Name  string `json:"name"`
 	Bytes int64  `json:"bytes"`
