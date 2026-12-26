@@ -24,7 +24,8 @@ func TestSubnetHelpers(t *testing.T) {
 	if slices.Contains(hosts, "192.168.110.7") || slices.Contains(hosts, "192.168.110.170") {
 		t.Fatal("own ip included")
 	}
-	if !IsCameraHost([]int{80, 554}) || IsCameraHost([]int{80, 443}) {
+	// 80+8554 is a server running go2rtc, not a camera.
+	if !IsCameraHost([]int{80, 554}) || IsCameraHost([]int{80, 443}) || IsCameraHost([]int{80, 8554}) {
 		t.Fatal("IsCameraHost mismatch")
 	}
 }

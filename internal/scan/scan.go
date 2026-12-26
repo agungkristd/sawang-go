@@ -29,9 +29,11 @@ type Result struct {
 	Devices []Device `json:"devices"`
 }
 
+// IsCameraHost ignores 8554 on purpose: it is the restream port of go2rtc and of
+// this app, so it marks servers, not cameras.
 func IsCameraHost(ports []int) bool {
 	for _, p := range ports {
-		if p == 554 || p == 8554 || p == 2020 || p == 8899 {
+		if p == 554 || p == 2020 || p == 8899 {
 			return true
 		}
 	}
@@ -213,7 +215,12 @@ func TCPScan(hosts []string, ports []int, timeout time.Duration, concurrency int
 		go func() {
 			defer wg.Done()
 			for t := range tasks {
-				if TCPOpen(t.ip, t.port, timeout) {
+				// Wi-Fi cameras drop packets: give RTSP time for one SYN retransmit.
+				wait := timeout
+				if t.port == 554 {
+					wait = max(wait, 1500*time.Millisecond)
+				}
+				if TCPOpen(t.ip, t.port, wait) {
 					mu.Lock()
 					out[t.ip] = append(out[t.ip], t.port)
 					mu.Unlock()
@@ -250,7 +257,7 @@ func ScanNetwork(ctx context.Context) (Result, error) {
 	}()
 	go func() {
 		defer wg.Done()
-		open = TCPScan(hosts, Ports, 300*time.Millisecond, 128)
+		open = TCPScan(hosts, Ports, 300*time.Millisecond, 256)
 	}()
 	done := make(chan struct{})
 	go func() {

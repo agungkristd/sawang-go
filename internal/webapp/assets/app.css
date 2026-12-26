@@ -88,8 +88,8 @@
   .brand-bg::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: var(--brand-scrim-image); pointer-events: none; }
   .upd-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
   .upd-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .upd-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--accent); }
-  .upd-current { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .upd-title { font-size: 16px; font-weight: 700; }
+  .upd-state { font-size: 14px; }
   .upd-checked { font-size: 12px; color: var(--muted); }
   .upd-actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .upd-progress { margin: 12px 0 0; font-size: 13px; font-weight: 600; color: var(--accent); }

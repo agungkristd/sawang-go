@@ -100,12 +100,12 @@ func (s *Service) setErr(err error) {
 // from the running build.
 func (s *Service) Check() error {
 	if !s.supported {
-		return fmt.Errorf("Perangkat ini tidak bisa memperbarui sendiri.")
+		return fmt.Errorf("Perangkat ini tidak mendukung pembaruan dari aplikasi.")
 	}
 	res, err := s.client.Get(assetURL("version.txt"))
 	if err != nil {
 		log.Printf("update check: %v", err)
-		return fmt.Errorf("Tidak bisa terhubung ke GitHub. Cek koneksi internet perangkat.")
+		return fmt.Errorf("Tidak dapat terhubung ke GitHub. Periksa koneksi internet perangkat.")
 	}
 	defer res.Body.Close()
 	if res.StatusCode == 404 {
@@ -117,7 +117,7 @@ func (s *Service) Check() error {
 	body, err := io.ReadAll(io.LimitReader(res.Body, 256))
 	latest := strings.TrimSpace(string(body))
 	if err != nil || latest == "" {
-		return fmt.Errorf("Info versi tidak terbaca. Coba lagi nanti.")
+		return fmt.Errorf("Informasi versi tidak terbaca. Coba lagi nanti.")
 	}
 	s.mu.Lock()
 	s.latest = latest
@@ -145,7 +145,7 @@ func (s *Service) Apply() {
 func (s *Service) apply() {
 	if err := os.MkdirAll(filepath.Dir(s.target), 0o755); err != nil {
 		log.Printf("update: %v", err)
-		s.setErr(fmt.Errorf("Tidak bisa menyimpan pembaruan. Cek ruang penyimpanan."))
+		s.setErr(fmt.Errorf("Tidak dapat menyimpan pembaruan. Periksa ruang penyimpanan."))
 		return
 	}
 	tmp := s.target + ".new"
@@ -163,7 +163,7 @@ func (s *Service) apply() {
 	if err != nil {
 		dl.Body.Close()
 		log.Printf("update: %v", err)
-		s.setErr(fmt.Errorf("Tidak bisa menyimpan pembaruan. Cek ruang penyimpanan."))
+		s.setErr(fmt.Errorf("Tidak dapat menyimpan pembaruan. Periksa ruang penyimpanan."))
 		return
 	}
 	h := sha256.New()
@@ -190,7 +190,7 @@ func (s *Service) apply() {
 
 	if err := os.Rename(tmp, s.target); err != nil {
 		log.Printf("update: %v", err)
-		s.setErr(fmt.Errorf("Tidak bisa memasang pembaruan."))
+		s.setErr(fmt.Errorf("Tidak dapat memasang pembaruan."))
 		return
 	}
 	s.mu.Lock()
@@ -201,7 +201,7 @@ func (s *Service) apply() {
 		time.Sleep(500 * time.Millisecond)
 		if err := syscall.Exec(s.target, os.Args, os.Environ()); err != nil {
 			log.Printf("update: %v", err)
-			s.setErr(fmt.Errorf("Pembaruan terpasang, tetapi aplikasi gagal mulai ulang. Cabut lalu pasang lagi daya perangkat."))
+			s.setErr(fmt.Errorf("Pembaruan terpasang, tetapi aplikasi gagal dimulai ulang. Cabut lalu sambungkan kembali daya perangkat."))
 		}
 	}()
 }
