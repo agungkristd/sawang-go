@@ -159,6 +159,8 @@
   .sidebar .btn.side-link.active > svg { color: var(--accent); }
   .sidebar .btn.side-link.primary { background: linear-gradient(180deg, var(--accent-top), var(--accent)); color: var(--on-accent); box-shadow: var(--primary-shadow); }
   .sidebar .btn.side-link.primary:hover { background: linear-gradient(180deg, var(--accent-top), var(--accent-hover)); color: var(--on-accent); }
+  .side-foot { margin-top: auto; padding-top: 14px; }
+  .sidebar #logoutBtn { color: var(--danger); }
   .lang-toggle { display: inline-flex; align-items: center; justify-content: space-between; width: 62px; height: 38px; min-height: 38px; padding: 5px; border: 1px solid var(--glass-border); border-radius: 999px; background: var(--glass); box-shadow: var(--glass-shadow); color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; flex: none; }
   .lang-toggle span { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 26px; border-radius: 999px; }
   .lang-toggle .on { background: var(--accent); color: var(--on-accent); box-shadow: 0 1px 2px rgba(0, 0, 0, .24); }
@@ -665,7 +667,6 @@
   .settings-link.active { background: var(--accent-soft); color: var(--link); }
   .settings-link.active > svg { color: var(--accent); }
   .settings-link .upd-dot { top: 18px; right: 14px; }
-  .settings-logout, .settings-logout > svg { color: var(--danger); }
   .settings-content { flex: 1; min-width: 0; }
   .settings-content h3 { margin: 0; font-size: 16px; font-weight: 700; }
   .settings-content .settings-back { display: none; text-decoration: none; }
@@ -680,7 +681,7 @@
     .settings-layout { display: block; }
     .settings-side { position: static; width: auto; margin: 0; }
     .settings-link { min-height: 50px; }
-    .settings-link:not(.settings-logout)::after { content: ""; width: 8px; height: 8px; margin-left: auto; border-top: 2px solid var(--muted); border-right: 2px solid var(--muted); transform: rotate(45deg); }
+    .settings-link::after { content: ""; width: 8px; height: 8px; margin-left: auto; border-top: 2px solid var(--muted); border-right: 2px solid var(--muted); transform: rotate(45deg); }
     .settings-link .upd-dot { top: 21px; right: 36px; }
     .settings-link.active { background: transparent; color: var(--ink); }
     .settings-link.active > svg { color: var(--muted); }
