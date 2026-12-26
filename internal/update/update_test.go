@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 type assets map[string]string
@@ -26,7 +27,7 @@ func newFake(t *testing.T, a assets) (*Service, string) {
 	t.Helper()
 	// The parent directory does not exist yet, as on a freshly deployed device.
 	target := filepath.Join(t.TempDir(), "bin", "sawang")
-	s := New("v0.1", target)
+	s := New("v0.1", target, func() {})
 	s.client = &http.Client{Transport: a}
 	s.download = &http.Client{Transport: a}
 	return s, target
@@ -39,7 +40,14 @@ func TestApplyInstallsVerifiedBinaryAtTarget(t *testing.T) {
 		assetName():             payload,
 		assetName() + ".sha256": fmt.Sprintf("%x  %s", sha256.Sum256([]byte(payload)), assetName()),
 	})
+	stopped := make(chan struct{})
+	s.beforeRestart = func() { close(stopped) }
 	s.apply()
+	select {
+	case <-stopped: // recordings are closed before the process is replaced
+	case <-time.After(5 * time.Second):
+		t.Fatal("restarted without closing the recordings")
+	}
 	got, err := os.ReadFile(target)
 	if err != nil || string(got) != payload {
 		t.Fatalf("installed = %q, %v; want %q", got, err, payload)

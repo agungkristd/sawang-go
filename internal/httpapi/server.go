@@ -70,7 +70,8 @@ func New(cfg config.Config) (*Server, error) {
 	streamMgr := stream.NewManager(repo)
 	recSvc := recorder.New(st, repo, streamMgr)
 	recSvc.Sync()
-	upd := update.New(Version, filepath.Join(cfg.DataDir, "bin", "sawang"))
+	// Replacing the process would lose the segment being recorded.
+	upd := update.New(Version, filepath.Join(cfg.DataDir, "bin", "sawang"), recSvc.Stop)
 	upd.StartAuto()
 	return &Server{
 		cfg:     cfg,

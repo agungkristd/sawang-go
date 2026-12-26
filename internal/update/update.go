@@ -47,34 +47,37 @@ type Status struct {
 }
 
 type Service struct {
-	mu        sync.Mutex
-	version   string
-	supported bool
-	latest    string
-	available bool
-	checkedAt int64
-	state     string
-	err       string
-	applying  bool
-	progress  int64  // bytes downloaded
-	total     int64  // total bytes (Content-Length)
-	target    string // where the downloaded binary is installed and started from
-	client    *http.Client
-	download  *http.Client // longer deadline: the binary is ~13 MB
+	mu            sync.Mutex
+	version       string
+	supported     bool
+	latest        string
+	available     bool
+	checkedAt     int64
+	state         string
+	err           string
+	applying      bool
+	progress      int64  // bytes downloaded
+	total         int64  // total bytes (Content-Length)
+	target        string // where the downloaded binary is installed and started from
+	beforeRestart func()
+	client        *http.Client
+	download      *http.Client // longer deadline: the binary is ~13 MB
 }
 
 // New takes target separately from the running executable: on the STB the app
 // user cannot write next to the binary it was deployed as.
-func New(version, target string) *Service {
+// beforeRestart runs right before the new version replaces this process.
+func New(version, target string, beforeRestart func()) *Service {
 	// Only linux binaries are published; arm (v7) is the STB target.
 	supported := runtime.GOOS == "linux" && (runtime.GOARCH == "arm" || runtime.GOARCH == "arm64" || runtime.GOARCH == "amd64")
 	return &Service{
-		version:   version,
-		target:    target,
-		supported: supported,
-		state:     "idle",
-		client:    &http.Client{Timeout: 30 * time.Second},
-		download:  &http.Client{Timeout: 10 * time.Minute},
+		version:       version,
+		target:        target,
+		beforeRestart: beforeRestart,
+		supported:     supported,
+		state:         "idle",
+		client:        &http.Client{Timeout: 30 * time.Second},
+		download:      &http.Client{Timeout: 10 * time.Minute},
 	}
 }
 
@@ -229,6 +232,7 @@ func (s *Service) apply() {
 	go func() {
 		// Let the HTTP response reach the client before the process is replaced.
 		time.Sleep(500 * time.Millisecond)
+		s.beforeRestart()
 		if err := syscall.Exec(s.target, os.Args, os.Environ()); err != nil {
 			log.Printf("update: %v", err)
 			s.setErr(fmt.Errorf("Pembaruan terpasang, tetapi aplikasi gagal dimulai ulang. Cabut lalu sambungkan kembali daya perangkat."))
