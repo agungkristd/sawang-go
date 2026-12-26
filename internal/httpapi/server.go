@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"path/filepath"
+	"sawang/internal/adb"
 	"sawang/internal/auth"
 	"sawang/internal/cameras"
 	"sawang/internal/config"
@@ -53,6 +54,7 @@ type Server struct {
 	limiter   *loginLimiter
 	previewMu sync.Mutex
 	upd       *update.Service
+	adb       *adb.Service
 }
 
 func New(cfg config.Config) (*Server, error) {
@@ -84,6 +86,7 @@ func New(cfg config.Config) (*Server, error) {
 		recd:    recSvc,
 		limiter: newLoginLimiter(),
 		upd:     upd,
+		adb:     adb.New(cfg.DataDir),
 	}, nil
 }
 
@@ -581,6 +584,27 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request, urlPath string
 		writeJSON(w, 200, usage)
 	case urlPath == "/api/recordings/status" && r.Method == http.MethodGet:
 		writeJSON(w, 200, map[string]any{"settings": s.rec.Settings(), "cameras": s.recd.Status()})
+	case urlPath == "/api/adb" && r.Method == http.MethodGet:
+		if tunnel {
+			writeJSON(w, 200, adb.Status{})
+			return
+		}
+		writeJSON(w, 200, s.adb.Status())
+	case urlPath == "/api/adb/open" && r.Method == http.MethodPost:
+		if tunnel {
+			writeError(w, 403, "ADB hanya bisa dibuka dari jaringan lokal.")
+			return
+		}
+		// Local requests need no login, so refuse those sent by other websites.
+		if o := r.Header.Get("Origin"); o != "" && !strings.HasSuffix(o, "://"+r.Host) {
+			writeError(w, 403, "Permintaan ditolak.")
+			return
+		}
+		if err := s.adb.Open(r.Context()); err != nil {
+			writeError(w, 503, err.Error())
+			return
+		}
+		writeJSON(w, 200, map[string]any{"ok": true})
 	case urlPath == "/api/update/status" && r.Method == http.MethodGet:
 		writeJSON(w, 200, s.upd.Status())
 	case urlPath == "/api/update/check" && r.Method == http.MethodPost:
@@ -593,7 +617,10 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request, urlPath string
 		s.upd.Apply()
 		writeJSON(w, 200, s.upd.Status())
 	case urlPath == "/api/recordings" && r.Method == http.MethodGet:
-		res, err := s.rec.List(r.URL.Query().Get("camera"), r.URL.Query().Get("date"))
+		q := r.URL.Query()
+		from, _ := strconv.ParseInt(q.Get("from"), 10, 64)
+		to, _ := strconv.ParseInt(q.Get("to"), 10, 64)
+		res, err := s.rec.List(q.Get("camera"), from, to)
 		if err != nil {
 			status, msg := statusError(err)
 			writeError(w, status, msg)

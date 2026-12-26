@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"regexp"
 	"strings"
 	"time"
 
@@ -57,21 +56,17 @@ type SegmentDTO struct {
 	Bytes     int64  `json:"bytes"`
 }
 
-var dateRE = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
-
-func (s *Service) List(camera, date string) (map[string]any, error) {
-	if !dateRE.MatchString(date) {
-		return nil, &Error{400, "Tanggal tidak valid."}
-	}
-	t, err := time.ParseInLocation("2006-01-02", date, time.Local)
-	if err != nil {
+// List returns recordings that started from "from" up to, not including, "to"
+// (Unix ms). The browser sends the bounds, so a day follows the viewer's clock.
+func (s *Service) List(camera string, from, to int64) (map[string]any, error) {
+	// Two days is more than any calendar day, also when the clocks change.
+	if from <= 0 || to <= from || to-from > 2*86_400_000 {
 		return nil, &Error{400, "Tanggal tidak valid."}
 	}
 	if camera != "" && !config.NameRE.MatchString(camera) {
 		return nil, &Error{400, "Nama kamera tidak valid."}
 	}
-	from := t.UnixMilli()
-	rows, err := s.st.ListSegments(camera, from, from+86_400_000)
+	rows, err := s.st.ListSegments(camera, from, to)
 	if err != nil {
 		return nil, &Error{500, "Gagal memuat rekaman."}
 	}
@@ -81,7 +76,7 @@ func (s *Service) List(camera, date string) (map[string]any, error) {
 			ID: r.ID, Camera: r.Camera, StartedAt: r.StartedAt, EndedAt: r.EndedAt, Bytes: r.Bytes,
 		})
 	}
-	return map[string]any{"date": date, "segments": segments}, nil
+	return map[string]any{"segments": segments}, nil
 }
 
 // ResolveFile returns the absolute path for a recording row after path safety checks.

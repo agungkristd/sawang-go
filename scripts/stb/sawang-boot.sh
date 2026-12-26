@@ -24,6 +24,10 @@ if ! mkdir -p "$RUN" 2>/dev/null || [ ! -w "$RUN" ]; then
 fi
 
 mkdir -p "$DATA"
+# Android starts this with umask 0. Other apps could then read the camera
+# passwords and replace the program.
+umask 077
+chmod 700 "$RUN"
 
 write_resolv() {
   # Android 4.4 has no /etc/resolv.conf. cloudflared is patched to read

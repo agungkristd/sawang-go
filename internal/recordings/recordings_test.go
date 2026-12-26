@@ -65,7 +65,7 @@ func TestSettingsListAndFile(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
-	res, err := svc.List("teras", "2026-12-25")
+	res, err := svc.List("teras", from, from+86_400_000)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -73,8 +73,14 @@ func TestSettingsListAndFile(t *testing.T) {
 	if len(segs) != 1 || segs[0].Camera != "teras" {
 		t.Fatalf("segments = %+v", segs)
 	}
-	if _, err := svc.List("", "25-12-2026"); err == nil {
-		t.Fatal("bad date accepted")
+	// The day ends exactly at "to": a recording that starts then belongs to the next day.
+	if res, _ := svc.List("teras", from-86_400_000, from); len(res["segments"].([]SegmentDTO)) != 0 {
+		t.Fatal("recording listed under the previous day")
+	}
+	for _, r := range [][2]int64{{0, 0}, {from, from}, {from, from + 3*86_400_000}} {
+		if _, err := svc.List("", r[0], r[1]); err == nil {
+			t.Fatalf("bad range %v accepted", r)
+		}
 	}
 	row, abs, err := svc.ResolveFile(segs[0].ID)
 	if err != nil {

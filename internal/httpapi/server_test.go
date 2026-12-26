@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net"
 	"net/http"
@@ -297,7 +298,7 @@ func TestSettingsRecordingsFiles(t *testing.T) {
 	id := rows[0].ID
 	_ = st.Close()
 
-	res, data = doReq(t, "GET", ts.URL+"/api/recordings?camera=teras&date=2026-12-25", nil, nil)
+	res, data = doReq(t, "GET", fmt.Sprintf("%s/api/recordings?camera=teras&from=%d&to=%d", ts.URL, start-3_600_000, start+3_600_000), nil, nil)
 	decoded := decode(t, data)
 	segs, _ := decoded["segments"].([]any)
 	if res.StatusCode != 200 || len(segs) != 1 {
@@ -560,5 +561,21 @@ func TestTunnelUserCanManageRecordingFolder(t *testing.T) {
 	_, data = doReq(t, "GET", ts.URL+"/api/recordings/usage", nil, cf)
 	if got := decode(t, data); got["limitBytes"] != 100e9 || got["folderOk"] != true {
 		t.Fatalf("usage = %v", got)
+	}
+}
+
+func TestAdbCannotBeOpenedFromOutside(t *testing.T) {
+	_, ts, _ := newTestServer(t)
+	cf := map[string]string{"CF-Connecting-IP": "1.2.3.4"}
+	res, _ := doReq(t, "POST", ts.URL+"/api/auth/setup", map[string]any{"password": "rahasia1"}, cf)
+	cf["Cookie"] = strings.SplitN(res.Header.Get("Set-Cookie"), ";", 2)[0]
+	if res, _ := doReq(t, "POST", ts.URL+"/api/adb/open", nil, cf); res.StatusCode != 403 {
+		t.Fatalf("tunnel = %d, want 403", res.StatusCode)
+	}
+	if res, _ := doReq(t, "POST", ts.URL+"/api/adb/open", nil, map[string]string{"Origin": "https://evil.example"}); res.StatusCode != 403 {
+		t.Fatalf("other website = %d, want 403", res.StatusCode)
+	}
+	if res, _ := doReq(t, "POST", ts.URL+"/api/adb/open", nil, map[string]string{"Origin": ts.URL}); res.StatusCode != 503 {
+		t.Fatalf("own page without the app = %d, want 503", res.StatusCode)
 	}
 }

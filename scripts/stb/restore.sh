@@ -50,6 +50,9 @@ esac
 
 stb "settings put global wifi_sleep_policy 2; settings put global auto_time 1"
 
+# Lets the "Buka ADB" button in Sawang enter the code in the settings app.
+stb "settings put secure enabled_accessibility_services com.sawang.boot/com.sawang.boot.AdbOpener; settings put secure accessibility_enabled 1"
+
 # Android skips boot broadcasts for an app that was never opened.
 stb "am start -n com.sawang.boot/.BootActivity" > /dev/null
 sleep 2

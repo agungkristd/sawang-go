@@ -33,6 +33,14 @@ The script installs everything, reboots the STB, and checks that Sawang and the 
 
 To record to a USB drive, open **Setelan rekaman** afterwards, choose **Ganti folder**, and pick the drive's shortcut.
 
+### Open ADB again
+
+The STB closes ADB every time it restarts. On the home network, open **Pembaruan** in Sawang and select **Buka ADB**. The TV shows the settings menu for a few seconds while the Sawang Boot app enters the code. The button does not work through the tunnel.
+
+After a factory reset the app is gone, so enter the code by hand: **Pengaturan > Tambah**, open the advanced settings at the end of the list, enter `80038828`, and select OK four times.
+
+The app's source is in `scripts/stb/apk`. `scripts/stb/build-apk.sh` builds it with the JDK and Android build tools in `.toolchain/`. Keep `tmp/boot-apk/sawang.keystore`: Android accepts an update only if it has the same signature.
+
 ## Release binaries
 
 Build all release artifacts into `dist/` without Docker:
