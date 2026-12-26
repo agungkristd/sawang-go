@@ -213,3 +213,28 @@ func TestDeleteRecordingsReportsFilesItCannotDelete(t *testing.T) {
 		t.Fatal("a file that still exists must stay listed")
 	}
 }
+
+func TestForgetMissingKeepsAnUnpluggedDrive(t *testing.T) {
+	s, usb := newDrive(t, 100_000_000_000)
+	gone := addSegment(t, s, usb, "teras", 3, 10)
+	addSegment(t, s, usb, "teras", 2, 10)
+	addSegment(t, s, usb, "tengah", 1, 10)
+	if err := os.Remove(gone); err != nil {
+		t.Fatal(err)
+	}
+	s.forgetMissing()
+	if rows, _ := s.st.ListAllSegments(); len(rows) != 2 {
+		t.Fatalf("rows after deleting one file = %d, want 2", len(rows))
+	}
+	// An unplugged drive leaves an empty mount point behind.
+	if err := os.Rename(usb, usb+"-unplugged"); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Mkdir(usb, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	s.forgetMissing()
+	if rows, _ := s.st.ListAllSegments(); len(rows) != 2 {
+		t.Fatalf("rows with the drive unplugged = %d, want 2", len(rows))
+	}
+}

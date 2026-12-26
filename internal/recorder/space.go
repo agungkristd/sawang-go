@@ -95,6 +95,29 @@ func segmentPath(r store.SegmentRow) (string, bool) {
 	return abs, strings.HasPrefix(abs, root+string(filepath.Separator))
 }
 
+// forgetMissing drops the rows of recordings whose files were deleted by hand.
+// Without the camera's folder nothing is dropped: the drive may only be
+// unplugged.
+func (s *Service) forgetMissing() {
+	rows, err := s.st.ListAllSegments()
+	if err != nil {
+		return
+	}
+	for _, r := range rows {
+		path, ok := segmentPath(r)
+		if !ok {
+			continue
+		}
+		if _, err := os.Stat(path); !os.IsNotExist(err) {
+			continue
+		}
+		folder, _, _ := strings.Cut(filepath.ToSlash(r.Path), "/")
+		if isDir(filepath.Join(r.Dir, folder)) {
+			_ = s.st.DeleteSegment(r.ID)
+		}
+	}
+}
+
 var (
 	ErrCameraExists = errors.New("Kamera ini masih ada. Hapus kameranya dulu.")
 	ErrNotDeleted   = errors.New("Sebagian rekaman tidak bisa dihapus. Periksa izin folder rekaman.")

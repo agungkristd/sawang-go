@@ -557,6 +557,7 @@ func syncDir(dir string) {
 
 func (s *Service) sweepLoop() {
 	defer s.wg.Done()
+	s.forgetMissing()
 	s.Sweep()
 	t := time.NewTicker(60 * time.Second)
 	defer t.Stop()
