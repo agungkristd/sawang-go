@@ -131,6 +131,10 @@
   .app-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   @media (min-width: 900px) { .app-main { min-height: 100vh; min-height: 100dvh; } }
   .mobile-bar { display: none; }
+  .pull-refresh { position: fixed; top: -44px; top: calc(env(safe-area-inset-top) - 44px); left: 50%; z-index: 150; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--glass-border); border-radius: 50%; background: var(--surface); box-shadow: var(--glass-shadow); color: var(--muted); pointer-events: none; transition: none; }
+  .pull-refresh.ready { background: var(--accent); color: var(--on-accent); }
+  .pull-refresh.loading svg { animation: pull-spin .8s linear infinite; }
+  @keyframes pull-spin { to { transform: rotate(360deg); } }
   .nav-backdrop { display: none; }
   .sidebar { width: 84px; flex: none; position: -webkit-sticky; position: sticky; top: 0; z-index: 40; display: flex; flex-direction: column; align-items: stretch; height: 100vh; height: 100dvh; padding: 16px 10px 14px; background: var(--surface); border-right: 1px solid var(--line); }
   .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
