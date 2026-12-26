@@ -56,6 +56,21 @@ type SegmentDTO struct {
 	Bytes     int64  `json:"bytes"`
 }
 
+// Days lists the days that have recordings, on the viewer's clock.
+func (s *Service) Days(camera string, offsetMinutes int) ([]string, error) {
+	if camera != "" && !config.NameRE.MatchString(camera) {
+		return nil, &Error{400, "Nama kamera tidak valid."}
+	}
+	if offsetMinutes < -14*60 || offsetMinutes > 14*60 {
+		return nil, &Error{400, "Zona waktu tidak valid."}
+	}
+	days, err := s.st.RecordingDays(camera, offsetMinutes)
+	if err != nil {
+		return nil, &Error{500, "Gagal memuat rekaman."}
+	}
+	return days, nil
+}
+
 // List returns recordings that started from "from" up to, not including, "to"
 // (Unix ms). The browser sends the bounds, so a day follows the viewer's clock.
 func (s *Service) List(camera string, from, to int64) (map[string]any, error) {

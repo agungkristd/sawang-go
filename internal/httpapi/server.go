@@ -617,6 +617,19 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request, urlPath string
 	case urlPath == "/api/update/apply" && r.Method == http.MethodPost:
 		s.upd.Apply()
 		writeJSON(w, 200, s.upd.Status())
+	case urlPath == "/api/recordings/days" && r.Method == http.MethodGet:
+		offset, err := strconv.Atoi(r.URL.Query().Get("offset"))
+		if err != nil {
+			writeError(w, 400, "Zona waktu tidak valid.")
+			return
+		}
+		days, err := s.rec.Days(r.URL.Query().Get("camera"), offset)
+		if err != nil {
+			status, msg := statusError(err)
+			writeError(w, status, msg)
+			return
+		}
+		writeJSON(w, 200, map[string]any{"days": days})
 	case urlPath == "/api/recordings" && r.Method == http.MethodGet:
 		q := r.URL.Query()
 		from, _ := strconv.ParseInt(q.Get("from"), 10, 64)

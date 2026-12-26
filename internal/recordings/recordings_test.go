@@ -1,8 +1,10 @@
 package recordings
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -94,5 +96,40 @@ func TestSettingsListAndFile(t *testing.T) {
 	}
 	if _, _, err := svc.ResolveFile(9999); err == nil || err.Error() != "Rekaman tidak ditemukan." {
 		t.Fatalf("missing = %v", err)
+	}
+}
+
+func TestDaysFollowTheViewersClock(t *testing.T) {
+	st, err := store.Open(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	// 02:00 on 26 December in Jakarta is still 25 December in UTC.
+	at := time.Date(2026, 12, 25, 19, 0, 0, 0, time.UTC).UnixMilli()
+	for i, cam := range []string{"teras", "teras", "tengah"} {
+		seg := store.SegmentInput{Camera: cam, Dir: "/x", Path: fmt.Sprintf("%d.mp4", i), StartedAt: at + int64(i)*86_400_000, EndedAt: at + 1, Bytes: 1}
+		if err := st.InsertSegment(seg); err != nil {
+			t.Fatal(err)
+		}
+	}
+	svc := &Service{st: st}
+	for _, c := range []struct {
+		cam    string
+		offset int
+		want   string
+	}{
+		{"teras", 7 * 60, "2026-12-26 2026-12-27"},
+		{"teras", 0, "2026-12-25 2026-12-26"},
+		{"", 7 * 60, "2026-12-26 2026-12-27 2026-12-28"},
+		{"none", 0, ""},
+	} {
+		days, err := svc.Days(c.cam, c.offset)
+		if err != nil || days == nil || strings.Join(days, " ") != c.want {
+			t.Errorf("Days(%q, %d) = %v, %v; want %q", c.cam, c.offset, days, err, c.want)
+		}
+	}
+	if _, err := svc.Days("", 9999); err == nil {
+		t.Error("bad offset accepted")
 	}
 }

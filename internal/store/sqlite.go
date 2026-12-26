@@ -269,6 +269,28 @@ type CameraBytes struct {
 }
 
 // UsageByCamera sums recording sizes per folder and camera.
+// RecordingDays lists the days (YYYY-MM-DD) with recordings, on a clock
+// offsetMinutes ahead of UTC. An empty camera means all cameras.
+func (s *Store) RecordingDays(camera string, offsetMinutes int) ([]string, error) {
+	rows, err := s.db.Query(
+		"SELECT DISTINCT date(started_at / 1000 + ?1, 'unixepoch') AS day FROM recordings WHERE ?2 = '' OR camera = ?2 ORDER BY day",
+		offsetMinutes*60, camera,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	days := []string{}
+	for rows.Next() {
+		var day string
+		if err := rows.Scan(&day); err != nil {
+			return nil, err
+		}
+		days = append(days, day)
+	}
+	return days, rows.Err()
+}
+
 func (s *Store) UsageByCamera() ([]CameraBytes, error) {
 	rows, err := s.db.Query("SELECT dir, camera, SUM(bytes) FROM recordings GROUP BY dir, camera")
 	if err != nil {
