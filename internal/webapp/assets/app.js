@@ -1,14 +1,14 @@
-(()=>{var te,It,Lr,Oe,Qa,_a,Nt,va,Ot,tt,et,jt,sa=Symbol.for("pv"),wa={},Ta=[],Br=/^m(i|n|o|s|text|space)$/,Ht=Array.isArray,nt=Ta.slice,ze=Object.assign;function Ke(e){e&&e.parentNode&&e.remove()}function V(e,a,t){var i,o,r,s={},u=arguments.length;for(r in a)r=="key"?i=a[r]:r=="ref"&&typeof e!="function"?o=a[r]:s[r]=a[r];return u>2&&(s.children=u>3?nt.call(arguments,2):t),Xe(e,s,i,o,null)}function Xe(e,a,t,i,o){var r={type:e,props:a,key:t,ref:i,__k:null,__:null,__b:0,__e:null,__c:null,constructor:sa,__v:o||++It,__i:-1,__u:0};return!o&&te.vnode&&te.vnode(r),r}function Me(e){return e.children}function ya(e,a){this.props=e,this.context=a,this.__g=0}function Ve(e,a){if(a!=null){for(var t;a<e.__k.length;a++)if((t=e.__k[a])&&t.__e)return t.__e;if(typeof e.type!="function"||e.props.__P)return null}return e.__&&Ve(e.__,e.__i+1)}function at(e){(8&e.__g||(e.__g|=8,Oe.push(e),_a++))&&Qa==te.debounceRendering||((Qa=te.debounceRendering)||queueMicrotask)(Ut)}function Ut(){try{for(var e,a,t,i,o,r,s,u=1;Oe.length;)if(te.__k&&te.__k(),Oe.length>u&&Oe.sort(Nt),e=Oe.shift(),u=Oe.length,e&&8&e.__g&&(o=e.__P)&&(i=(a=e.__v).__e,r=[],s=[],(t=ze({constructor:sa},a)).__v=a.__v+1,te.vnode&&te.vnode(t),rt(o,t,a,e.__n,o.namespaceURI,32&a.__u?[i]:null,r,i||Ve(a),32&a.__u,s),t.__v=a.__v,t.__.__k[t.__i]=t,zt(r,t,s),a.__=a.__e=null,t.__e!=i))for(;(t=t.__)&&t.__c&&!t.props.__P;)t.__e=null,t.__k.some(function(d){return d&&(t.__e=d.__e)})}finally{(_a=Oe.length)&&(Qa||queueMicrotask)(Ut)}}function Ft(e,a,t,i,o,r,s,u,d,y,c){var w,m,l,p,b,g,S,_=i.__k||Ta;for(Ht(a)||(a=[a]),d=Dr(t,a,_,d,g=a.length),w=0;w<g;w++)(l=t.__k[w])!=null&&(m=~l.__i&&_[l.__i]||wa,l.__i=w,S=rt(e,l,m,o,r,s,u,d,y,c),p=l.__e,(m.ref!=l.ref||8&m.__u)&&(m.ref&&it(m.ref,null,l,m),l.ref&&c.push(l.ref,l.__c||p,l)),b=b||p,!(4&l.__u)||l.__v&&d&&d==m.__e&&typeof l.type=="function"?typeof l.type=="function"&&S!==void 0?d=S:p&&(d=p.nextSibling):d=Gt(l,d,e,!m.__v),m.__&&(m.__=m.__e=null),l.__u&=-21);return t.__e=b,d}function Dr(e,a,t,i,o){var r,s,u,d,y,c,w,m,l,p=t.length,b=p,g=0,S=0,_=e.__k=Array(o);for(r=0;r<o;r++)(s=a[r])!=null&&typeof s!="boolean"&&typeof s!="function"?(typeof s!="object"||s.constructor===String?s=_[r]=Xe(null,s):Ht(s)?s=_[r]=Xe(Me,{children:s}):s.constructor===sa&&s.__b?s=_[r]=Xe(s.type,s.props,s.key,s.ref,s.__v):_[r]=s,d=r+g,s.__=e,s.__b=e.__b+1,u=null,~(y=s.__i=Ar(s,t,d,b))&&(b--,(u=t[y])&&(u.__u|=2)),u&&u.__v?(s.__u|=16,y==d-1?g--:y==d+1?g++:y!=d&&(y>d?g--:g++,S=1)):(~y||(o>p?g--:o<p&&g++),typeof s.type!="function"&&(s.__u|=4))):_[r]=null;if(S){for(c=[],w=[],r=0;r<o;r++)if((s=_[r])&&16&s.__u){for(g=0,m=c.length;g<m;)c[l=g+m>>1]<s.__i?g=l+1:m=l;c[g]=s.__i,w[r]=g+1}for(g=c.length;r--;)w[r]&&(w[r]==g?g--:_[r].__u|=4)}if(b)for(r=0;r<p;r++)!(u=t[r])||2&u.__u||(u.__e==i&&(i=Ve(u)),ot(u,u));return i}function Gt(e,a,t,i){var o,r,s,u,d;if(typeof e.type=="function"){if(e.props.__P)return a;if(o=e.__k)for(r=0;r<o.length;r++)(s=o[r])&&(s.__=e,a=Gt(s,a,t,!1));return a}for(a&&!a.parentNode&&(a=Ve(e))&&!a.parentNode&&(a=null),u=e.__e,d=a;d&&d.nodeType==8;)d=d.nextSibling;for(u!=d&&(!i&&t.moveBefore&&u.parentNode?t.moveBefore(u,a):t.insertBefore(u,a||null)),a=u;(a=a&&a.nextSibling)&&a.nodeType==8&&!a.data.startsWith("$s"););return a}function Ar(e,a,t,i){var o,{key:r,type:s}=e,u=a[t],d=u&&!(2&u.__u);if(u===null&&r==null||d&&r==u.key&&s==u.type)return t;if(i>(d?1:0)){for(o=t-1;o>=0;o--)if((u=a[o])&&!(2&u.__u)&&r==u.key&&s==u.type)return o;for(o=t+1;o<a.length;o++)if((u=a[o])&&!(2&u.__u)&&r==u.key&&s==u.type)return o}return-1}function At(e,a,t){t==null&&(t=""),a[0]=="-"?e.setProperty(a,t):e[a]=t}function ka(e,a,t,i,o){var r,s;if(a=="style")if(typeof t=="string")e.style.cssText=t;else{if(typeof i=="string"&&(e.style.cssText=i=""),i)for(a in i)t&&a in t||At(e.style,a);if(t)for(a in t)i&&t[a]===i[a]||At(e.style,a,t[a])}else if(a[0]=="o"&&a[1]=="n")typeof t!="function"&&(t=null),(e.__e||(e.__e={}))[a]=t,t&&typeof i=="function"||(s=et[a]||(et[a]=Ir(a)),(e.__a||(e.__a={}))[a]=tt,r=a!=(a=a.replace(Ot,"$1")),(a=a.slice(2))[0]<"a"&&(a=a.toLowerCase()),t?e.addEventListener(a,s,r):e.removeEventListener(a,s,r));else{if(o=="http://www.w3.org/2000/svg")a=a.replace(/xlink(H|:h)/,"h").replace(/sName$/,"s");else if(a!="width"&&a!="height"&&a!="href"&&a!="list"&&a!="form"&&a!="tabIndex"&&a!="download"&&a!="rowSpan"&&a!="colSpan"&&a!="role"&&a!="popover"&&a in e)try{return void(e[a]=t==null?"":t)}catch(u){}if(typeof t=="function")return;t==null||t===!1&&a[4]!="-"?e.removeAttribute(a):e.setAttribute(a,a=="popover"&&t==1?"":t)}}function Ir(e){return function(a){var t=this.__e;if(t){if(t=t[e],a[va]==null)a[va]=tt++;else if(a[va]<this.__a[e])return;return t(te.event?te.event(a):a)}}}function rt(e,a,t,i,o,r,s,u,d,y){var c,w,m,l,p,b,g,S,_,R,P,F,x,M,f,C,I,G,W=a.type;if(a.constructor!==sa)return null;128&t.__u&&(d=32&t.__u,c=t.__c.__z)&&(a.__u|=d,w=r=[],c.nodeType==8?u=$a(c,r):r.push(c),u=r[0]||u),(c=te.__b)&&c(a);e:if(typeof W=="function"){m=s.length;try{if(S=a.props,_=(c=W.prototype)&&c.render,R=(c=W.contextType)&&i[c.__c],P=c?R?R.props.value:c.__:i,(l=t.__c)?(a.__c=l,2&l.__g&&(l.__g|=1)):(_?a.__c=l=new W(S,P):(a.__c=l=new ya(S,P),l.constructor=W,l.render=Or),R&&R.sub(l),l.state||(l.state={}),l.__n=i,l.__g|=8,l.__h=[],l.__k=[]),_&&(l.__s||(l.__s=l.state),W.getDerivedStateFromProps&&(l.__s==l.state&&(l.__s=ze({},l.__s)),ze(l.__s,W.getDerivedStateFromProps(S,l.__s)))),p=l.props,b=l.state,l.__v=a,t.__c){if(S!==p&&_&&!W.getDerivedStateFromProps&&l.componentWillReceiveProps&&l.componentWillReceiveProps(S,P),a.__v==t.__v&&!(8&l.__g)||!(4&l.__g)&&l.shouldComponentUpdate&&l.shouldComponentUpdate(S,l.__s,P)===!1){a.__v!=t.__v&&(l.props=S,l.state=l.__s,l.__g&=-9),a.__e=t.__e,a.__k=t.__k,a.__k.some(function(Z){Z&&(Z.__=a)}),Ta.push.apply(l.__h,l.__k),l.__k=[],l.__h.length&&s.push(l),u=Ve(t);break e}l.componentWillUpdate&&l.componentWillUpdate(S,l.__s,P),_&&l.componentDidUpdate&&l.__h.push(function(){l.componentDidUpdate(p,b,g)})}else _&&!W.getDerivedStateFromProps&&l.componentWillMount&&l.componentWillMount(),_&&l.componentDidMount&&l.__h.push(l.componentDidMount);l.context=P,l.props=S,l.__P=e,l.__g&=-5,F=te.__r,x=_?1:25;do l.__g&=-9,F&&F(a),c=l.render(l.props,l.state=l.__s,l.context);while(8&l.__g&&--x);_&&(Ta.push.apply(l.__h,l.__k),l.__k=[]),l.state=l.__s,l.getChildContext&&(i=ze({},i,l.getChildContext())),_&&t.__c&&l.getSnapshotBeforeUpdate&&(g=l.getSnapshotBeforeUpdate(p,b)),M=c&&c.type===Me&&c.key==null?c.props.children:c,S.__P&&(c=u,o=(e=S.__P).namespaceURI,d=r=null,t.props&&t.props.__P!=e&&(t.__k.some(function(Z){Z&&ot(Z,Z)}),t.__k=null),u=t.__k&&Ve(t,0)),u=Ft(e,M,a,t,i,o,r,s,u,d,y),S.__P&&(a.__e=null,u=c),a.__u&=-161,w&&w.some(Ke),l.__h.length&&s.push(l),1&l.__g&&(l.__g&=-4)}catch(Z){if(s.length=m,a.__v=null,d||r)if(Z&&Z.then){if(a.__u|=128|d,r){for(~(I=r.indexOf(u||void 0))||(I=r.length);(G=r[I-1])&&G.nodeType==8;)I--;for(;I<r.length;I++)if(G=r[I])if(r[I]=null,f){if(G==C)break}else{if(G.nodeType!=8)break;G.data.startsWith("$s")&&(C=$a(f=G))}}if(!f){for(;u&&u.nodeType==8&&u.nextSibling;)u=u.nextSibling;f=u}(c=$a(f=a.__c.__z||(a.__c.__z=f)))?(a.__e=f,u=c):a.__e=u,u=u&&u.nextSibling}else r&&r.some(Ke);else a.__e=t.__e;a.__k||(a.__k=t.__k||[]),a.__k.some(function(D){D&&(D.__=a)}),Z&&Z.then||Kt(a),(c=t.__c)&&c.__v!=a&&((a.__c=c).__v=a),te.__e(Z,a,t)}}else u=a.__e=Nr(t.__e,a,t,i,o,r,s,d,y,e);return(c=te.diffed)&&c(a),u}function $a(e,a){if(e&&e.nodeType==8&&e.data.startsWith("$s"))for(var t=1;e=e.nextSibling;){if(e.nodeType==8){if(e.data.startsWith("$s"))t++;else if(e.data.startsWith("/$s")&&!--t)return e}a&&a.push(e)}}function Kt(e){e&&(e.__c&&(e.__c.__g|=4),e.__k&&e.__k.some(Kt))}function zt(e,a,t){for(var i=0;i<t.length;)it(t[i++],t[i++],t[i++]);te.__c&&te.__c(a,e),e.some(function(o){try{e=o.__h,o.__h=[],e.some(function(r){r.call(o)})}catch(r){te.__e(r,o.__v)}})}function Nr(e,a,t,i,o,r,s,u,d,y){var c,w,m,l,p,b,g,S,_=t.props||wa,{props:R,type:P}=a;if(P=="svg"?o="http://www.w3.org/2000/svg":P=="math"?o="http://www.w3.org/1998/Math/MathML":o||(o="http://www.w3.org/1999/xhtml"),r){for(c=0;c<r.length;c++)if((p=r[c])&&(P?p.localName==P:p.nodeType==3)){e=p,r[c]=null;break}}if(!e){if(S=y.ownerDocument||document,!P)return S.createTextNode(R);e=S.createElementNS(o,P,R.is?R:y),u&&(te.__m&&te.__m(a,r),u=!1),r=null}if(P){if(y=P=="template"&&e.content||e,r=P=="textarea"&&R.defaultValue!=null?null:r&&nt.call(y.childNodes),!u&&r)for(_={},c=0;c<e.attributes.length;c++)_[(p=e.attributes[c]).name]=p.value;for(c in _)p=_[c],c=="dangerouslySetInnerHTML"?m=p:c=="children"||(c in R)||c=="value"&&("defaultValue"in R)||c=="checked"&&("defaultChecked"in R)||ka(e,c,null,p,o);for(c in R)p=R[c],c=="children"?l=p:c=="dangerouslySetInnerHTML"?w=p:c=="value"?b=p:c=="checked"?g=p:u&&typeof p!="function"||_[c]===p||ka(e,c,p,_[c],o);w?(u||m&&(w.__html==m.__html||w.__html==e.innerHTML)||(e.innerHTML=w.__html),a.__k=[]):(m&&(e.textContent=""),(P=="foreignObject"||o=="http://www.w3.org/1998/Math/MathML"&&Br.test(P))&&(o="http://www.w3.org/1999/xhtml"),Ft(y,l,a,t,i,o,r,s,r?r[0]:t.__k&&Ve(t,0),u,d),r&&r.some(Ke)),u&&P!="textarea"||(c="value",P=="progress"&&b==null?e.removeAttribute(c):b==null||b===e[c]&&(P!="progress"||b)||ka(e,c,b,_[c],o),c="checked",g!=null&&g!=e[c]&&ka(e,c,g,_[c],o))}else _===R||u&&e.data==R||(e.data=R);return e}function it(e,a,t,i){try{typeof e=="function"?a?a.__x=e(a)||1:i&&(i=i.__c||i.__e)&&(a=i.__x)&&(i.__x=null,typeof a=="function"?a():e(null)):e.current=a}catch(o){te.__e(o,t)}}function ot(e,a,t){var i,o,r,s;if(te.unmount&&te.unmount(e),!(i=e.ref)||i.current&&i.current!=e.__e||it(i,null,a,e),i=e.__c){if(i.componentWillUnmount)try{i.componentWillUnmount()}catch(u){te.__e(u,a)}i.__P=i.__n=null}if(i=e.__k)for(s=0;s<i.length;s++)i[s]&&ot(i[s],a,typeof e.type!="function"||t&&!e.props.__P);t||((i=e.__c)&&(i=i.__z)&&(o=$a(i,r=[]))&&(i==e.__e&&r.some(Ke),Ke(o),Ke(i)),Ke(e.__e)),e.__e=e.__c=e.__=null}function Or(e,a,t){return this.constructor(e,t)}function Vt(e,a){var t,i,o,r;te.__&&te.__(e,a),a.nodeType==9&&(a=a.documentElement),i=(t=e&&32&e.__u)?null:a.__k,a.__k=Xe(Me,{children:[e]}),o=[],r=[],rt(a,a.__k,i||wa,wa,a.namespaceURI,i?null:a.firstChild?nt.call(a.childNodes):null,o,i?i.__e:a.firstChild,t,r),zt(o,a.__k,r),a.__k.props.children=null}function Wt(e){function a(t){var i,o;return this.getChildContext||(i=new Set,(o={})[a.__c]=this,this.getChildContext=function(){return o},this.shouldComponentUpdate=function(r){this.props.value!=r.value&&i.forEach(function(s){s.__g|=4,at(s)})},this.sub=function(r){i.add(r);var s=r.componentWillUnmount;r.componentWillUnmount=function(){i.delete(r),s&&s.call(r)}}),t.children}return a.__c="__cC"+jt++,a.__=e,a.Provider=(a.Consumer=function(t,i){return t.children(i)}).contextType=a,a}function jr(e){return e.children}function qt(e,a){return Xe(jr,{__P:a,children:e})}te={__e:function(e,a,t,i){for(var o,r,s;a=a.__;)if((o=a.__c)&&(a=o.__v)&&!(1&o.__g)){o.__g|=4;try{if((s=(r=o.constructor)&&r.getDerivedStateFromError)&&o.setState(r.getDerivedStateFromError(e)),o.componentDidCatch&&(o.componentDidCatch(e,i||{}),s=1),s&&8&o.__g)return void(o.__g|=2)}catch(u){e=u}}throw _a=0,e}},It=0,Lr=function(e){return e!=null&&e.constructor===sa},ya.prototype.setState=function(e,a){var t=this.__s;t&&t!=this.state||(t=this.__s=ze({},this.state)),typeof e=="function"&&(e=e(ze({},t),this.props)),e&&(ze(t,e),this.__v&&(a&&this.__k.push(a),at(this)))},ya.prototype.forceUpdate=function(e){this.__v&&(this.__g|=4,e&&this.__h.push(e),at(this))},ya.prototype.render=Me,Oe=[],_a=0,Nt=function(e,a){return e.__v.__b-a.__v.__b},va=Symbol(),Ot=/(PointerCapture)$|Capture$/i,tt=0,et={},jt=0;var tn,$e,Jt,st=Object.is,ua=0,nn=[],Sa=[],be=te,{__r:Zt,diffed:Yt,__c:Xt,unmount:Qt}=be;function Pa(e){var a=tn++;be.__h&&be.__h($e,a,ua||e),ua=0;var t=$e.__H||($e.__H={__:[],__h:[]});return t.__[a]||(t.__[a]={})}function h(e){return ua=1,Hr(sn,e)}function Hr(e,a,t){var i,o=Pa(2);return o.t=e,o.__c||(o.__=[t?t(a):sn(void 0,a),function(r){var s=(o.__N||o.__)[0],u=o.t(s,r);st(s,u)||(o.__N=[u,o.__[1]],o.__c.setState({}))}],o.__c=$e,$e.__f||($e.__f=!0,$e.shouldComponentUpdate=(i=$e.shouldComponentUpdate,function(r,s,u){var d=this.__H;if(!d)return!0;var y=!1,c=this.props!=r;if(d.__.some(function(m){m.__N&&(y=!0,st(m.__[0],m.__N[0])||(c=!0))}),i){var w=i.call(this,r,s,u);return y?w||c:w}return!y||c}))),o.__}function B(e,a){var t=Pa(3);!be.__s&&on(t.__H,a)&&(t.__P=!0,t.__=e,t.u=a,$e.__H.__h.push(t))}function U(e){return ua=5,Qe(function(){return{current:e}},[])}function Qe(e,a){var t=Pa(7);return on(t.__H,a)&&(t.__=e(),t.__H=a),t.__}function da(e,a){return ua=8,Qe(function(){return e},a)}function he(e){var a=$e.context[e.__c],t=Pa(9);return t.c=e,a?(t.__==null&&(t.__=!0,a.sub($e)),a.props.value):e.__}function rn(e){for(var a,t=[],i=function(){try{la(a)}catch(o){e?be.__e(o,{__:(a=a.__P)&&a.__v}):(a.__c=function(){throw o},t.push(a))}};a=Sa.shift();)i();Sa=t}function Ur(){var e;do for(rn(1);e=nn.shift();){var a=e.__H;if(e.__P&&a)try{a.__h.some(la),a.__h.some(lt),a.__h=[]}catch(t){a.__h=[],be.__e(t,e.__v)}}while(Sa.length)}be.__k=rn,be.__r=function(e){Zt&&Zt(e);var a=e.__c,t=a.__H;t&&($e==a?a.__h=[]:(t.__h.some(la),t.__h.some(lt)),t.__h=[],t.__.some(function(i){i.__N&&(i.__=i.__N),i.u=i.__N=void 0})),$e=a,tn=0},be.diffed=function(e){Yt&&Yt(e);var a=e.__c;a&&a.__H&&(a.__H.__h.length&&an(nn.push(a)),a.__H.__.some(function(t){t.u&&(t.__H=t.u)})),$e=null},be.__c=function(e,a){a.some(function(t){try{t.__h.some(la),t.__h=t.__h.filter(function(i){return!i.__||lt(i)})}catch(i){t.__h=[function(){throw i}]}}),Xt&&Xt(e,a)},be.unmount=function(e){Qt&&Qt(e);var a,t,i=e.__c;i&&i.__H&&(i.__H.__.some(function(o){try{if(o.__P&&o.__c){if(t===void 0){for(t=e.__;t&&(!t.__c||!t.__c.__P);)t=t.__;t=t&&t.__c}o.__P=t,an(Sa.push(o))}else la(o)}catch(r){a=r}}),i.__H=void 0,a&&be.__e(a,i.__v))};var en=typeof requestAnimationFrame=="function";function Fr(e){var a=function(){clearTimeout(t),en&&cancelAnimationFrame(i),setTimeout(e)},t=setTimeout(a,35),i=en&&requestAnimationFrame(a)}function an(e){e!=1&&Jt==be.requestAnimationFrame||((Jt=be.requestAnimationFrame)||Fr)(Ur)}function la(e){var a=e.__c;typeof a=="function"&&(e.__c=void 0,a())}function lt(e){e.__c=e.__()}function on(e,a){return!e||e.length!=a.length||a.some(function(t,i){return!st(t,e[i])})}function sn(e,a){return typeof a=="function"?a(e):a}var un=function(e,a,t,i){var o;a[0]=0;for(var r=1;r<a.length;r++){var s=a[r++],u=a[r]?(a[0]|=s?1:2,t[a[r++]]):a[++r];s===3?i[0]=u:s===4?i[1]=Object.assign(i[1]||{},u):s===5?(i[1]=i[1]||{})[a[++r]]=u:s===6?i[1][a[++r]]+=u+"":s?(o=e.apply(u,un(e,u,t,["",null])),i.push(o),u[0]?a[0]|=2:(a[r-2]=0,a[r]=o)):i.push(u)}return i},ln=new Map;function z(e){var a=ln.get(this);return a||(a=new Map,ln.set(this,a)),(a=un(this,a.get(e)||(a.set(e,a=function(t){for(var i,o,r=1,s="",u="",d=[0],y=function(m){r===1&&(m||(s=s.replace(/^\s*\n\s*|\s*\n\s*$/g,"")))?d.push(0,m,s):r===3&&(m||s)?(d.push(3,m,s),r=2):r===2&&s==="..."&&m?d.push(4,m,0):r===2&&s&&!m?d.push(5,0,!0,s):r>=5&&((s||!m&&r===5)&&(d.push(r,0,s,o),r=6),m&&(d.push(r,m,0,o),r=6)),s=""},c=0;c<t.length;c++){c&&(r===1&&y(),y(c));for(var w=0;w<t[c].length;w++)i=t[c][w],r===1?i==="<"?(y(),d=[d],r=3):s+=i:r===4?s==="--"&&i===">"?(r=1,s=""):s=i+s[0]:u?i===u?u="":s+=i:i==='"'||i==="'"?u=i:i===">"?(y(),r=1):r&&(i==="="?(r=5,o=s,s=""):i==="/"&&(r<5||t[c][w+1]===">")?(y(),r===3&&(d=d[0]),r=d,(d=d[0]).push(2,0,r),r=0):i===" "||i==="\t"||i===`
-`||i==="\r"?(y(),r=2):s+=i),r===3&&s==="!--"&&(r=4,d=d[0])}return y(),d}(e)),a),arguments,[])).length>1?a:a[0]}var me=Wt({toast:()=>{},askConfirm:async()=>!1});var ca={Tutup:"Close",Batal:"Cancel",Hapus:"Delete",Ubah:"Edit",Tambah:"Add",Simpan:"Save","Menyimpan…":"Saving…","Coba lagi":"Try again",Kamera:"Camera",Tanggal:"Date",Rekaman:"Recordings","tidak ada keterangan":"no details","Gagal menyimpan.":"Could not save.","Buka menu":"Open menu","Tutup menu":"Close menu","Navigasi utama":"Main navigation",Pantau:"Watch","Kelola kamera":"Manage cameras",Aplikasi:"App",Pindai:"Scan","Pindai jaringan":"Scan network","Tambah kamera":"Add camera",Tampilan:"Appearance",Setelan:"Settings","Setelan rekaman":"Recording settings",Pembaruan:"Updates","Ada pembaruan":"Update available",Keluar:"Log out",Masuk:"Log in","Buat kata sandi":"Create a password","Kata sandi":"Password","Ulangi kata sandi":"Repeat password","Simpan kata sandi":"Save password","Kata sandi ini dipakai untuk membuka aplikasi.":"You will use this password to open the app.","Masukkan kata sandi untuk membuka aplikasi.":"Enter the password to open the app.","Sembunyikan kata sandi":"Hide password","Tampilkan kata sandi":"Show password","Kata sandi tidak sama.":"The passwords do not match.","Kata sandi belum diisi.":"Enter the password.","Gagal masuk.":"Could not log in.","Kata sandi saat ini":"Current password","Kata sandi baru":"New password","Ulangi kata sandi baru":"Repeat new password","Kata sandi baru tidak sama.":"The new passwords do not match.","Kata sandi diperbarui":"Password updated","Pakai kata sandi lama":"Use the old password","Lupa kata sandi lama?":"Forgot the old password?","Mode reset — kata sandi lama tidak perlu diisi.":"Reset mode: the old password is not needed.","Dipakai saat membuka Sawang dari tunnel.":"Used when you open Sawang through the tunnel.","Daftar kamera":"Camera list","Belum ada kamera":"No cameras yet","Belum ada kamera.":"No cameras yet.","Cari kamera di jaringan rumah, atau tambah manual pakai URL RTSP.":"Find cameras on your home network, or add one manually with an RTSP URL.","Gagal memuat daftar kamera. Pastikan layanan go2rtc berjalan.":"Could not load the camera list. Check that the go2rtc service is running.","Kamera {name} dihapus":"Camera {name} deleted","Gagal menghapus kamera: {reason}":"Could not delete the camera: {reason}","Hapus kamera":"Delete camera","Hapus kamera {name}?":"Delete camera {name}?","Aplikasi menghapus kamera ini dari daftar. Kamera fisik dan rekaman tidak dihapus.":"The app removes this camera from the list. The physical camera and its recordings are kept.","Memindai jaringan…":"Scanning the network…","jaringan lokal":"the local network","{count} perangkat ditemukan di {subnet}.":"Devices found on {subnet}: {count}.","Tidak ada kamera ditemukan di {subnet}. Kamera yang tidak merespons ONVIF bisa ditambah lewat URL RTSP.":"No cameras found on {subnet}. You can add a camera that does not answer ONVIF with its RTSP URL.","Gagal memindai: {reason}":"Scan failed: {reason}","Sudah ditambahkan ({name})":"Already added ({name})","Pindai ulang":"Scan again",Menghubungkan:"Connecting","Menghubungkan…":"Connecting…",Gagal:"Failed","Video langsung {name}":"Live video {name}","Buka detail kamera":"Open camera details","Matikan suara":"Turn sound off","Nyalakan suara":"Turn sound on",Suara:"Sound","Ambil gambar JPG":"Take a JPG snapshot","Simpan gambar JPG":"Save a JPG snapshot","Layar penuh":"Full screen","Keluar layar penuh":"Exit full screen","Zoom digital":"Digital zoom",Perkecil:"Zoom out",Perbesar:"Zoom in","Reset zoom ke 1.0x":"Reset zoom to 1.0x",Detail:"Details","Kontrol PTZ":"PTZ controls","Kiri atas":"Up left",Atas:"Up","Kanan atas":"Up right",Kiri:"Left",Kanan:"Right","Kiri bawah":"Down left",Bawah:"Down","Kanan bawah":"Down right","Gagal menggerakkan kamera: {reason}":"Could not move the camera: {reason}","server tidak bisa dihubungi":"the server cannot be reached","Video tidak muncul. Tutup aplikasi lain yang sedang menonton kamera ini, lalu coba lagi.":"No video appeared. Close other apps that are watching this camera, then try again.","Gagal memuat video.":"Could not load the video.","Gagal memutar video.":"Could not play the video.","Video tersendat.":"The video stalled.","Video tidak dapat diputar.":"The video cannot be played.","Browser tidak mendukung pemutaran video ini.":"This browser cannot play this video.","Gagal menghubungkan.":"Could not connect.","Koneksi terputus.":"Connection lost.","Server tidak bisa dihubungi lewat tunnel. Coba lagi.":"The server cannot be reached through the tunnel. Try again.","Ubah kamera":"Edit camera","Nama kamera":"Camera name","contoh: teras":"example: porch","Merek kamera":"Camera brand",Otomatis:"Automatic","{brand}: tidak perlu isian tambahan. Arah kamera bisa dikontrol otomatis lewat ONVIF.":"{brand}: nothing else to fill in. The camera direction can be controlled through ONVIF.","Nomor seri kamera (SN)":"Camera serial number (SN)","mis. E38485058":"e.g. E38485058","Opsional. Isi kalau ingin bisa menggeser arah kamera (atas/bawah/kiri/kanan) dari aplikasi ini. Kalau kamera sudah mendukung ONVIF, kolom ini boleh dikosongkan. SN ada di stiker kamera.":"Optional. Fill this in to turn the camera (up/down/left/right) from this app. If the camera supports ONVIF, you can leave it empty. The SN is on the camera sticker.","IP kamera":"Camera IP","Nama pengguna":"Username","Alamat video kamera (opsional)":"Camera video address (optional)","rtsp://... atau /live/ch0":"rtsp://... or /live/ch0","Rekam kamera ini":"Record this camera","Kalau alamat video dikosongkan, aplikasi mencarinya otomatis.":"If you leave the video address empty, the app looks for it.","Pratinjau kamera":"Camera preview","Uji koneksi":"Test connection","Menguji…":"Testing…","Menguji koneksi…":"Testing the connection…","Terhubung: {camera}":"Connected: {camera}","Terhubung. Menunggu video…":"Connected. Waiting for video…",Langsung:"Live","Nama kamera belum diisi.":"Enter a camera name.","Alamat video harus diawali rtsp:// atau /.":"The video address must start with rtsp:// or /.","Isi IP kamera atau alamat video kamera.":"Enter the camera IP or the camera video address.","Kamera {name} diperbarui":"Camera {name} updated","Kamera {old} diubah menjadi {name}":"Camera {old} renamed to {name}","Kamera {name} ditambahkan":"Camera {name} added","Kamera {name} ditambahkan ({camera})":"Camera {name} added ({camera})","Kamera ditambahkan, tapi pengaturan rekaman gagal: {reason}":"The camera was added, but its recording setting failed: {reason}","← Semua kamera":"← All cameras","Semua kamera":"All cameras","Detail kamera":"Camera details","Menghubungkan perekam…":"Connecting the recorder…","Rekaman gagal: {reason}":"Recording failed: {reason}","Rekaman mati untuk kamera ini. Aktifkan di Setelan rekaman.":"Recording is off for this camera. Turn it on in Recording settings.","Rekaman {name} diaktifkan":"Recording turned on for {name}","Rekaman {name} dimatikan":"Recording turned off for {name}","Gagal mengubah pengaturan rekaman: {reason}":"Could not change the recording setting: {reason}","Memutar {from}–{to}":"Playing {from}–{to}","Putar dan unduh hasil rekaman":"Play and download recordings","Pilih rekaman untuk memutar.":"Choose a recording to play.","Tutup pemutaran":"Close player","Memuat rekaman…":"Loading recordings…","Gagal memuat rekaman: {reason}":"Could not load recordings: {reason}","Belum ada rekaman pada tanggal ini.":"No recordings on this date.",Unduh:"Download","Posisi video":"Video position",Bisukan:"Mute",Jeda:"Pause",Putar:"Play","Kembali ke kamera":"Back to camera","Rekaman tidak dapat diputar di browser ini (kode {code}).":"This browser cannot play the recording (code {code}).","Folder, retensi, durasi segmen, dan kamera yang direkam":"Folder, retention, segment length, and recorded cameras","Berlaku untuk semua kamera.":"Applies to all cameras.","Folder rekaman":"Recording folder","Ganti folder":"Change folder","Hapus rekaman setelah (hari)":"Delete recordings after (days)","Batas total ukuran rekaman (GB)":"Total size limit for recordings (GB)","Durasi tiap video rekaman (menit)":"Length of each recorded video (minutes)","Kamera yang direkam":"Recorded cameras","Kamera yang dipilih direkam terus-menerus. Tiap video rekaman berisi 1–15 menit sesuai durasi yang dipilih.":"Selected cameras record continuously. Each video holds 1–15 minutes, as set above.","Simpan pengaturan":"Save settings","Setelan rekaman disimpan":"Recording settings saved","Gagal memuat setelan rekaman.":"Could not load the recording settings.","Gagal menyimpan setelan rekaman.":"Could not save the recording settings.","Pemakaian penyimpanan":"Storage usage","terpakai dari batas {limit} ({percent})":"used of the {limit} limit ({percent})","Rekaman {name}":"{name} recordings","Rekaman {name} (kamera sudah dihapus)":"{name} recordings (camera deleted)","Hapus rekaman":"Delete recordings","Menghapus…":"Deleting…","Hapus semua rekaman {name}?":"Delete all {name} recordings?","{size} rekaman dari kamera yang sudah dihapus ini akan dihapus permanen.":"{size} of recordings from this deleted camera will be deleted permanently.","Rekaman {name} dihapus":"{name} recordings deleted","Gagal menghapus rekaman: {reason}":"Could not delete the recordings: {reason}","Kamera ini masih ada. Hapus kameranya dulu.":"This camera still exists. Delete the camera first.","Sebagian rekaman tidak bisa dihapus. Periksa izin folder rekaman.":"Some recordings could not be deleted. Check the permissions of the recording folder.","Ruang tersisa untuk rekaman":"Space left for recordings","Rekaman terlama otomatis dihapus saat penyimpanan penuh.":"The oldest recordings are deleted automatically when storage is full.","Disk tempat rekaman: {free} kosong dari kapasitas {total}.":"Recording disk: {free} free of {total}.","Batas {limit} lebih besar dari ruang kosong di disk ini.":"The {limit} limit is larger than the free space on this disk.","Gagal memuat pemakaian penyimpanan.":"Could not load the storage usage.","Folder rekaman tidak ditemukan. Periksa apakah USB terpasang.":"The recording folder was not found. Check that the USB drive is connected.","Pilih folder":"Choose a folder","Path folder":"Folder path",Buka:"Open","Memuat daftar folder…":"Loading folders…","Tidak ada subfolder.":"No subfolders.","tidak bisa ditulis":"read-only","Nama folder baru":"New folder name","Buat folder":"Create folder","Pilih folder ini":"Choose this folder","Nama folder belum diisi.":"Enter a folder name.","Gagal membuka folder.":"Could not open the folder.","Kembalikan default":"Restore defaults","Nama aplikasi*":"App name*","Label lokasi":"Location label","Contoh: Restoran A":"Example: Restaurant A","Warna latar":"Background color","Pilihan warna latar":"Background color choices",Kertas:"Paper",Hangat:"Warm",Sejuk:"Cool",Mawar:"Rose",Gelap:"Dark","Dipakai jika gambar latar kosong.":"Used when there is no background image.","Gambar latar":"Background image","Pilih gambar latar":"Choose a background image","Ganti gambar":"Change image","Pilih gambar":"Choose image","Hapus gambar":"Remove image","Gambar aktif":"Image in use","Belum ada gambar":"No image yet","JPG, PNG, atau WebP · maks. 2 MB":"JPG, PNG, or WebP · max. 2 MB","Simpan perubahan":"Save changes",Pratinjau:"Preview","Berlaku di halaman utama, halaman masuk, judul tab, dan nama aplikasi terpasang.":"Applies to the main page, login page, tab title, and installed app name.","Tampilan disimpan":"Appearance saved","Kembalikan tampilan ke default?":"Restore the default appearance?","Nama aplikasi, label lokasi, warna, dan gambar latar akan dikembalikan ke tampilan awal.":"The app name, location label, color, and background image go back to their defaults.",Kembalikan:"Restore","Tampilan dikembalikan ke default":"Default appearance restored","Gambar gagal diproses.":"Could not process the image.","Gambar tidak bisa dibaca.":"The image cannot be read.","Gambar kosong.":"The image is empty.","Gambar terlalu besar. Pilih gambar lain.":"The image is too large. Choose another one.","Gambar terlalu besar setelah diperkecil. Pilih gambar lain.":"The image is still too large after resizing. Choose another one.","{title} — Pantau kamera rumah":"{title} — Watch your home cameras","Perangkat ini tidak mendukung pembaruan dari aplikasi. Jalankan git pull lalu docker compose up -d --build di server.":"This device cannot update from the app. Run git pull, then docker compose up -d --build on the server.","Sawang {version} tersedia":"Sawang {version} is available","Versi terpasang: {version}":"Installed version: {version}","Anda menggunakan versi terbaru.":"You are using the latest version.","Pembaruan belum pernah diperiksa.":"Updates have not been checked yet.","Terakhir diperiksa {time}":"Last checked {time}","Memeriksa…":"Checking…","Periksa pembaruan":"Check for updates",Perbarui:"Update","Perbarui ke {version}":"Update to {version}","Perbarui ke {version}?":"Update to {version}?","Aplikasi akan dimulai ulang. Perekaman berhenti selama proses tersebut.":"The app will restart. Recording stops while it does.","Unduh pembaruan":"Download","Periksa berkas":"Check",Pasang:"Install","Mengunduh {version}":"Downloading {version}","Memeriksa {version}":"Checking {version}","Memasang {version}":"Installing {version}","{version} terpasang":"{version} is installed","{done} dari {total}":"{done} of {total}","Menghubungi GitHub…":"Contacting GitHub…","Memastikan berkas utuh dan asli.":"Making sure the file is complete and genuine.","Aplikasi dimulai ulang. Halaman ini memuat ulang sendiri.":"The app is restarting. This page reloads by itself.","Lebih lama dari biasanya. Kalau aplikasi tidak kembali dalam beberapa menit, cabut lalu sambungkan kembali daya perangkat.":"This is taking longer than usual. If the app is not back in a few minutes, unplug the device, then plug it back in.","Memuat ulang halaman…":"Reloading the page…","Kemajuan pembaruan":"Update progress","Pembaruan gagal. Coba lagi.":"The update failed. Try again.","Tidak dapat memeriksa pembaruan.":"Could not check for updates.","Bagian setelan":"Settings sections","Kembali ke daftar setelan":"Back to the settings list",Bahasa:"Language","Bahasa aplikasi":"App language","Berlaku di perangkat ini saja.":"Applies to this device only.",Tema:"Theme",Terang:"Light","Tema, nama, label lokasi, dan latar aplikasi":"Theme, app name, location label, and background","Kata sandi hanya bisa diubah dari jaringan lokal.":"The password can only be changed from the local network.",ADB:"ADB","ADB sudah terbuka":"ADB is already open","ADB hanya bisa dibuka dari WiFi rumah, di STB yang mendukungnya.":"ADB can only be opened from the home Wi-Fi, on a set-top box that supports it.","Akses ADB":"ADB access","Untuk perbaikan STB dari komputer. Tertutup lagi setiap STB dinyalakan ulang.":"For repairing the set-top box from a computer. It closes again whenever the box restarts.","Terbuka di {address}":"Open at {address}",Tertutup:"Closed","Buka ADB":"Open ADB","Membuka…":"Opening…","Layar TV akan menampilkan menu Pengaturan selama beberapa detik.":"The TV shows the settings menu for a few seconds.","ADB tidak terbuka. Coba lagi, atau buka lewat menu Pengaturan di TV.":"ADB did not open. Try again, or open it from the settings menu on the TV.","ADB sedang dibuka. Tunggu sebentar.":"ADB is being opened. Wait a moment.","Perangkat ini tidak mendukung pembukaan ADB dari aplikasi.":"This device cannot open ADB from the app.","ADB hanya bisa dibuka dari jaringan lokal.":"ADB can only be opened from the local network.","Permintaan ditolak.":"The request was refused.","Ada rekaman: {day}":"Recordings: {day}","Ada rekaman: {from} – {to} ({count} hari)":"Recordings: {from} – {to} ({count} days)","ada rekaman":"has recordings","Pilih jam":"Choose an hour","Semua jam ({count})":"All hours ({count})","Halaman rekaman":"Recording pages","Halaman {page}":"Page {page}","Halaman sebelumnya":"Previous page","Halaman berikutnya":"Next page","Ke halaman":"Go to page","Zona waktu tidak valid.":"The timezone is not valid.","Pilih tanggal":"Choose a date","Bulan sebelumnya":"Previous month","Bulan berikutnya":"Next month","Hari ini":"Today",Januari:"January",Februari:"February",Maret:"March",April:"April",Mei:"May",Juni:"June",Juli:"July",Agustus:"August",September:"September",Oktober:"October",November:"November",Desember:"December",Min:"Sun",Sen:"Mon",Sel:"Tue",Rab:"Wed",Kam:"Thu",Jum:"Fri",Sab:"Sat","Data tidak valid.":"The data is not valid.","Data yang dikirim tidak valid.":"The submitted data is not valid.","Data JSON tidak valid.":"The JSON data is not valid.","Metode tidak didukung.":"This method is not supported.","Tidak ditemukan.":"Not found.","Perlu masuk.":"You need to log in.","Fitur ini belum tersedia di port Go.":"This feature is not available in the Go version yet.","Terlalu banyak percobaan. Coba lagi nanti.":"Too many attempts. Try again later.","Kata sandi belum dibuat.":"No password has been created yet.","Kata sandi salah.":"The password is wrong.","Kata sandi sudah dibuat.":"A password already exists.","Kata sandi minimal 6 karakter.":"The password must be at least 6 characters.","Kata sandi hanya bisa diubah dari jaringan lokal.":"The password can only be changed from the local network.","Kata sandi diatur lewat variabel lingkungan SAWANG_PASSWORD.":"The password is set by the SAWANG_PASSWORD environment variable.","Kata sandi saat ini belum diisi.":"Enter the current password.","Kata sandi saat ini salah.":"The current password is wrong.","Kata sandi gagal disimpan.":"Could not save the password.","Gagal menyimpan kata sandi.":"Could not save the password.","Gagal membuat sesi.":"Could not create a session.","Layanan go2rtc tidak berjalan.":"The go2rtc service is not running.","Gagal memindai jaringan.":"Could not scan the network.","Nama kamera hanya boleh huruf kecil, angka, - atau _, maksimal 32 karakter.":"A camera name can only use lowercase letters, numbers, - or _, up to 32 characters.","Nama kamera tidak valid.":"The camera name is not valid.","Nama kamera tidak boleh berakhiran _sub.":"A camera name cannot end with _sub.","Nama kamera sudah dipakai.":"This camera name is already in use.","Merek kamera tidak valid.":"The camera brand is not valid.","Nomor seri tidak valid.":"The serial number is not valid.","Pilih merek kamera kalau ingin mengisi nomor seri.":"Choose a camera brand to use a serial number.","Nama pengguna tidak boleh berisi baris baru.":"The username cannot contain line breaks.","Kata sandi tidak boleh berisi baris baru.":"The password cannot contain line breaks.","URL harus dimulai dengan rtsp:// atau rtsps://.":"The URL must start with rtsp:// or rtsps://.","Path harus dimulai dengan /.":"The path must start with /.","Alamat ONVIF harus dimulai dengan http:// atau https://.":"The ONVIF address must start with http:// or https://.","Port harus antara 1 dan 65535.":"The port must be between 1 and 65535.","Alamat IP tidak valid.":"The IP address is not valid.","Nama pengguna atau kata sandi salah. Coba lagi dalam beberapa menit.":"The username or password is wrong. Try again in a few minutes.","Kamera tidak bisa dihubungi. Periksa IP, port, dan koneksi jaringan.":"The camera cannot be reached. Check the IP, port, and network connection.","Kamera memberi jawaban RTSP yang tidak dikenali. Periksa URL RTSP atau path kamera.":"The camera sent an RTSP answer that was not recognized. Check the RTSP URL or camera path.","Path RTSP tidak ditemukan. Periksa path kamera atau URL RTSP.":"The RTSP path was not found. Check the camera path or RTSP URL.","path RTSP tidak ditemukan":"RTSP path not found","Koneksi ke kamera terputus.":"The connection to the camera was lost.","Video tidak bisa dibuka.":"The video cannot be opened.","Tidak bisa membuat preview.":"Could not create a preview.","Nama preview tidak valid.":"The preview name is not valid.","Gagal menyimpan kamera.":"Could not save the camera.","Gagal mengubah kamera.":"Could not change the camera.","Kamera tidak ditemukan.":"The camera was not found.","Sumber kamera tidak ditemukan.":"The camera source was not found.","Konfigurasi kamera tidak bisa dibaca.":"The camera configuration cannot be read.","Konfigurasi kamera tidak bisa diubah.":"The camera configuration cannot be changed.","Gagal menyimpan metadata kamera.":"Could not save the camera details.","Protokol tidak didukung.":"This protocol is not supported.","Tidak ada video.":"There is no video.","Video belum siap.":"The video is not ready yet.","Nomor segmen tidak valid.":"The segment number is not valid.","Segmen tidak ditemukan.":"The segment was not found.","jawaban RTSP tidak dikenali: {reason}":"RTSP answer not recognized: {reason}","SETUP gagal: {reason}":"SETUP failed: {reason}","PLAY gagal: {reason}":"PLAY failed: {reason}","Kamera menolak permintaan ONVIF.":"The camera rejected the ONVIF request.","Kamera menolak permintaan ONVIF: {reason}":"The camera rejected the ONVIF request: {reason}","Permintaan ONVIF ditolak kamera (HTTP 400{detail}). Periksa alamat ONVIF, nama pengguna, dan kata sandi.":"The camera rejected the ONVIF request (HTTP 400{detail}). Check the ONVIF address, username, and password.","Nama pengguna atau kata sandi ONVIF salah. Coba lagi dalam beberapa menit.":"The ONVIF username or password is wrong. Try again in a few minutes.","Alamat ONVIF tidak ditemukan (HTTP 404). Periksa lagi alamatnya.":"The ONVIF address was not found (HTTP 404). Check the address.","Alamat itu bukan layanan ONVIF (HTTP {status}). Periksa lagi alamatnya.":"That address is not an ONVIF service (HTTP {status}). Check the address.","Kamera bermasalah saat menjawab ONVIF (HTTP {status}).":"The camera had a problem answering ONVIF (HTTP {status}).","Kamera menjawab HTTP {status} untuk permintaan ONVIF{detail}.":"The camera answered the ONVIF request with HTTP {status}{detail}.","ONVIF tersambung, tetapi kamera tidak punya profil video.":"ONVIF connected, but the camera has no video profile.","ONVIF tersambung, tetapi URL video tidak ditemukan.":"ONVIF connected, but the video URL was not found.","Perintah tidak valid.":"The command is not valid.","Kredensial kamera tidak ditemukan.":"The camera credentials were not found.","PTZ melewati batas waktu.":"PTZ timed out.","Output helper tidak valid.":"The helper output is not valid.","Helper berhenti.":"The helper stopped.","Helper PTZ berhenti sebelum perintah dijalankan.":"The PTZ helper stopped before running the command.","Helper PTZ berhenti sebelum perintah dijalankan: {reason}":"The PTZ helper stopped before running the command: {reason}","Helper PTZ gagal menjalankan perintah.":"The PTZ helper could not run the command.","Helper PTZ tidak dapat dijalankan: {reason}":"The PTZ helper could not start: {reason}","Helper PTZ untuk merek {brand} tidak ditemukan.":"No PTZ helper was found for the brand {brand}.","Direktori sementara helper PTZ tidak dapat dibuat: {reason}":"The temporary folder for the PTZ helper could not be created: {reason}","Berkas sandi helper PTZ tidak dapat dibuat: {reason}":"The password file for the PTZ helper could not be created: {reason}","Pipa input helper PTZ tidak dapat dibuat: {reason}":"The PTZ helper input could not be created: {reason}","Pipa output helper PTZ tidak dapat dibuat: {reason}":"The PTZ helper output could not be created: {reason}","Python untuk helper PTZ tidak dapat dijalankan: {reason}":"Python for the PTZ helper could not start: {reason}","Python untuk helper PTZ tidak ditemukan. Atur SAWANG_PYTHON atau sediakan .venv.":"Python for the PTZ helper was not found. Set SAWANG_PYTHON or provide a .venv.","Folder harus path absolut.":"The folder must be an absolute path.","Umur simpan harus 1–365 hari.":"Recordings must be kept for 1–365 days.","Batas ukuran harus 1–10000 GB.":"The size limit must be 1–10000 GB.","Durasi rekaman harus 1–15 menit.":"The recording length must be 1–15 minutes.","Daftar kamera tidak valid.":"The camera list is not valid.","Ruang penyimpanan hampir penuh.":"Storage is almost full.","Video terputus.":"The video was interrupted.","Tanggal tidak valid.":"The date is not valid.","ID rekaman tidak valid.":"The recording ID is not valid.","Rekaman tidak ditemukan.":"The recording was not found.","Path rekaman tidak valid.":"The recording path is not valid.","File rekaman tidak ada.":"The recording file does not exist.","Gagal memuat rekaman.":"Could not load recordings.","Gagal menyimpan pengaturan.":"Could not save the settings.","Gagal membuat folder rekaman.":"Could not create the recording folder.","Gagal membuka file rekaman.":"Could not open the recording file.","Gagal membuat file rekaman.":"Could not create the recording file.","Gagal menulis rekaman.":"Could not write the recording.","Gagal menulis audio rekaman.":"Could not write the recording audio.","Gagal menyimpan file rekaman.":"Could not save the recording file.","Server tidak mendukung event realtime.":"The server does not support realtime events.","Path harus absolut.":"The path must be absolute.","Path bukan folder.":"The path is not a folder.","Folder tidak ditemukan.":"The folder was not found.","Folder tidak bisa dibaca.":"The folder cannot be read.","Folder tidak bisa ditulis.":"The folder is not writable.","Nama folder tidak valid.":"The folder name is not valid.","Gagal membuat folder.":"Could not create the folder.","Nama aplikasi wajib diisi.":"Enter an app name.","Nama aplikasi maksimal 24 karakter.":"The app name can be up to 24 characters.","Nama aplikasi berisi karakter yang tidak didukung.":"The app name contains unsupported characters.","Label lokasi maksimal 40 karakter.":"The location label can be up to 40 characters.","Label lokasi berisi karakter yang tidak didukung.":"The location label contains unsupported characters.","Warna latar harus format #RRGGBB.":"The background color must use the format #RRGGBB.","Belum ada gambar latar.":"There is no background image yet.","Gambar belum dipilih.":"No image was chosen.","Ukuran gambar maksimal 2 MB.":"The image can be up to 2 MB.","Format gambar harus JPG, PNG, atau WebP.":"The image must be JPG, PNG, or WebP.","Gambar gagal dibaca.":"Could not read the image.","Gagal menyimpan tampilan.":"Could not save the appearance.","Gagal mengembalikan tampilan.":"Could not restore the appearance.","Gagal menyimpan gambar latar.":"Could not save the background image.","Gagal menghapus gambar latar.":"Could not delete the background image.","Perangkat ini tidak mendukung pembaruan dari aplikasi.":"This device cannot update from the app.","Tidak dapat terhubung ke GitHub. Periksa koneksi internet perangkat.":"Could not connect to GitHub. Check the internet connection of the device.","Belum ada rilis di GitHub.":"There is no release on GitHub yet.","GitHub menolak permintaan (HTTP {status}). Coba lagi nanti.":"GitHub rejected the request (HTTP {status}). Try again later.","Informasi versi tidak terbaca. Coba lagi nanti.":"The version information cannot be read. Try again later.","Tidak dapat menyimpan pembaruan. Periksa ruang penyimpanan.":"Could not save the update. Check the storage space.","Unduhan gagal. Coba lagi.":"The download failed. Try again.","Unduhan terputus. Coba lagi.":"The download was interrupted. Try again.","Berkas unduhan rusak. Coba lagi.":"The downloaded file is damaged. Try again.","Tidak dapat memasang pembaruan.":"Could not install the update.","Pembaruan terpasang, tetapi aplikasi gagal dimulai ulang. Cabut lalu sambungkan kembali daya perangkat.":"The update is installed, but the app could not restart. Unplug the device, then plug it back in."};var dn="sawang-lang";function Gr(){try{return localStorage.getItem(dn)==="en"?"en":"id"}catch(e){return"id"}}var ma=Gr();function cn(){if(typeof document<"u")document.documentElement.lang=ma}cn();var We=()=>ma,Ca=()=>ma==="en"?"en-GB":"id-ID";function mn(e){ma=e,cn();try{localStorage.setItem(dn,e)}catch(a){}}var pn=(e,a)=>e.replace(/\{(\w+)\}/g,(t,i)=>(i in a)?String(a[i]):t),ut=null;function Kr(e){if(!ut)ut=Object.keys(ca).filter((a)=>a.indexOf("{")>=0).map((a)=>{let t=[],i=a.split(/\{(\w+)\}/).map((o,r)=>{if(r%2===0)return o.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return t.push(o),"([\\s\\S]*?)"}).join("");return{re:new RegExp(`^${i}$`),names:t,en:ca[a]}});for(let a of ut){let t=e.match(a.re);if(!t)continue;let i={};return a.names.forEach((o,r)=>{i[o]=t[r+1]}),pn(a.en,i)}return null}function n(e,a){let t=e;if(ma==="en"&&e)t=(Object.prototype.hasOwnProperty.call(ca,e)?ca[e]:null)||(a?null:Kr(e))||e;return a?pn(t,a):t}var v=(e)=>e;var H=z.bind(V),xa="PointerEvent"in window?"pointerdown":("ontouchstart"in window)?"touchstart":"mousedown";function Se(e=new Date){let a=(t)=>String(t).padStart(2,"0");return`${e.getFullYear()}-${a(e.getMonth()+1)}-${a(e.getDate())}`}function De(e){let a=new Date(e),t=(i)=>String(i).padStart(2,"0");return`${t(a.getHours())}:${t(a.getMinutes())}:${t(a.getSeconds())}`}function Pe(e){if(e>=1e9)return(e/1e9).toFixed(2)+" GB";if(e>=1e6)return(e/1e6).toFixed(1)+" MB";return Math.round(e/1000)+" KB"}function kn(e){if(e&&typeof e.catch==="function")e.catch(()=>{})}function pa(){let e=document;return e.fullscreenElement||e.webkitFullscreenElement||null}function Ea(e){let a=e,t=a.requestFullscreen||a.webkitRequestFullscreen;if(t){try{kn(t.call(a))}catch(r){}return}let o=a.tagName==="VIDEO"?a:a.querySelector("video");if(o&&o.webkitEnterFullscreen)try{o.webkitEnterFullscreen()}catch(r){}}function Ma(){let e=document,a=e.exitFullscreen||e.webkitExitFullscreen;if(!a)return;try{kn(a.call(e))}catch(t){}}var gn={brand:H`<svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"/></svg>`,live:H`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="m10 8.5 5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>`,recordings:H`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4"/></svg>`,scan:H`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m20 20-4.5-4.5"/></svg>`,add:H`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8.5v7M8.5 12h7"/></svg>`,appearance:H`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.5" fill="currentColor" stroke="none"/><path d="m20 16.5-4.5-4.5-6.5 6.5"/></svg>`,settings:H`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>`,eye:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`,eyeOff:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2"/><path d="M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7c1.6 0 3-.3 4.3-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>`,calendar:H`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>`,chevron:H`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`,key:H`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L20 3m-3 3l2 2m-4 0l2 2"/></svg>`,logout:H`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>`,menu:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`,close:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`,play:H`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>`,pause:H`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>`,vol:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h3l4-3v12l-4-3H3z"/><path d="M14.5 9a4 4 0 0 1 0 6"/><path d="M17 6.5a7.5 7.5 0 0 1 0 11"/></svg>`,mute:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h3l4-3v12l-4-3H3z"/><line x1="14" y1="9" x2="19" y2="14"/><line x1="19" y1="9" x2="14" y2="14"/></svg>`,full:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>`,detail:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg>`,ptz:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><path d="m9 6 3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>`,edit:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l4 4"/></svg>`,trash:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 11v6M14 11v6"/></svg>`,location:H`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,language:H`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>`,adb:H`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></svg>`,update:H`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>`},hn={soundOff:H`<span class="off"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h3l4-3v12l-4-3H3z"/><line x1="14" y1="9" x2="19" y2="14"/><line x1="19" y1="9" x2="14" y2="14"/></svg></span><span class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h3l4-3v12l-4-3H3z"/><path d="M14.5 9a4 4 0 0 1 0 6"/><path d="M17 6.5a7.5 7.5 0 0 1 0 11"/></svg></span>`,snap:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6l1.5-2h5L16 6"/><circle cx="12" cy="13" r="3.5"/></svg>`,full:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>`,minus:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>`,plus:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><line x1="12" y1="5" x2="12" y2="19"/></svg>`,up:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>`,down:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`,left:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>`,right:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`,upLeft:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17L7 7"/><path d="M7 11V7h4"/></svg>`,upRight:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M13 7h4v4"/></svg>`,downLeft:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7L7 17"/><path d="M7 13v4h4"/></svg>`,downRight:H`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7L17 17"/><path d="M17 13v4h-4"/></svg>`};function J({name:e}){if(gn[e])return gn[e];if(hn[e])return hn[e];return null}function vn({onToggle:e}){let a=We()==="en";return H`<button
+(()=>{var ae,Fa,zr,Ne,na,Tt,Ga,$t,Ka,oa,ra,za,ut=Symbol.for("pv"),St={},Pt=[],Vr=/^m(i|n|o|s|text|space)$/,Va=Array.isArray,sa=Pt.slice,We=Object.assign;function Ve(e){e&&e.parentNode&&e.remove()}function W(e,t,a){var i,o,r,s={},l=arguments.length;for(r in t)r=="key"?i=t[r]:r=="ref"&&typeof e!="function"?o=t[r]:s[r]=t[r];return l>2&&(s.children=l>3?sa.call(arguments,2):a),et(e,s,i,o,null)}function et(e,t,a,i,o){var r={type:e,props:t,key:a,ref:i,__k:null,__:null,__b:0,__e:null,__c:null,constructor:ut,__v:o||++Fa,__i:-1,__u:0};return!o&&ae.vnode&&ae.vnode(r),r}function Me(e){return e.children}function wt(e,t){this.props=e,this.context=t,this.__g=0}function qe(e,t){if(t!=null){for(var a;t<e.__k.length;t++)if((a=e.__k[t])&&a.__e)return a.__e;if(typeof e.type!="function"||e.props.__P)return null}return e.__&&qe(e.__,e.__i+1)}function ia(e){(8&e.__g||(e.__g|=8,Ne.push(e),Tt++))&&na==ae.debounceRendering||((na=ae.debounceRendering)||queueMicrotask)(Wa)}function Wa(){try{for(var e,t,a,i,o,r,s,l=1;Ne.length;)if(ae.__k&&ae.__k(),Ne.length>l&&Ne.sort(Ga),e=Ne.shift(),l=Ne.length,e&&8&e.__g&&(o=e.__P)&&(i=(t=e.__v).__e,r=[],s=[],(a=We({constructor:ut},t)).__v=t.__v+1,ae.vnode&&ae.vnode(a),la(o,a,t,e.__n,o.namespaceURI,32&t.__u?[i]:null,r,i||qe(t),32&t.__u,s),a.__v=t.__v,a.__.__k[a.__i]=a,Ya(r,a,s),t.__=t.__e=null,a.__e!=i))for(;(a=a.__)&&a.__c&&!a.props.__P;)a.__e=null,a.__k.some(function(u){return u&&(a.__e=u.__e)})}finally{(Tt=Ne.length)&&(na||queueMicrotask)(Wa)}}function qa(e,t,a,i,o,r,s,l,u,h,c){var _,m,d,p,f,g,S,w=i.__k||Pt;for(Va(t)||(t=[t]),u=Wr(a,t,w,u,g=t.length),_=0;_<g;_++)(d=a.__k[_])!=null&&(m=~d.__i&&w[d.__i]||St,d.__i=_,S=la(e,d,m,o,r,s,l,u,h,c),p=d.__e,(m.ref!=d.ref||8&m.__u)&&(m.ref&&ua(m.ref,null,d,m),d.ref&&c.push(d.ref,d.__c||p,d)),f=f||p,!(4&d.__u)||d.__v&&u&&u==m.__e&&typeof d.type=="function"?typeof d.type=="function"&&S!==void 0?u=S:p&&(u=p.nextSibling):u=Ja(d,u,e,!m.__v),m.__&&(m.__=m.__e=null),d.__u&=-21);return a.__e=f,u}function Wr(e,t,a,i,o){var r,s,l,u,h,c,_,m,d,p=a.length,f=p,g=0,S=0,w=e.__k=Array(o);for(r=0;r<o;r++)(s=t[r])!=null&&typeof s!="boolean"&&typeof s!="function"?(typeof s!="object"||s.constructor===String?s=w[r]=et(null,s):Va(s)?s=w[r]=et(Me,{children:s}):s.constructor===ut&&s.__b?s=w[r]=et(s.type,s.props,s.key,s.ref,s.__v):w[r]=s,u=r+g,s.__=e,s.__b=e.__b+1,l=null,~(h=s.__i=qr(s,a,u,f))&&(f--,(l=a[h])&&(l.__u|=2)),l&&l.__v?(s.__u|=16,h==u-1?g--:h==u+1?g++:h!=u&&(h>u?g--:g++,S=1)):(~h||(o>p?g--:o<p&&g++),typeof s.type!="function"&&(s.__u|=4))):w[r]=null;if(S){for(c=[],_=[],r=0;r<o;r++)if((s=w[r])&&16&s.__u){for(g=0,m=c.length;g<m;)c[d=g+m>>1]<s.__i?g=d+1:m=d;c[g]=s.__i,_[r]=g+1}for(g=c.length;r--;)_[r]&&(_[r]==g?g--:w[r].__u|=4)}if(f)for(r=0;r<p;r++)!(l=a[r])||2&l.__u||(l.__e==i&&(i=qe(l)),da(l,l));return i}function Ja(e,t,a,i){var o,r,s,l,u;if(typeof e.type=="function"){if(e.props.__P)return t;if(o=e.__k)for(r=0;r<o.length;r++)(s=o[r])&&(s.__=e,t=Ja(s,t,a,!1));return t}for(t&&!t.parentNode&&(t=qe(e))&&!t.parentNode&&(t=null),l=e.__e,u=t;u&&u.nodeType==8;)u=u.nextSibling;for(l!=u&&(!i&&a.moveBefore&&l.parentNode?a.moveBefore(l,t):a.insertBefore(l,t||null)),t=l;(t=t&&t.nextSibling)&&t.nodeType==8&&!t.data.startsWith("$s"););return t}function qr(e,t,a,i){var o,{key:r,type:s}=e,l=t[a],u=l&&!(2&l.__u);if(l===null&&r==null||u&&r==l.key&&s==l.type)return a;if(i>(u?1:0)){for(o=a-1;o>=0;o--)if((l=t[o])&&!(2&l.__u)&&r==l.key&&s==l.type)return o;for(o=a+1;o<t.length;o++)if((l=t[o])&&!(2&l.__u)&&r==l.key&&s==l.type)return o}return-1}function Ha(e,t,a){a==null&&(a=""),t[0]=="-"?e.setProperty(t,a):e[t]=a}function yt(e,t,a,i,o){var r,s;if(t=="style")if(typeof a=="string")e.style.cssText=a;else{if(typeof i=="string"&&(e.style.cssText=i=""),i)for(t in i)a&&t in a||Ha(e.style,t);if(a)for(t in a)i&&a[t]===i[t]||Ha(e.style,t,a[t])}else if(t[0]=="o"&&t[1]=="n")typeof a!="function"&&(a=null),(e.__e||(e.__e={}))[t]=a,a&&typeof i=="function"||(s=ra[t]||(ra[t]=Jr(t)),(e.__a||(e.__a={}))[t]=oa,r=t!=(t=t.replace(Ka,"$1")),(t=t.slice(2))[0]<"a"&&(t=t.toLowerCase()),a?e.addEventListener(t,s,r):e.removeEventListener(t,s,r));else{if(o=="http://www.w3.org/2000/svg")t=t.replace(/xlink(H|:h)/,"h").replace(/sName$/,"s");else if(t!="width"&&t!="height"&&t!="href"&&t!="list"&&t!="form"&&t!="tabIndex"&&t!="download"&&t!="rowSpan"&&t!="colSpan"&&t!="role"&&t!="popover"&&t in e)try{return void(e[t]=a==null?"":a)}catch(l){}if(typeof a=="function")return;a==null||a===!1&&t[4]!="-"?e.removeAttribute(t):e.setAttribute(t,t=="popover"&&a==1?"":a)}}function Jr(e){return function(t){var a=this.__e;if(a){if(a=a[e],t[$t]==null)t[$t]=oa++;else if(t[$t]<this.__a[e])return;return a(ae.event?ae.event(t):t)}}}function la(e,t,a,i,o,r,s,l,u,h){var c,_,m,d,p,f,g,S,w,R,P,O,C,B,k,T,M,U,N=t.type;if(t.constructor!==ut)return null;128&a.__u&&(u=32&a.__u,c=a.__c.__z)&&(t.__u|=u,_=r=[],c.nodeType==8?l=_t(c,r):r.push(c),l=r[0]||l),(c=ae.__b)&&c(t);e:if(typeof N=="function"){m=s.length;try{if(S=t.props,w=(c=N.prototype)&&c.render,R=(c=N.contextType)&&i[c.__c],P=c?R?R.props.value:c.__:i,(d=a.__c)?(t.__c=d,2&d.__g&&(d.__g|=1)):(w?t.__c=d=new N(S,P):(t.__c=d=new wt(S,P),d.constructor=N,d.render=Yr),R&&R.sub(d),d.state||(d.state={}),d.__n=i,d.__g|=8,d.__h=[],d.__k=[]),w&&(d.__s||(d.__s=d.state),N.getDerivedStateFromProps&&(d.__s==d.state&&(d.__s=We({},d.__s)),We(d.__s,N.getDerivedStateFromProps(S,d.__s)))),p=d.props,f=d.state,d.__v=t,a.__c){if(S!==p&&w&&!N.getDerivedStateFromProps&&d.componentWillReceiveProps&&d.componentWillReceiveProps(S,P),t.__v==a.__v&&!(8&d.__g)||!(4&d.__g)&&d.shouldComponentUpdate&&d.shouldComponentUpdate(S,d.__s,P)===!1){t.__v!=a.__v&&(d.props=S,d.state=d.__s,d.__g&=-9),t.__e=a.__e,t.__k=a.__k,t.__k.some(function(q){q&&(q.__=t)}),Pt.push.apply(d.__h,d.__k),d.__k=[],d.__h.length&&s.push(d),l=qe(a);break e}d.componentWillUpdate&&d.componentWillUpdate(S,d.__s,P),w&&d.componentDidUpdate&&d.__h.push(function(){d.componentDidUpdate(p,f,g)})}else w&&!N.getDerivedStateFromProps&&d.componentWillMount&&d.componentWillMount(),w&&d.componentDidMount&&d.__h.push(d.componentDidMount);d.context=P,d.props=S,d.__P=e,d.__g&=-5,O=ae.__r,C=w?1:25;do d.__g&=-9,O&&O(t),c=d.render(d.props,d.state=d.__s,d.context);while(8&d.__g&&--C);w&&(Pt.push.apply(d.__h,d.__k),d.__k=[]),d.state=d.__s,d.getChildContext&&(i=We({},i,d.getChildContext())),w&&a.__c&&d.getSnapshotBeforeUpdate&&(g=d.getSnapshotBeforeUpdate(p,f)),B=c&&c.type===Me&&c.key==null?c.props.children:c,S.__P&&(c=l,o=(e=S.__P).namespaceURI,u=r=null,a.props&&a.props.__P!=e&&(a.__k.some(function(q){q&&da(q,q)}),a.__k=null),l=a.__k&&qe(a,0)),l=qa(e,B,t,a,i,o,r,s,l,u,h),S.__P&&(t.__e=null,l=c),t.__u&=-161,_&&_.some(Ve),d.__h.length&&s.push(d),1&d.__g&&(d.__g&=-4)}catch(q){if(s.length=m,t.__v=null,u||r)if(q&&q.then){if(t.__u|=128|u,r){for(~(M=r.indexOf(l||void 0))||(M=r.length);(U=r[M-1])&&U.nodeType==8;)M--;for(;M<r.length;M++)if(U=r[M])if(r[M]=null,k){if(U==T)break}else{if(U.nodeType!=8)break;U.data.startsWith("$s")&&(T=_t(k=U))}}if(!k){for(;l&&l.nodeType==8&&l.nextSibling;)l=l.nextSibling;k=l}(c=_t(k=t.__c.__z||(t.__c.__z=k)))?(t.__e=k,l=c):t.__e=l,l=l&&l.nextSibling}else r&&r.some(Ve);else t.__e=a.__e;t.__k||(t.__k=a.__k||[]),t.__k.some(function(D){D&&(D.__=t)}),q&&q.then||Za(t),(c=a.__c)&&c.__v!=t&&((t.__c=c).__v=t),ae.__e(q,t,a)}}else l=t.__e=Zr(a.__e,t,a,i,o,r,s,u,h,e);return(c=ae.diffed)&&c(t),l}function _t(e,t){if(e&&e.nodeType==8&&e.data.startsWith("$s"))for(var a=1;e=e.nextSibling;){if(e.nodeType==8){if(e.data.startsWith("$s"))a++;else if(e.data.startsWith("/$s")&&!--a)return e}t&&t.push(e)}}function Za(e){e&&(e.__c&&(e.__c.__g|=4),e.__k&&e.__k.some(Za))}function Ya(e,t,a){for(var i=0;i<a.length;)ua(a[i++],a[i++],a[i++]);ae.__c&&ae.__c(t,e),e.some(function(o){try{e=o.__h,o.__h=[],e.some(function(r){r.call(o)})}catch(r){ae.__e(r,o.__v)}})}function Zr(e,t,a,i,o,r,s,l,u,h){var c,_,m,d,p,f,g,S,w=a.props||St,{props:R,type:P}=t;if(P=="svg"?o="http://www.w3.org/2000/svg":P=="math"?o="http://www.w3.org/1998/Math/MathML":o||(o="http://www.w3.org/1999/xhtml"),r){for(c=0;c<r.length;c++)if((p=r[c])&&(P?p.localName==P:p.nodeType==3)){e=p,r[c]=null;break}}if(!e){if(S=h.ownerDocument||document,!P)return S.createTextNode(R);e=S.createElementNS(o,P,R.is?R:h),l&&(ae.__m&&ae.__m(t,r),l=!1),r=null}if(P){if(h=P=="template"&&e.content||e,r=P=="textarea"&&R.defaultValue!=null?null:r&&sa.call(h.childNodes),!l&&r)for(w={},c=0;c<e.attributes.length;c++)w[(p=e.attributes[c]).name]=p.value;for(c in w)p=w[c],c=="dangerouslySetInnerHTML"?m=p:c=="children"||(c in R)||c=="value"&&("defaultValue"in R)||c=="checked"&&("defaultChecked"in R)||yt(e,c,null,p,o);for(c in R)p=R[c],c=="children"?d=p:c=="dangerouslySetInnerHTML"?_=p:c=="value"?f=p:c=="checked"?g=p:l&&typeof p!="function"||w[c]===p||yt(e,c,p,w[c],o);_?(l||m&&(_.__html==m.__html||_.__html==e.innerHTML)||(e.innerHTML=_.__html),t.__k=[]):(m&&(e.textContent=""),(P=="foreignObject"||o=="http://www.w3.org/1998/Math/MathML"&&Vr.test(P))&&(o="http://www.w3.org/1999/xhtml"),qa(h,d,t,a,i,o,r,s,r?r[0]:a.__k&&qe(a,0),l,u),r&&r.some(Ve)),l&&P!="textarea"||(c="value",P=="progress"&&f==null?e.removeAttribute(c):f==null||f===e[c]&&(P!="progress"||f)||yt(e,c,f,w[c],o),c="checked",g!=null&&g!=e[c]&&yt(e,c,g,w[c],o))}else w===R||l&&e.data==R||(e.data=R);return e}function ua(e,t,a,i){try{typeof e=="function"?t?t.__x=e(t)||1:i&&(i=i.__c||i.__e)&&(t=i.__x)&&(i.__x=null,typeof t=="function"?t():e(null)):e.current=t}catch(o){ae.__e(o,a)}}function da(e,t,a){var i,o,r,s;if(ae.unmount&&ae.unmount(e),!(i=e.ref)||i.current&&i.current!=e.__e||ua(i,null,t,e),i=e.__c){if(i.componentWillUnmount)try{i.componentWillUnmount()}catch(l){ae.__e(l,t)}i.__P=i.__n=null}if(i=e.__k)for(s=0;s<i.length;s++)i[s]&&da(i[s],t,typeof e.type!="function"||a&&!e.props.__P);a||((i=e.__c)&&(i=i.__z)&&(o=_t(i,r=[]))&&(i==e.__e&&r.some(Ve),Ve(o),Ve(i)),Ve(e.__e)),e.__e=e.__c=e.__=null}function Yr(e,t,a){return this.constructor(e,a)}function Xa(e,t){var a,i,o,r;ae.__&&ae.__(e,t),t.nodeType==9&&(t=t.documentElement),i=(a=e&&32&e.__u)?null:t.__k,t.__k=et(Me,{children:[e]}),o=[],r=[],la(t,t.__k,i||St,St,t.namespaceURI,i?null:t.firstChild?sa.call(t.childNodes):null,o,i?i.__e:t.firstChild,a,r),Ya(o,t.__k,r),t.__k.props.children=null}function Qa(e){function t(a){var i,o;return this.getChildContext||(i=new Set,(o={})[t.__c]=this,this.getChildContext=function(){return o},this.shouldComponentUpdate=function(r){this.props.value!=r.value&&i.forEach(function(s){s.__g|=4,ia(s)})},this.sub=function(r){i.add(r);var s=r.componentWillUnmount;r.componentWillUnmount=function(){i.delete(r),s&&s.call(r)}}),a.children}return t.__c="__cC"+za++,t.__=e,t.Provider=(t.Consumer=function(a,i){return a.children(i)}).contextType=t,t}function Xr(e){return e.children}function en(e,t){return et(Xr,{__P:t,children:e})}ae={__e:function(e,t,a,i){for(var o,r,s;t=t.__;)if((o=t.__c)&&(t=o.__v)&&!(1&o.__g)){o.__g|=4;try{if((s=(r=o.constructor)&&r.getDerivedStateFromError)&&o.setState(r.getDerivedStateFromError(e)),o.componentDidCatch&&(o.componentDidCatch(e,i||{}),s=1),s&&8&o.__g)return void(o.__g|=2)}catch(l){e=l}}throw Tt=0,e}},Fa=0,zr=function(e){return e!=null&&e.constructor===ut},wt.prototype.setState=function(e,t){var a=this.__s;a&&a!=this.state||(a=this.__s=We({},this.state)),typeof e=="function"&&(e=e(We({},a),this.props)),e&&(We(a,e),this.__v&&(t&&this.__k.push(t),ia(this)))},wt.prototype.forceUpdate=function(e){this.__v&&(this.__g|=4,e&&this.__h.push(e),ia(this))},wt.prototype.render=Me,Ne=[],Tt=0,Ga=function(e,t){return e.__v.__b-t.__v.__b},$t=Symbol(),Ka=/(PointerCapture)$|Capture$/i,oa=0,ra={},za=0;var un,$e,tn,ca=Object.is,ct=0,dn=[],xt=[],be=ae,{__r:an,diffed:nn,__c:rn,unmount:on}=be;function Ct(e){var t=un++;be.__h&&be.__h($e,t,ct||e),ct=0;var a=$e.__H||($e.__H={__:[],__h:[]});return a.__[t]||(a.__[t]={})}function b(e){return ct=1,Qr(pn,e)}function Qr(e,t,a){var i,o=Ct(2);return o.t=e,o.__c||(o.__=[a?a(t):pn(void 0,t),function(r){var s=(o.__N||o.__)[0],l=o.t(s,r);ca(s,l)||(o.__N=[l,o.__[1]],o.__c.setState({}))}],o.__c=$e,$e.__f||($e.__f=!0,$e.shouldComponentUpdate=(i=$e.shouldComponentUpdate,function(r,s,l){var u=this.__H;if(!u)return!0;var h=!1,c=this.props!=r;if(u.__.some(function(m){m.__N&&(h=!0,ca(m.__[0],m.__N[0])||(c=!0))}),i){var _=i.call(this,r,s,l);return h?_||c:_}return!h||c}))),o.__}function A(e,t){var a=Ct(3);!be.__s&&mn(a.__H,t)&&(a.__P=!0,a.__=e,a.u=t,$e.__H.__h.push(a))}function K(e){return ct=5,tt(function(){return{current:e}},[])}function tt(e,t){var a=Ct(7);return mn(a.__H,t)&&(a.__=e(),a.__H=t),a.__}function mt(e,t){return ct=8,tt(function(){return e},t)}function he(e){var t=$e.context[e.__c],a=Ct(9);return a.c=e,t?(a.__==null&&(a.__=!0,t.sub($e)),t.props.value):e.__}function cn(e){for(var t,a=[],i=function(){try{dt(t)}catch(o){e?be.__e(o,{__:(t=t.__P)&&t.__v}):(t.__c=function(){throw o},a.push(t))}};t=xt.shift();)i();xt=a}function ei(){var e;do for(cn(1);e=dn.shift();){var t=e.__H;if(e.__P&&t)try{t.__h.some(dt),t.__h.some(ma),t.__h=[]}catch(a){t.__h=[],be.__e(a,e.__v)}}while(xt.length)}be.__k=cn,be.__r=function(e){an&&an(e);var t=e.__c,a=t.__H;a&&($e==t?t.__h=[]:(a.__h.some(dt),a.__h.some(ma)),a.__h=[],a.__.some(function(i){i.__N&&(i.__=i.__N),i.u=i.__N=void 0})),$e=t,un=0},be.diffed=function(e){nn&&nn(e);var t=e.__c;t&&t.__H&&(t.__H.__h.length&&ln(dn.push(t)),t.__H.__.some(function(a){a.u&&(a.__H=a.u)})),$e=null},be.__c=function(e,t){t.some(function(a){try{a.__h.some(dt),a.__h=a.__h.filter(function(i){return!i.__||ma(i)})}catch(i){a.__h=[function(){throw i}]}}),rn&&rn(e,t)},be.unmount=function(e){on&&on(e);var t,a,i=e.__c;i&&i.__H&&(i.__H.__.some(function(o){try{if(o.__P&&o.__c){if(a===void 0){for(a=e.__;a&&(!a.__c||!a.__c.__P);)a=a.__;a=a&&a.__c}o.__P=a,ln(xt.push(o))}else dt(o)}catch(r){t=r}}),i.__H=void 0,t&&be.__e(t,i.__v))};var sn=typeof requestAnimationFrame=="function";function ti(e){var t=function(){clearTimeout(a),sn&&cancelAnimationFrame(i),setTimeout(e)},a=setTimeout(t,35),i=sn&&requestAnimationFrame(t)}function ln(e){e!=1&&tn==be.requestAnimationFrame||((tn=be.requestAnimationFrame)||ti)(ei)}function dt(e){var t=e.__c;typeof t=="function"&&(e.__c=void 0,t())}function ma(e){e.__c=e.__()}function mn(e,t){return!e||e.length!=t.length||t.some(function(a,i){return!ca(a,e[i])})}function pn(e,t){return typeof t=="function"?t(e):t}var hn=function(e,t,a,i){var o;t[0]=0;for(var r=1;r<t.length;r++){var s=t[r++],l=t[r]?(t[0]|=s?1:2,a[t[r++]]):t[++r];s===3?i[0]=l:s===4?i[1]=Object.assign(i[1]||{},l):s===5?(i[1]=i[1]||{})[t[++r]]=l:s===6?i[1][t[++r]]+=l+"":s?(o=e.apply(l,hn(e,l,a,["",null])),i.push(o),l[0]?t[0]|=2:(t[r-2]=0,t[r]=o)):i.push(l)}return i},gn=new Map;function V(e){var t=gn.get(this);return t||(t=new Map,gn.set(this,t)),(t=hn(this,t.get(e)||(t.set(e,t=function(a){for(var i,o,r=1,s="",l="",u=[0],h=function(m){r===1&&(m||(s=s.replace(/^\s*\n\s*|\s*\n\s*$/g,"")))?u.push(0,m,s):r===3&&(m||s)?(u.push(3,m,s),r=2):r===2&&s==="..."&&m?u.push(4,m,0):r===2&&s&&!m?u.push(5,0,!0,s):r>=5&&((s||!m&&r===5)&&(u.push(r,0,s,o),r=6),m&&(u.push(r,m,0,o),r=6)),s=""},c=0;c<a.length;c++){c&&(r===1&&h(),h(c));for(var _=0;_<a[c].length;_++)i=a[c][_],r===1?i==="<"?(h(),u=[u],r=3):s+=i:r===4?s==="--"&&i===">"?(r=1,s=""):s=i+s[0]:l?i===l?l="":s+=i:i==='"'||i==="'"?l=i:i===">"?(h(),r=1):r&&(i==="="?(r=5,o=s,s=""):i==="/"&&(r<5||a[c][_+1]===">")?(h(),r===3&&(u=u[0]),r=u,(u=u[0]).push(2,0,r),r=0):i===" "||i==="\t"||i===`
+`||i==="\r"?(h(),r=2):s+=i),r===3&&s==="!--"&&(r=4,u=u[0])}return h(),u}(e)),t),arguments,[])).length>1?t:t[0]}var me=Qa({toast:()=>{},askConfirm:async()=>!1});var pt={Tutup:"Close",Batal:"Cancel",Hapus:"Delete",Ubah:"Edit",Tambah:"Add",Simpan:"Save","Menyimpan…":"Saving…","Coba lagi":"Try again",Kamera:"Camera",Tanggal:"Date",Rekaman:"Recordings","tidak ada keterangan":"no details","Gagal menyimpan.":"Could not save.","Buka menu":"Open menu","Tutup menu":"Close menu","Navigasi utama":"Main navigation",Pantau:"Watch","Kelola kamera":"Manage cameras",Aplikasi:"App",Pindai:"Scan","Pindai jaringan":"Scan network","Tambah kamera":"Add camera",Tampilan:"Appearance",Setelan:"Settings","Setelan rekaman":"Recording settings",Pembaruan:"Updates","Ada pembaruan":"Update available",Keluar:"Log out",Masuk:"Log in","Buat kata sandi":"Create a password","Kata sandi":"Password","Ulangi kata sandi":"Repeat password","Simpan kata sandi":"Save password","Kata sandi ini dipakai untuk membuka aplikasi.":"You will use this password to open the app.","Masukkan kata sandi untuk membuka aplikasi.":"Enter the password to open the app.","Sembunyikan kata sandi":"Hide password","Tampilkan kata sandi":"Show password","Kata sandi tidak sama.":"The passwords do not match.","Kata sandi belum diisi.":"Enter the password.","Gagal masuk.":"Could not log in.","Kata sandi saat ini":"Current password","Kata sandi baru":"New password","Ulangi kata sandi baru":"Repeat new password","Kata sandi baru tidak sama.":"The new passwords do not match.","Kata sandi diperbarui":"Password updated","Pakai kata sandi lama":"Use the old password","Lupa kata sandi lama?":"Forgot the old password?","Mode reset — kata sandi lama tidak perlu diisi.":"Reset mode: the old password is not needed.","Dipakai saat membuka Sawang dari tunnel.":"Used when you open Sawang through the tunnel.","Daftar kamera":"Camera list","Belum ada kamera":"No cameras yet","Belum ada kamera.":"No cameras yet.","Cari kamera di jaringan rumah, atau tambah manual pakai URL RTSP.":"Find cameras on your home network, or add one manually with an RTSP URL.","Gagal memuat daftar kamera. Pastikan layanan go2rtc berjalan.":"Could not load the camera list. Check that the go2rtc service is running.","Kamera {name} dihapus":"Camera {name} deleted","Gagal menghapus kamera: {reason}":"Could not delete the camera: {reason}","Hapus kamera":"Delete camera","Hapus kamera {name}?":"Delete camera {name}?","Aplikasi menghapus kamera ini dari daftar. Kamera fisik dan rekaman tidak dihapus.":"The app removes this camera from the list. The physical camera and its recordings are kept.","Memindai jaringan…":"Scanning the network…","jaringan lokal":"the local network","{count} perangkat ditemukan di {subnet}.":"Devices found on {subnet}: {count}.","Tidak ada kamera ditemukan di {subnet}. Kamera yang tidak merespons ONVIF bisa ditambah lewat URL RTSP.":"No cameras found on {subnet}. You can add a camera that does not answer ONVIF with its RTSP URL.","Gagal memindai: {reason}":"Scan failed: {reason}","Sudah ditambahkan ({name})":"Already added ({name})","Pindai ulang":"Scan again",Menghubungkan:"Connecting","Menghubungkan…":"Connecting…",Gagal:"Failed","Video langsung {name}":"Live video {name}","Buka detail kamera":"Open camera details","Matikan suara":"Turn sound off","Nyalakan suara":"Turn sound on",Suara:"Sound","Ambil gambar JPG":"Take a JPG snapshot","Simpan gambar JPG":"Save a JPG snapshot","Layar penuh":"Full screen","Keluar layar penuh":"Exit full screen","Zoom digital":"Digital zoom",Perkecil:"Zoom out",Perbesar:"Zoom in","Reset zoom ke 1.0x":"Reset zoom to 1.0x",Detail:"Details","Kontrol PTZ":"PTZ controls","Kiri atas":"Up left",Atas:"Up","Kanan atas":"Up right",Kiri:"Left",Kanan:"Right","Kiri bawah":"Down left",Bawah:"Down","Kanan bawah":"Down right","Gagal menggerakkan kamera: {reason}":"Could not move the camera: {reason}","server tidak bisa dihubungi":"the server cannot be reached","Video tidak muncul. Tutup aplikasi lain yang sedang menonton kamera ini, lalu coba lagi.":"No video appeared. Close other apps that are watching this camera, then try again.","Gagal memuat video.":"Could not load the video.","Gagal memutar video.":"Could not play the video.","Video tersendat.":"The video stalled.","Video tidak dapat diputar.":"The video cannot be played.","Browser tidak mendukung pemutaran video ini.":"This browser cannot play this video.","Gagal menghubungkan.":"Could not connect.","Koneksi terputus.":"Connection lost.","Server tidak bisa dihubungi lewat tunnel. Coba lagi.":"The server cannot be reached through the tunnel. Try again.","Ubah kamera":"Edit camera","Nama kamera":"Camera name","contoh: teras":"example: porch","Merek kamera":"Camera brand",Otomatis:"Automatic","{brand}: tidak perlu isian tambahan. Arah kamera bisa dikontrol otomatis lewat ONVIF.":"{brand}: nothing else to fill in. The camera direction can be controlled through ONVIF.","Nomor seri kamera (SN)":"Camera serial number (SN)","mis. E38485058":"e.g. E38485058","Opsional. Isi kalau ingin bisa menggeser arah kamera (atas/bawah/kiri/kanan) dari aplikasi ini. Kalau kamera sudah mendukung ONVIF, kolom ini boleh dikosongkan. SN ada di stiker kamera.":"Optional. Fill this in to turn the camera (up/down/left/right) from this app. If the camera supports ONVIF, you can leave it empty. The SN is on the camera sticker.","IP kamera":"Camera IP","Nama pengguna":"Username","Alamat video kamera (opsional)":"Camera video address (optional)","rtsp://... atau /live/ch0":"rtsp://... or /live/ch0","Rekam kamera ini":"Record this camera","Kalau alamat video dikosongkan, aplikasi mencarinya otomatis.":"If you leave the video address empty, the app looks for it.","Pratinjau kamera":"Camera preview","Uji koneksi":"Test connection","Menguji…":"Testing…","Menguji koneksi…":"Testing the connection…","Terhubung: {camera}":"Connected: {camera}","Terhubung. Menunggu video…":"Connected. Waiting for video…",Langsung:"Live","Nama kamera belum diisi.":"Enter a camera name.","Alamat video harus diawali rtsp:// atau /.":"The video address must start with rtsp:// or /.","Isi IP kamera atau alamat video kamera.":"Enter the camera IP or the camera video address.","Kamera {name} diperbarui":"Camera {name} updated","Kamera {old} diubah menjadi {name}":"Camera {old} renamed to {name}","Kamera {name} ditambahkan":"Camera {name} added","Kamera {name} ditambahkan ({camera})":"Camera {name} added ({camera})","Kamera ditambahkan, tapi pengaturan rekaman gagal: {reason}":"The camera was added, but its recording setting failed: {reason}","← Semua kamera":"← All cameras","Semua kamera":"All cameras","Detail kamera":"Camera details","Menghubungkan perekam…":"Connecting the recorder…","Rekaman gagal: {reason}":"Recording failed: {reason}","Rekaman mati untuk kamera ini. Aktifkan di Setelan rekaman.":"Recording is off for this camera. Turn it on in Recording settings.","Rekaman {name} diaktifkan":"Recording turned on for {name}","Rekaman {name} dimatikan":"Recording turned off for {name}","Gagal mengubah pengaturan rekaman: {reason}":"Could not change the recording setting: {reason}","Memutar {from}–{to}":"Playing {from}–{to}","Putar dan unduh hasil rekaman":"Play and download recordings","Pilih rekaman untuk memutar.":"Choose a recording to play.","Tutup pemutaran":"Close player","Memuat rekaman…":"Loading recordings…","Gagal memuat rekaman: {reason}":"Could not load recordings: {reason}","Belum ada rekaman pada tanggal ini.":"No recordings on this date.",Unduh:"Download","Posisi video":"Video position",Bisukan:"Mute",Jeda:"Pause",Putar:"Play","Kembali ke kamera":"Back to camera","Rekaman tidak dapat diputar di browser ini (kode {code}).":"This browser cannot play the recording (code {code}).","Folder, retensi, durasi segmen, dan kamera yang direkam":"Folder, retention, segment length, and recorded cameras","Berlaku untuk semua kamera.":"Applies to all cameras.","Folder rekaman":"Recording folder","Ganti folder":"Change folder","Hapus rekaman setelah (hari)":"Delete recordings after (days)","Batas total ukuran rekaman (GB)":"Total size limit for recordings (GB)","Durasi tiap video rekaman (menit)":"Length of each recorded video (minutes)","Kamera yang direkam":"Recorded cameras","Kamera yang dipilih direkam terus-menerus. Tiap video rekaman berisi 1–15 menit sesuai durasi yang dipilih.":"Selected cameras record continuously. Each video holds 1–15 minutes, as set above.","Simpan pengaturan":"Save settings","Setelan rekaman disimpan":"Recording settings saved","Gagal memuat setelan rekaman.":"Could not load the recording settings.","Gagal menyimpan setelan rekaman.":"Could not save the recording settings.","Pemakaian penyimpanan":"Storage usage","terpakai dari batas {limit} ({percent})":"used of the {limit} limit ({percent})","Rekaman {name}":"{name} recordings","Rekaman {name} (kamera sudah dihapus)":"{name} recordings (camera deleted)","Hapus rekaman":"Delete recordings","Menghapus…":"Deleting…","Hapus semua rekaman {name}?":"Delete all {name} recordings?","{size} rekaman dari kamera yang sudah dihapus ini akan dihapus permanen.":"{size} of recordings from this deleted camera will be deleted permanently.","Rekaman {name} dihapus":"{name} recordings deleted","Gagal menghapus rekaman: {reason}":"Could not delete the recordings: {reason}","Kamera ini masih ada. Hapus kameranya dulu.":"This camera still exists. Delete the camera first.","Sebagian rekaman tidak bisa dihapus. Periksa izin folder rekaman.":"Some recordings could not be deleted. Check the permissions of the recording folder.","Ruang tersisa untuk rekaman":"Space left for recordings","Rekaman terlama otomatis dihapus saat penyimpanan penuh.":"The oldest recordings are deleted automatically when storage is full.","Disk tempat rekaman: {free} kosong dari kapasitas {total}.":"Recording disk: {free} free of {total}.","Batas {limit} lebih besar dari ruang kosong di disk ini.":"The {limit} limit is larger than the free space on this disk.","Gagal memuat pemakaian penyimpanan.":"Could not load the storage usage.","Folder rekaman tidak ditemukan. Periksa apakah USB terpasang.":"The recording folder was not found. Check that the USB drive is connected.","Pilih folder":"Choose a folder","Path folder":"Folder path",Buka:"Open","Memuat daftar folder…":"Loading folders…","Tidak ada subfolder.":"No subfolders.","tidak bisa ditulis":"read-only","Nama folder baru":"New folder name","Buat folder":"Create folder","Pilih folder ini":"Choose this folder","Nama folder belum diisi.":"Enter a folder name.","Gagal membuka folder.":"Could not open the folder.","Kembalikan default":"Restore defaults","Nama aplikasi*":"App name*","Label lokasi":"Location label","Contoh: Restoran A":"Example: Restaurant A","Warna latar":"Background color","Pilihan warna latar":"Background color choices",Kertas:"Paper",Hangat:"Warm",Sejuk:"Cool",Mawar:"Rose",Gelap:"Dark","Dipakai jika gambar latar kosong.":"Used when there is no background image.","Gambar latar":"Background image","Pilih gambar latar":"Choose a background image","Ganti gambar":"Change image","Pilih gambar":"Choose image","Hapus gambar":"Remove image","Gambar aktif":"Image in use","Belum ada gambar":"No image yet","JPG, PNG, atau WebP · maks. 2 MB":"JPG, PNG, or WebP · max. 2 MB","Simpan perubahan":"Save changes",Pratinjau:"Preview","Berlaku di halaman utama, halaman masuk, judul tab, dan nama aplikasi terpasang.":"Applies to the main page, login page, tab title, and installed app name.","Tampilan disimpan":"Appearance saved","Kembalikan tampilan ke default?":"Restore the default appearance?","Nama aplikasi, label lokasi, warna, dan gambar latar akan dikembalikan ke tampilan awal.":"The app name, location label, color, and background image go back to their defaults.",Kembalikan:"Restore","Tampilan dikembalikan ke default":"Default appearance restored","Gambar gagal diproses.":"Could not process the image.","Gambar tidak bisa dibaca.":"The image cannot be read.","Gambar kosong.":"The image is empty.","Gambar terlalu besar. Pilih gambar lain.":"The image is too large. Choose another one.","Gambar terlalu besar setelah diperkecil. Pilih gambar lain.":"The image is still too large after resizing. Choose another one.","{title} — Pantau kamera rumah":"{title} — Watch your home cameras","Perangkat ini tidak mendukung pembaruan dari aplikasi. Jalankan git pull lalu docker compose up -d --build di server.":"This device cannot update from the app. Run git pull, then docker compose up -d --build on the server.","Sawang {version} tersedia":"Sawang {version} is available","Versi terpasang: {version}":"Installed version: {version}","Anda menggunakan versi terbaru.":"You are using the latest version.","Pembaruan belum pernah diperiksa.":"Updates have not been checked yet.","Terakhir diperiksa {time}":"Last checked {time}","Memeriksa…":"Checking…","Periksa pembaruan":"Check for updates",Perbarui:"Update","Perbarui ke {version}":"Update to {version}","Perbarui ke {version}?":"Update to {version}?","Aplikasi akan dimulai ulang. Perekaman berhenti selama proses tersebut.":"The app will restart. Recording stops while it does.","Unduh pembaruan":"Download","Periksa berkas":"Check",Pasang:"Install","Mengunduh {version}":"Downloading {version}","Memeriksa {version}":"Checking {version}","Memasang {version}":"Installing {version}","{version} terpasang":"{version} is installed","{done} dari {total}":"{done} of {total}","Menghubungi GitHub…":"Contacting GitHub…","Memastikan berkas utuh dan asli.":"Making sure the file is complete and genuine.","Aplikasi dimulai ulang. Halaman ini memuat ulang sendiri.":"The app is restarting. This page reloads by itself.","Lebih lama dari biasanya. Kalau aplikasi tidak kembali dalam beberapa menit, cabut lalu sambungkan kembali daya perangkat.":"This is taking longer than usual. If the app is not back in a few minutes, unplug the device, then plug it back in.","Memuat ulang halaman…":"Reloading the page…","Kemajuan pembaruan":"Update progress","Pembaruan gagal. Coba lagi.":"The update failed. Try again.","Tidak dapat memeriksa pembaruan.":"Could not check for updates.","Bagian setelan":"Settings sections","Kembali ke daftar setelan":"Back to the settings list",Bahasa:"Language","Bahasa aplikasi":"App language","Berlaku di perangkat ini saja.":"Applies to this device only.",Tema:"Theme",Terang:"Light","Tema, nama, label lokasi, dan latar aplikasi":"Theme, app name, location label, and background","Kata sandi hanya bisa diubah dari jaringan lokal.":"The password can only be changed from the local network.",ADB:"ADB","ADB sudah terbuka":"ADB is already open","ADB hanya bisa dibuka dari WiFi rumah, di STB yang mendukungnya.":"ADB can only be opened from the home Wi-Fi, on a set-top box that supports it.","Akses ADB":"ADB access","Untuk perbaikan STB dari komputer. Tertutup lagi setiap STB dinyalakan ulang.":"For repairing the set-top box from a computer. It closes again whenever the box restarts.","Terbuka di {address}":"Open at {address}",Tertutup:"Closed","Buka ADB":"Open ADB","Membuka…":"Opening…","Layar TV akan menampilkan menu Pengaturan selama beberapa detik.":"The TV shows the settings menu for a few seconds.","ADB tidak terbuka. Coba lagi, atau buka lewat menu Pengaturan di TV.":"ADB did not open. Try again, or open it from the settings menu on the TV.","ADB sedang dibuka. Tunggu sebentar.":"ADB is being opened. Wait a moment.","Perangkat ini tidak mendukung pembukaan ADB dari aplikasi.":"This device cannot open ADB from the app.","ADB hanya bisa dibuka dari jaringan lokal.":"ADB can only be opened from the local network.","Permintaan ditolak.":"The request was refused.","Ada rekaman: {day}":"Recordings: {day}","Ada rekaman: {from} – {to} ({count} hari)":"Recordings: {from} – {to} ({count} days)","ada rekaman":"has recordings","Pilih jam":"Choose an hour","Semua jam ({count})":"All hours ({count})","Halaman rekaman":"Recording pages","Halaman {page}":"Page {page}","Halaman sebelumnya":"Previous page","Halaman berikutnya":"Next page","Ke halaman":"Go to page","Zona waktu tidak valid.":"The timezone is not valid.","Pilih tanggal":"Choose a date","Bulan sebelumnya":"Previous month","Bulan berikutnya":"Next month","Hari ini":"Today",Januari:"January",Februari:"February",Maret:"March",April:"April",Mei:"May",Juni:"June",Juli:"July",Agustus:"August",September:"September",Oktober:"October",November:"November",Desember:"December",Min:"Sun",Sen:"Mon",Sel:"Tue",Rab:"Wed",Kam:"Thu",Jum:"Fri",Sab:"Sat","Data tidak valid.":"The data is not valid.","Data yang dikirim tidak valid.":"The submitted data is not valid.","Data JSON tidak valid.":"The JSON data is not valid.","Metode tidak didukung.":"This method is not supported.","Tidak ditemukan.":"Not found.","Perlu masuk.":"You need to log in.","Fitur ini belum tersedia di port Go.":"This feature is not available in the Go version yet.","Terlalu banyak percobaan. Coba lagi nanti.":"Too many attempts. Try again later.","Kata sandi belum dibuat.":"No password has been created yet.","Kata sandi salah.":"The password is wrong.","Kata sandi sudah dibuat.":"A password already exists.","Kata sandi minimal 6 karakter.":"The password must be at least 6 characters.","Kata sandi hanya bisa diubah dari jaringan lokal.":"The password can only be changed from the local network.","Kata sandi diatur lewat variabel lingkungan SAWANG_PASSWORD.":"The password is set by the SAWANG_PASSWORD environment variable.","Kata sandi saat ini belum diisi.":"Enter the current password.","Kata sandi saat ini salah.":"The current password is wrong.","Kata sandi gagal disimpan.":"Could not save the password.","Gagal menyimpan kata sandi.":"Could not save the password.","Gagal membuat sesi.":"Could not create a session.","Layanan go2rtc tidak berjalan.":"The go2rtc service is not running.","Gagal memindai jaringan.":"Could not scan the network.","Nama kamera hanya boleh huruf kecil, angka, - atau _, maksimal 32 karakter.":"A camera name can only use lowercase letters, numbers, - or _, up to 32 characters.","Nama kamera tidak valid.":"The camera name is not valid.","Nama kamera tidak boleh berakhiran _sub.":"A camera name cannot end with _sub.","Nama kamera sudah dipakai.":"This camera name is already in use.","Merek kamera tidak valid.":"The camera brand is not valid.","Nomor seri tidak valid.":"The serial number is not valid.","Pilih merek kamera kalau ingin mengisi nomor seri.":"Choose a camera brand to use a serial number.","Nama pengguna tidak boleh berisi baris baru.":"The username cannot contain line breaks.","Kata sandi tidak boleh berisi baris baru.":"The password cannot contain line breaks.","URL harus dimulai dengan rtsp:// atau rtsps://.":"The URL must start with rtsp:// or rtsps://.","Path harus dimulai dengan /.":"The path must start with /.","Alamat ONVIF harus dimulai dengan http:// atau https://.":"The ONVIF address must start with http:// or https://.","Port harus antara 1 dan 65535.":"The port must be between 1 and 65535.","Alamat IP tidak valid.":"The IP address is not valid.","Nama pengguna atau kata sandi salah. Coba lagi dalam beberapa menit.":"The username or password is wrong. Try again in a few minutes.","Kamera tidak bisa dihubungi. Periksa IP, port, dan koneksi jaringan.":"The camera cannot be reached. Check the IP, port, and network connection.","Kamera memberi jawaban RTSP yang tidak dikenali. Periksa URL RTSP atau path kamera.":"The camera sent an RTSP answer that was not recognized. Check the RTSP URL or camera path.","Path RTSP tidak ditemukan. Periksa path kamera atau URL RTSP.":"The RTSP path was not found. Check the camera path or RTSP URL.","path RTSP tidak ditemukan":"RTSP path not found","Koneksi ke kamera terputus.":"The connection to the camera was lost.","Video tidak bisa dibuka.":"The video cannot be opened.","Tidak bisa membuat preview.":"Could not create a preview.","Nama preview tidak valid.":"The preview name is not valid.","Gagal menyimpan kamera.":"Could not save the camera.","Gagal mengubah kamera.":"Could not change the camera.","Kamera tidak ditemukan.":"The camera was not found.","Sumber kamera tidak ditemukan.":"The camera source was not found.","Konfigurasi kamera tidak bisa dibaca.":"The camera configuration cannot be read.","Konfigurasi kamera tidak bisa diubah.":"The camera configuration cannot be changed.","Gagal menyimpan metadata kamera.":"Could not save the camera details.","Protokol tidak didukung.":"This protocol is not supported.","Tidak ada video.":"There is no video.","Video belum siap.":"The video is not ready yet.","Nomor segmen tidak valid.":"The segment number is not valid.","Segmen tidak ditemukan.":"The segment was not found.","jawaban RTSP tidak dikenali: {reason}":"RTSP answer not recognized: {reason}","SETUP gagal: {reason}":"SETUP failed: {reason}","PLAY gagal: {reason}":"PLAY failed: {reason}","Kamera menolak permintaan ONVIF.":"The camera rejected the ONVIF request.","Kamera menolak permintaan ONVIF: {reason}":"The camera rejected the ONVIF request: {reason}","Permintaan ONVIF ditolak kamera (HTTP 400{detail}). Periksa alamat ONVIF, nama pengguna, dan kata sandi.":"The camera rejected the ONVIF request (HTTP 400{detail}). Check the ONVIF address, username, and password.","Nama pengguna atau kata sandi ONVIF salah. Coba lagi dalam beberapa menit.":"The ONVIF username or password is wrong. Try again in a few minutes.","Alamat ONVIF tidak ditemukan (HTTP 404). Periksa lagi alamatnya.":"The ONVIF address was not found (HTTP 404). Check the address.","Alamat itu bukan layanan ONVIF (HTTP {status}). Periksa lagi alamatnya.":"That address is not an ONVIF service (HTTP {status}). Check the address.","Kamera bermasalah saat menjawab ONVIF (HTTP {status}).":"The camera had a problem answering ONVIF (HTTP {status}).","Kamera menjawab HTTP {status} untuk permintaan ONVIF{detail}.":"The camera answered the ONVIF request with HTTP {status}{detail}.","ONVIF tersambung, tetapi kamera tidak punya profil video.":"ONVIF connected, but the camera has no video profile.","ONVIF tersambung, tetapi URL video tidak ditemukan.":"ONVIF connected, but the video URL was not found.","Perintah tidak valid.":"The command is not valid.","Kredensial kamera tidak ditemukan.":"The camera credentials were not found.","PTZ melewati batas waktu.":"PTZ timed out.","Output helper tidak valid.":"The helper output is not valid.","Helper berhenti.":"The helper stopped.","Helper PTZ berhenti sebelum perintah dijalankan.":"The PTZ helper stopped before running the command.","Helper PTZ berhenti sebelum perintah dijalankan: {reason}":"The PTZ helper stopped before running the command: {reason}","Helper PTZ gagal menjalankan perintah.":"The PTZ helper could not run the command.","Helper PTZ tidak dapat dijalankan: {reason}":"The PTZ helper could not start: {reason}","Helper PTZ untuk merek {brand} tidak ditemukan.":"No PTZ helper was found for the brand {brand}.","Direktori sementara helper PTZ tidak dapat dibuat: {reason}":"The temporary folder for the PTZ helper could not be created: {reason}","Berkas sandi helper PTZ tidak dapat dibuat: {reason}":"The password file for the PTZ helper could not be created: {reason}","Pipa input helper PTZ tidak dapat dibuat: {reason}":"The PTZ helper input could not be created: {reason}","Pipa output helper PTZ tidak dapat dibuat: {reason}":"The PTZ helper output could not be created: {reason}","Python untuk helper PTZ tidak dapat dijalankan: {reason}":"Python for the PTZ helper could not start: {reason}","Python untuk helper PTZ tidak ditemukan. Atur SAWANG_PYTHON atau sediakan .venv.":"Python for the PTZ helper was not found. Set SAWANG_PYTHON or provide a .venv.","Folder harus path absolut.":"The folder must be an absolute path.","Umur simpan harus 1–365 hari.":"Recordings must be kept for 1–365 days.","Batas ukuran harus 1–10000 GB.":"The size limit must be 1–10000 GB.","Durasi rekaman harus 1–15 menit.":"The recording length must be 1–15 minutes.","Daftar kamera tidak valid.":"The camera list is not valid.","Ruang penyimpanan hampir penuh.":"Storage is almost full.","Video terputus.":"The video was interrupted.","Tanggal tidak valid.":"The date is not valid.","ID rekaman tidak valid.":"The recording ID is not valid.","Rekaman tidak ditemukan.":"The recording was not found.","Path rekaman tidak valid.":"The recording path is not valid.","File rekaman tidak ada.":"The recording file does not exist.","Gagal memuat rekaman.":"Could not load recordings.","Gagal menyimpan pengaturan.":"Could not save the settings.","Gagal membuat folder rekaman.":"Could not create the recording folder.","Gagal membuka file rekaman.":"Could not open the recording file.","Gagal membuat file rekaman.":"Could not create the recording file.","Gagal menulis rekaman.":"Could not write the recording.","Gagal menulis audio rekaman.":"Could not write the recording audio.","Gagal menyimpan file rekaman.":"Could not save the recording file.","Server tidak mendukung event realtime.":"The server does not support realtime events.","Path harus absolut.":"The path must be absolute.","Path bukan folder.":"The path is not a folder.","Folder tidak ditemukan.":"The folder was not found.","Folder tidak bisa dibaca.":"The folder cannot be read.","Folder tidak bisa ditulis.":"The folder is not writable.","Nama folder tidak valid.":"The folder name is not valid.","Gagal membuat folder.":"Could not create the folder.","Nama aplikasi wajib diisi.":"Enter an app name.","Nama aplikasi maksimal 24 karakter.":"The app name can be up to 24 characters.","Nama aplikasi berisi karakter yang tidak didukung.":"The app name contains unsupported characters.","Label lokasi maksimal 40 karakter.":"The location label can be up to 40 characters.","Label lokasi berisi karakter yang tidak didukung.":"The location label contains unsupported characters.","Warna latar harus format #RRGGBB.":"The background color must use the format #RRGGBB.","Belum ada gambar latar.":"There is no background image yet.","Gambar belum dipilih.":"No image was chosen.","Ukuran gambar maksimal 2 MB.":"The image can be up to 2 MB.","Format gambar harus JPG, PNG, atau WebP.":"The image must be JPG, PNG, or WebP.","Gambar gagal dibaca.":"Could not read the image.","Gagal menyimpan tampilan.":"Could not save the appearance.","Gagal mengembalikan tampilan.":"Could not restore the appearance.","Gagal menyimpan gambar latar.":"Could not save the background image.","Gagal menghapus gambar latar.":"Could not delete the background image.","Perangkat ini tidak mendukung pembaruan dari aplikasi.":"This device cannot update from the app.","Tidak dapat terhubung ke GitHub. Periksa koneksi internet perangkat.":"Could not connect to GitHub. Check the internet connection of the device.","Belum ada rilis di GitHub.":"There is no release on GitHub yet.","GitHub menolak permintaan (HTTP {status}). Coba lagi nanti.":"GitHub rejected the request (HTTP {status}). Try again later.","Informasi versi tidak terbaca. Coba lagi nanti.":"The version information cannot be read. Try again later.","Tidak dapat menyimpan pembaruan. Periksa ruang penyimpanan.":"Could not save the update. Check the storage space.","Unduhan gagal. Coba lagi.":"The download failed. Try again.","Unduhan terputus. Coba lagi.":"The download was interrupted. Try again.","Berkas unduhan rusak. Coba lagi.":"The downloaded file is damaged. Try again.","Tidak dapat memasang pembaruan.":"Could not install the update.","Pembaruan terpasang, tetapi aplikasi gagal dimulai ulang. Cabut lalu sambungkan kembali daya perangkat.":"The update is installed, but the app could not restart. Unplug the device, then plug it back in."};var fn="sawang-lang";function ai(){try{return localStorage.getItem(fn)==="en"?"en":"id"}catch(e){return"id"}}var gt=ai();function bn(){if(typeof document<"u")document.documentElement.lang=gt}bn();var Je=()=>gt,Et=()=>gt==="en"?"en-GB":"id-ID";function kn(e){gt=e,bn();try{localStorage.setItem(fn,e)}catch(t){}}var vn=(e,t)=>e.replace(/\{(\w+)\}/g,(a,i)=>(i in t)?String(t[i]):a),pa=null;function ni(e){if(!pa)pa=Object.keys(pt).filter((t)=>t.indexOf("{")>=0).map((t)=>{let a=[],i=t.split(/\{(\w+)\}/).map((o,r)=>{if(r%2===0)return o.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return a.push(o),"([\\s\\S]*?)"}).join("");return{re:new RegExp(`^${i}$`),names:a,en:pt[t]}});for(let t of pa){let a=e.match(t.re);if(!a)continue;let i={};return t.names.forEach((o,r)=>{i[o]=a[r+1]}),vn(t.en,i)}return null}function n(e,t){let a=e;if(gt==="en"&&e)a=(Object.prototype.hasOwnProperty.call(pt,e)?pt[e]:null)||(t?null:ni(e))||e;return t?vn(a,t):a}var y=(e)=>e;var G=V.bind(W),Mt="PointerEvent"in window?"pointerdown":("ontouchstart"in window)?"touchstart":"mousedown";function Se(e=new Date){let t=(a)=>String(a).padStart(2,"0");return`${e.getFullYear()}-${t(e.getMonth()+1)}-${t(e.getDate())}`}function Ae(e){let t=new Date(e),a=(i)=>String(i).padStart(2,"0");return`${a(t.getHours())}:${a(t.getMinutes())}:${a(t.getSeconds())}`}function Pe(e){if(e>=1e9)return(e/1e9).toFixed(2)+" GB";if(e>=1e6)return(e/1e6).toFixed(1)+" MB";return Math.round(e/1000)+" KB"}function Tn(e){if(e&&typeof e.catch==="function")e.catch(()=>{})}function ht(){let e=document;return e.fullscreenElement||e.webkitFullscreenElement||null}function Rt(e){let t=e,a=t.requestFullscreen||t.webkitRequestFullscreen;if(a){try{Tn(a.call(t))}catch(r){}return}let o=t.tagName==="VIDEO"?t:t.querySelector("video");if(o&&o.webkitEnterFullscreen)try{o.webkitEnterFullscreen()}catch(r){}}function Bt(){let e=document,t=e.exitFullscreen||e.webkitExitFullscreen;if(!t)return;try{Tn(t.call(e))}catch(a){}}var yn={brand:G`<svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"/></svg>`,live:G`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="m10 8.5 5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg>`,recordings:G`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4"/></svg>`,scan:G`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m20 20-4.5-4.5"/></svg>`,add:G`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8.5v7M8.5 12h7"/></svg>`,appearance:G`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.5" fill="currentColor" stroke="none"/><path d="m20 16.5-4.5-4.5-6.5 6.5"/></svg>`,settings:G`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>`,eye:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`,eyeOff:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2"/><path d="M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7c1.6 0 3-.3 4.3-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>`,calendar:G`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>`,chevron:G`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`,key:G`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L20 3m-3 3l2 2m-4 0l2 2"/></svg>`,logout:G`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>`,menu:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`,close:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`,play:G`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>`,pause:G`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>`,vol:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h3l4-3v12l-4-3H3z"/><path d="M14.5 9a4 4 0 0 1 0 6"/><path d="M17 6.5a7.5 7.5 0 0 1 0 11"/></svg>`,mute:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h3l4-3v12l-4-3H3z"/><line x1="14" y1="9" x2="19" y2="14"/><line x1="19" y1="9" x2="14" y2="14"/></svg>`,full:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>`,detail:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg>`,ptz:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><path d="m9 6 3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>`,edit:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l4 4"/></svg>`,trash:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 11v6M14 11v6"/></svg>`,location:G`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,language:G`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>`,adb:G`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></svg>`,update:G`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>`},$n={soundOff:G`<span class="off"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h3l4-3v12l-4-3H3z"/><line x1="14" y1="9" x2="19" y2="14"/><line x1="19" y1="9" x2="14" y2="14"/></svg></span><span class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h3l4-3v12l-4-3H3z"/><path d="M14.5 9a4 4 0 0 1 0 6"/><path d="M17 6.5a7.5 7.5 0 0 1 0 11"/></svg></span>`,snap:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6l1.5-2h5L16 6"/><circle cx="12" cy="13" r="3.5"/></svg>`,full:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>`,minus:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>`,plus:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><line x1="12" y1="5" x2="12" y2="19"/></svg>`,up:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>`,down:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`,left:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>`,right:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`,upLeft:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17L7 7"/><path d="M7 11V7h4"/></svg>`,upRight:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M13 7h4v4"/></svg>`,downLeft:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7L7 17"/><path d="M7 13v4h4"/></svg>`,downRight:G`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7L17 17"/><path d="M17 13v4h-4"/></svg>`};function Z({name:e}){if(yn[e])return yn[e];if($n[e])return $n[e];return null}function Sn({onToggle:e}){let t=Je()==="en";return G`<button
     type="button"
     class="lang-toggle"
-    lang=${a?"id":"en"}
-    aria-label=${a?"Ganti bahasa ke Indonesia":"Switch language to English"}
-    title=${a?"Bahasa Indonesia":"English"}
+    lang=${t?"id":"en"}
+    aria-label=${t?"Ganti bahasa ke Indonesia":"Switch language to English"}
+    title=${t?"Bahasa Indonesia":"English"}
     onClick=${e}
   >
-    <span class=${a?"":"on"}>ID</span><span class=${a?"on":""}>EN</span>
-  </button>`}function Ra(){return H`<svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <span class=${t?"":"on"}>ID</span><span class=${t?"on":""}>EN</span>
+  </button>`}function Lt(){return G`<svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
       <circle cx="12" cy="12" r="3" />
     </svg>
@@ -17,23 +17,23 @@
       <path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2" />
       <path d="M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7c1.6 0 3-.3 4.3-.9" />
       <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
-    </svg>`}var qe=[],fn=!1,zr='a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';function yn(e){if(!e)return[];return Array.from(e.querySelectorAll(zr)).filter((a)=>a.getClientRects().length>0&&!a.hasAttribute("hidden"))}function Vr(){if(fn)return;fn=!0,document.addEventListener("keydown",(e)=>{if(!qe.length)return;let a=qe[qe.length-1];if(e.key==="Escape"){if(document.querySelector(".date-pop, .select-menu"))return;if(e.preventDefault(),e.stopPropagation(),a&&a.onClose)a.onClose();return}if(e.key!=="Tab"||!a.card)return;let t=yn(a.card);if(!t.length){e.preventDefault(),a.card.focus();return}let i=t[0],o=t[t.length-1],r=document.activeElement;if(e.shiftKey&&(r===i||!a.card.contains(r)))e.preventDefault(),o.focus();else if(!e.shiftKey&&(r===o||!a.card.contains(r)))e.preventDefault(),i.focus()},!0)}function Je({onClose:e,className:a,labelledBy:t,children:i}){let o=U(e);o.current=e;let r=U(null);return B(()=>{Vr();let s=document.activeElement,u={onClose:()=>o.current&&o.current(),card:r.current};qe.push(u),document.body.classList.add("modal-open");let d=r.current;if(d&&(!document.activeElement||!d.contains(document.activeElement))){let y=yn(d)[0];if(y)y.focus();else d.focus()}return()=>{let y=qe.indexOf(u);if(y>=0)qe.splice(y,1);if(!qe.length)document.body.classList.remove("modal-open");if(s&&s.focus&&document.contains(s))s.focus()}},[]),H`<div
+    </svg>`}var Ze=[],wn=!1,ri='a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';function Pn(e){if(!e)return[];return Array.from(e.querySelectorAll(ri)).filter((t)=>t.getClientRects().length>0&&!t.hasAttribute("hidden"))}function ii(){if(wn)return;wn=!0,document.addEventListener("keydown",(e)=>{if(!Ze.length)return;let t=Ze[Ze.length-1];if(e.key==="Escape"){if(document.querySelector(".date-pop, .select-menu"))return;if(e.preventDefault(),e.stopPropagation(),t&&t.onClose)t.onClose();return}if(e.key!=="Tab"||!t.card)return;let a=Pn(t.card);if(!a.length){e.preventDefault(),t.card.focus();return}let i=a[0],o=a[a.length-1],r=document.activeElement;if(e.shiftKey&&(r===i||!t.card.contains(r)))e.preventDefault(),o.focus();else if(!e.shiftKey&&(r===o||!t.card.contains(r)))e.preventDefault(),i.focus()},!0)}function Ye({onClose:e,className:t,labelledBy:a,children:i}){let o=K(e);o.current=e;let r=K(null);return A(()=>{ii();let s=document.activeElement,l={onClose:()=>o.current&&o.current(),card:r.current};Ze.push(l),document.body.classList.add("modal-open");let u=r.current;if(u&&(!document.activeElement||!u.contains(document.activeElement))){let h=Pn(u)[0];if(h)h.focus();else u.focus()}return()=>{let h=Ze.indexOf(l);if(h>=0)Ze.splice(h,1);if(!Ze.length)document.body.classList.remove("modal-open");if(s&&s.focus&&document.contains(s))s.focus()}},[]),G`<div
     class="modal-backdrop"
     onMouseDown=${(s)=>{if(s.target===s.currentTarget)e()}}
   >
     <div
       ref=${r}
-      class=${"modal-card "+(a||"")}
+      class=${"modal-card "+(t||"")}
       role="dialog"
       aria-modal="true"
-      aria-labelledby=${t}
+      aria-labelledby=${a}
       tabIndex=${-1}
     >
       ${i}
     </div>
-  </div>`}function ea({value:e,options:a,onChange:t,invalid:i,ariaLabel:o}){let[r,s]=h(!1),u=U(null),d=U(null),y=U(null),c=a.find((m)=>m.value===e)||a[0]||{value:"",label:""};return B(()=>{if(!r)return;let m=u.current,l=(g)=>{if(m&&!m.contains(g.target))s(!1)},p=(g)=>{if(g.key==="Escape"){if(s(!1),g.stopPropagation(),y.current)y.current.focus()}};document.addEventListener(xa,l),document.addEventListener("keydown",p,!0);let b=d.current;if(b){let g=b.querySelector(".select-opt.active")||b.querySelector(".select-opt");if(g)g.focus()}return()=>{document.removeEventListener(xa,l),document.removeEventListener("keydown",p,!0)}},[r]),H`<div class="select-field" ref=${u} onKeyDown=${(m)=>{if(!r){if(m.key==="ArrowDown"||m.key==="ArrowUp")m.preventDefault(),s(!0);return}let l=d.current;if(!l)return;let p=Array.from(l.querySelectorAll(".select-opt"));if(!p.length)return;let b=p.indexOf(document.activeElement);if(m.key==="ArrowDown")m.preventDefault(),p[(b+1)%p.length].focus();else if(m.key==="ArrowUp")m.preventDefault(),p[(b-1+p.length)%p.length].focus();else if(m.key==="Home")m.preventDefault(),p[0].focus();else if(m.key==="End")m.preventDefault(),p[p.length-1].focus();else if(m.key==="Tab")s(!1)}}>
+  </div>`}function at({value:e,options:t,onChange:a,invalid:i,ariaLabel:o}){let[r,s]=b(!1),l=K(null),u=K(null),h=K(null),c=t.find((m)=>m.value===e)||t[0]||{value:"",label:""};return A(()=>{if(!r)return;let m=l.current,d=(g)=>{if(m&&!m.contains(g.target))s(!1)},p=(g)=>{if(g.key==="Escape"){if(s(!1),g.stopPropagation(),h.current)h.current.focus()}};document.addEventListener(Mt,d),document.addEventListener("keydown",p,!0);let f=u.current;if(f){let g=f.querySelector(".select-opt.active")||f.querySelector(".select-opt");if(g)g.focus()}return()=>{document.removeEventListener(Mt,d),document.removeEventListener("keydown",p,!0)}},[r]),G`<div class="select-field" ref=${l} onKeyDown=${(m)=>{if(!r){if(m.key==="ArrowDown"||m.key==="ArrowUp")m.preventDefault(),s(!0);return}let d=u.current;if(!d)return;let p=Array.from(d.querySelectorAll(".select-opt"));if(!p.length)return;let f=p.indexOf(document.activeElement);if(m.key==="ArrowDown")m.preventDefault(),p[(f+1)%p.length].focus();else if(m.key==="ArrowUp")m.preventDefault(),p[(f-1+p.length)%p.length].focus();else if(m.key==="Home")m.preventDefault(),p[0].focus();else if(m.key==="End")m.preventDefault(),p[p.length-1].focus();else if(m.key==="Tab")s(!1)}}>
     <button
-      ref=${y}
+      ref=${h}
       type="button"
       class=${"select-btn"+(i?" invalid":"")}
       aria-haspopup="listbox"
@@ -42,99 +42,99 @@
       onClick=${()=>s(!r)}
     >
       <span class="select-label">${c.label}</span>
-      <span class="select-caret" aria-hidden="true"><${J} name="chevron" /></span>
+      <span class="select-caret" aria-hidden="true"><${Z} name="chevron" /></span>
     </button>
-    ${r&&H`<ul class="select-menu" role="listbox" ref=${d}>
-      ${a.map((m)=>H`<li key=${m.value}>
+    ${r&&G`<ul class="select-menu" role="listbox" ref=${u}>
+      ${t.map((m)=>G`<li key=${m.value}>
           <button
             type="button"
             class=${"select-opt"+(m.value===e?" active":"")}
             role="option"
             aria-selected=${String(m.value===e)}
-            onClick=${()=>{if(t(m.value),s(!1),y.current)y.current.focus()}}
+            onClick=${()=>{if(a(m.value),s(!1),h.current)h.current.focus()}}
           >
             ${m.label}
           </button>
         </li>`)}
     </ul>`}
-  </div>`}var bn=[v("Januari"),v("Februari"),v("Maret"),v("April"),v("Mei"),v("Juni"),v("Juli"),v("Agustus"),v("September"),v("Oktober"),v("November"),v("Desember")],Wr=[v("Min"),v("Sen"),v("Sel"),v("Rab"),v("Kam"),v("Jum"),v("Sab")];function La({value:e,onChange:a,ariaLabel:t,days:i}){let[o,r]=h(!1),[s,u]=h(new Date),[d,y]=h({left:8,top:8}),c=U(null),w=U(null),m=U(null),l=(x)=>{let[M,f,C]=x.split("-");return`${C}/${f}/${M}`},p=()=>{if(o){r(!1);return}if(e){let[G,W]=e.split("-").map(Number);u(new Date(G,W-1,1))}else u(new Date);let x=m.current.getBoundingClientRect(),M=268,f=Math.min(Math.max(8,x.left),window.innerWidth-M-8),C=320,I=x.bottom+6+C>window.innerHeight-8?Math.max(8,x.top-C-6):x.bottom+6;y({left:f,top:I}),r(!0)},b=(x)=>{if(r(!1),a)a(x)};B(()=>{if(!o)return;let x=(f)=>{let C=c.current,I=w.current;if(C&&C.contains(f.target))return;if(I&&I.contains(f.target))return;r(!1)},M=(f)=>{if(f.key==="Escape")r(!1),f.stopPropagation()};return document.addEventListener(xa,x),document.addEventListener("keydown",M,!0),()=>{document.removeEventListener(xa,x),document.removeEventListener("keydown",M,!0)}},[o]);let g=s.getFullYear(),S=s.getMonth(),_=new Date(g,S,1).getDay(),R=new Date(g,S+1,0).getDate(),P=Se(),F=[];for(let x=0;x<_;x++)F.push(H`<span key=${"e"+x}></span>`);for(let x=1;x<=R;x++){let M=`${g}-${String(S+1).padStart(2,"0")}-${String(x).padStart(2,"0")}`;F.push(H`<button
-      key=${M}
+  </div>`}var _n=[y("Januari"),y("Februari"),y("Maret"),y("April"),y("Mei"),y("Juni"),y("Juli"),y("Agustus"),y("September"),y("Oktober"),y("November"),y("Desember")],oi=[y("Min"),y("Sen"),y("Sel"),y("Rab"),y("Kam"),y("Jum"),y("Sab")];function At({value:e,onChange:t,ariaLabel:a,days:i}){let[o,r]=b(!1),[s,l]=b(new Date),[u,h]=b({left:8,top:8}),c=K(null),_=K(null),m=K(null),d=(C)=>{let[B,k,T]=C.split("-");return`${T}/${k}/${B}`},p=()=>{if(o){r(!1);return}if(e){let[U,N]=e.split("-").map(Number);l(new Date(U,N-1,1))}else l(new Date);let C=m.current.getBoundingClientRect(),B=268,k=Math.min(Math.max(8,C.left),window.innerWidth-B-8),T=320,M=C.bottom+6+T>window.innerHeight-8?Math.max(8,C.top-T-6):C.bottom+6;h({left:k,top:M}),r(!0)},f=(C)=>{if(r(!1),t)t(C)};A(()=>{if(!o)return;let C=(k)=>{let T=c.current,M=_.current;if(T&&T.contains(k.target))return;if(M&&M.contains(k.target))return;r(!1)},B=(k)=>{if(k.key==="Escape")r(!1),k.stopPropagation()};return document.addEventListener(Mt,C),document.addEventListener("keydown",B,!0),()=>{document.removeEventListener(Mt,C),document.removeEventListener("keydown",B,!0)}},[o]);let g=s.getFullYear(),S=s.getMonth(),w=new Date(g,S,1).getDay(),R=new Date(g,S+1,0).getDate(),P=Se(),O=[];for(let C=0;C<w;C++)O.push(G`<span key=${"e"+C}></span>`);for(let C=1;C<=R;C++){let B=`${g}-${String(S+1).padStart(2,"0")}-${String(C).padStart(2,"0")}`;O.push(G`<button
+      key=${B}
       type="button"
-      class=${"date-day"+(M===P?" today":"")+(M===e?" selected":"")+(i?i.indexOf(M)>=0?" has-rec":" no-rec":"")}
-      aria-label=${`${x} ${n(bn[S])} ${g}`+(i&&i.indexOf(M)>=0?`, ${n("ada rekaman")}`:"")}
-      aria-current=${M===e?"date":null}
-      onClick=${()=>b(M)}
+      class=${"date-day"+(B===P?" today":"")+(B===e?" selected":"")+(i?i.indexOf(B)>=0?" has-rec":" no-rec":"")}
+      aria-label=${`${C} ${n(_n[S])} ${g}`+(i&&i.indexOf(B)>=0?`, ${n("ada rekaman")}`:"")}
+      aria-current=${B===e?"date":null}
+      onClick=${()=>f(B)}
     >
-      ${String(x)}
-    </button>`)}return H`<div class="date-field" ref=${c}>
+      ${String(C)}
+    </button>`)}return G`<div class="date-field" ref=${c}>
     <button
       type="button"
       class="date-btn"
       ref=${m}
       aria-haspopup="dialog"
-      aria-label=${t||n("Pilih tanggal")}
+      aria-label=${a||n("Pilih tanggal")}
       aria-expanded=${String(o)}
       onClick=${p}
     >
-      <span class="date-label">${e?l(e):n("Pilih tanggal")}</span>
-      <${J} name="calendar" />
+      <span class="date-label">${e?d(e):n("Pilih tanggal")}</span>
+      <${Z} name="calendar" />
     </button>
-    ${o&&qt(H`<div
-        ref=${w}
+    ${o&&en(G`<div
+        ref=${_}
         class="date-pop"
         role="dialog"
         aria-label=${n("Pilih tanggal")}
-        style=${`left:${d.left}px;top:${d.top}px`}
+        style=${`left:${u.left}px;top:${u.top}px`}
       >
         <div class="date-head">
           <button
             type="button"
             class="date-nav"
             aria-label=${n("Bulan sebelumnya")}
-            onClick=${()=>u(new Date(g,S-1,1))}
+            onClick=${()=>l(new Date(g,S-1,1))}
           >
             ‹
           </button>
-          <span class="date-title">${n(bn[S])} ${g}</span>
-          <button type="button" class="date-nav" aria-label=${n("Bulan berikutnya")} onClick=${()=>u(new Date(g,S+1,1))}>
+          <span class="date-title">${n(_n[S])} ${g}</span>
+          <button type="button" class="date-nav" aria-label=${n("Bulan berikutnya")} onClick=${()=>l(new Date(g,S+1,1))}>
             ›
           </button>
         </div>
         <div class="date-grid">
-          ${Wr.map((x)=>H`<span key=${x} class="date-dow">${n(x)}</span>`)}
-          ${F}
+          ${oi.map((C)=>G`<span key=${C} class="date-dow">${n(C)}</span>`)}
+          ${O}
         </div>
         <div class="date-foot">
-          <button type="button" class="date-today" onClick=${()=>b(Se())}>
+          <button type="button" class="date-today" onClick=${()=>f(Se())}>
             ${n("Hari ini")}
           </button>
         </div>
       </div>`,document.body)}
-  </div>`}function $n({title:e,body:a,okText:t,onClose:i}){return H`<${Je} onClose=${()=>i(!1)} labelledBy="confirmTitle">
+  </div>`}function xn({title:e,body:t,okText:a,onClose:i}){return G`<${Ye} onClose=${()=>i(!1)} labelledBy="confirmTitle">
     <div class="dialog-head">
       <h2 id="confirmTitle">${e}</h2>
       <button type="button" class="iconbtn" aria-label=${n("Tutup")} onClick=${()=>i(!1)}>
         ×
       </button>
     </div>
-    <p class="confirm-body">${a}</p>
+    <p class="confirm-body">${t}</p>
     <div class="dialog-actions">
       <button type="button" class="btn" onClick=${()=>i(!1)}>
         ${n("Batal")}
       </button>
       <button type="button" class="btn danger" onClick=${()=>i(!0)}>
-        ${t||n("Hapus")}
+        ${a||n("Hapus")}
       </button>
     </div>
-  <//>`}var Da={name:"Sawang",label:"",backgroundColor:"",hasImage:!1,imageVersion:""},ga="#EFF1EE",dt=2097152,ct=24,mt=40;function Ce(e){let a=e||{};return{name:(a.name||Da.name).trim()||Da.name,label:(a.label||"").trim(),backgroundColor:(a.backgroundColor||"").trim(),hasImage:!!a.hasImage,imageVersion:a.imageVersion||""}}function qr(e){let a=Ce(e);return a.label?`${a.name} · ${a.label}`:a.name}function pt(e){if(!e.hasImage||!e.imageVersion)return"";return`/api/branding/background?v=${encodeURIComponent(e.imageVersion)}`}function _n(e){let a=Ce(e),t=a.backgroundColor?[`--brand-bg-color:${a.backgroundColor}`]:[],i=pt(a);if(i)t.push(`--brand-bg-image:url("${i}")`);return t.join(";")}function Ba(e,a,t){let i=document.querySelector(`meta[${e}="${a}"]`);if(i)i.setAttribute("content",t)}function wn(e){let a=Ce(e),t=qr(a);document.title=t,Ba("name","apple-mobile-web-app-title",a.name),Ba("property","og:site_name",a.name),Ba("property","og:title",n("{title} — Pantau kamera rumah",{title:t})),Ba("name","twitter:title",n("{title} — Pantau kamera rumah",{title:t}))}function Jr(e){return new Promise((a,t)=>{let i=new Image;i.onload=()=>a(i),i.onerror=()=>t(Error(v("Gambar tidak bisa dibaca."))),i.src=e})}function Zr(e,a){return new Promise((t)=>{if(typeof e.toBlob!=="function"){t(null);return}e.toBlob((i)=>t(i),"image/jpeg",a)})}async function Tn(e,a){let t=(e.type||"").toLowerCase(),i=/\.(jpe?g|png|webp)$/i.test(e.name||"");if(!/^image\/(jpeg|jpg|png|webp)$/.test(t)&&!((!t||t==="application/octet-stream")&&i))throw Error(v("Format gambar harus JPG, PNG, atau WebP."));if(!e.size)throw Error(v("Gambar kosong."));let o=URL.createObjectURL(e);try{let r=await Jr(o),s=r.naturalWidth||r.width,u=r.naturalHeight||r.height;if(!s||!u)throw Error(v("Gambar tidak bisa dibaca."));let d=document.createElement("canvas"),y=d.getContext("2d");if(!y){if(e.size<=dt)return e;throw Error(v("Gambar terlalu besar. Pilih gambar lain."))}let c=Math.min(1,1920/Math.max(s,u));d.width=Math.max(1,Math.round(s*c)),d.height=Math.max(1,Math.round(u*c));let w=/^#[0-9A-Fa-f]{6}$/.test(a)?a:ga;y.fillStyle=w,y.fillRect(0,0,d.width,d.height),y.drawImage(r,0,0,d.width,d.height);for(let m of[0.86,0.74,0.62]){let l=await Zr(d,m);if(l&&l.size>0&&l.size<=dt)return l}if(e.size<=dt)return e;throw Error(v("Gambar terlalu besar setelah diperkecil. Pilih gambar lain."))}finally{URL.revokeObjectURL(o)}}var Sn=z.bind(V);function Pn({mode:e,onAuth:a,branding:t,onToggleLang:i}){let o=Ce(t),[r,s]=h(""),[u,d]=h(""),[y,c]=h(!1),[w,m]=h(""),[l,p]=h(!1),b=U(null);B(()=>{if(s(""),d(""),c(!1),m(""),b.current)b.current.focus()},[e]);let g=async(_)=>{if(_.preventDefault(),m(""),e==="setup"){if(r.length<6){m(v("Kata sandi minimal 6 karakter."));return}if(r!==u){m(v("Kata sandi tidak sama."));return}}else if(!r){m(v("Kata sandi belum diisi."));return}p(!0);try{let R=await a(e,r);if(R)m(R||v("Gagal masuk."))}finally{p(!1)}},S=e==="setup";return Sn`<div id="authScreen" class="auth-screen">
+  <//>`}var It={name:"Sawang",label:"",backgroundColor:"",hasImage:!1,imageVersion:""},ft="#EFF1EE",ga=2097152,ha=24,fa=40;function xe(e){let t=e||{};return{name:(t.name||It.name).trim()||It.name,label:(t.label||"").trim(),backgroundColor:(t.backgroundColor||"").trim(),hasImage:!!t.hasImage,imageVersion:t.imageVersion||""}}function si(e){let t=xe(e);return t.label?`${t.name} · ${t.label}`:t.name}function ba(e){if(!e.hasImage||!e.imageVersion)return"";return`/api/branding/background?v=${encodeURIComponent(e.imageVersion)}`}function Cn(e){let t=xe(e),a=t.backgroundColor?[`--brand-bg-color:${t.backgroundColor}`]:[],i=ba(t);if(i)a.push(`--brand-bg-image:url("${i}")`);return a.join(";")}function Dt(e,t,a){let i=document.querySelector(`meta[${e}="${t}"]`);if(i)i.setAttribute("content",a)}function En(e){let t=xe(e),a=si(t);document.title=a,Dt("name","apple-mobile-web-app-title",t.name),Dt("property","og:site_name",t.name),Dt("property","og:title",n("{title} — Pantau kamera rumah",{title:a})),Dt("name","twitter:title",n("{title} — Pantau kamera rumah",{title:a}))}function li(e){return new Promise((t,a)=>{let i=new Image;i.onload=()=>t(i),i.onerror=()=>a(Error(y("Gambar tidak bisa dibaca."))),i.src=e})}function ui(e,t){return new Promise((a)=>{if(typeof e.toBlob!=="function"){a(null);return}e.toBlob((i)=>a(i),"image/jpeg",t)})}async function Mn(e,t){let a=(e.type||"").toLowerCase(),i=/\.(jpe?g|png|webp)$/i.test(e.name||"");if(!/^image\/(jpeg|jpg|png|webp)$/.test(a)&&!((!a||a==="application/octet-stream")&&i))throw Error(y("Format gambar harus JPG, PNG, atau WebP."));if(!e.size)throw Error(y("Gambar kosong."));let o=URL.createObjectURL(e);try{let r=await li(o),s=r.naturalWidth||r.width,l=r.naturalHeight||r.height;if(!s||!l)throw Error(y("Gambar tidak bisa dibaca."));let u=document.createElement("canvas"),h=u.getContext("2d");if(!h){if(e.size<=ga)return e;throw Error(y("Gambar terlalu besar. Pilih gambar lain."))}let c=Math.min(1,1920/Math.max(s,l));u.width=Math.max(1,Math.round(s*c)),u.height=Math.max(1,Math.round(l*c));let _=/^#[0-9A-Fa-f]{6}$/.test(t)?t:ft;h.fillStyle=_,h.fillRect(0,0,u.width,u.height),h.drawImage(r,0,0,u.width,u.height);for(let m of[0.86,0.74,0.62]){let d=await ui(u,m);if(d&&d.size>0&&d.size<=ga)return d}if(e.size<=ga)return e;throw Error(y("Gambar terlalu besar setelah diperkecil. Pilih gambar lain."))}finally{URL.revokeObjectURL(o)}}var Rn=V.bind(W);function Bn({mode:e,onAuth:t,branding:a,onToggleLang:i}){let o=xe(a),[r,s]=b(""),[l,u]=b(""),[h,c]=b(!1),[_,m]=b(""),[d,p]=b(!1),f=K(null);A(()=>{if(s(""),u(""),c(!1),m(""),f.current)f.current.focus()},[e]);let g=async(w)=>{if(w.preventDefault(),m(""),e==="setup"){if(r.length<6){m(y("Kata sandi minimal 6 karakter."));return}if(r!==l){m(y("Kata sandi tidak sama."));return}}else if(!r){m(y("Kata sandi belum diisi."));return}p(!0);try{let R=await t(e,r);if(R)m(R||y("Gagal masuk."))}finally{p(!1)}},S=e==="setup";return Rn`<div id="authScreen" class="auth-screen">
     <form id="authForm" class="auth-card" novalidate onSubmit=${g}>
       <div class="brand" title=${o.label?`${o.name} · ${o.label}`:o.name}>
-        <${J} name="brand" />
+        <${Z} name="brand" />
         <span class="brand-text">
           <h1>${o.name}</h1>
-          ${o.label&&Sn`<span class="brand-label">${o.label}</span>`}
+          ${o.label&&Rn`<span class="brand-label">${o.label}</span>`}
         </span>
-        <${vn} onToggle=${i} />
+        <${Sn} onToggle=${i} />
       </div>
       <h2 id="authTitle">${S?n("Buat kata sandi"):n("Masuk")}</h2>
       <p id="authSub" class="auth-sub">
@@ -144,25 +144,25 @@
         ${n("Kata sandi")}
         <span class="pass-wrap">
           <input
-            ref=${b}
+            ref=${f}
             id="authPass"
             name="password"
-            type=${y?"text":"password"}
+            type=${h?"text":"password"}
             autocomplete=${S?"new-password":"current-password"}
             required
             value=${r}
-            onInput=${(_)=>s(_.currentTarget.value)}
+            onInput=${(w)=>s(w.currentTarget.value)}
           />
           <button
             type="button"
             id="authToggle"
             class="pass-toggle"
-            aria-label=${y?n("Sembunyikan kata sandi"):n("Tampilkan kata sandi")}
-            aria-pressed=${String(y)}
-            title=${y?n("Sembunyikan kata sandi"):n("Tampilkan kata sandi")}
-            onClick=${()=>c(!y)}
+            aria-label=${h?n("Sembunyikan kata sandi"):n("Tampilkan kata sandi")}
+            aria-pressed=${String(h)}
+            title=${h?n("Sembunyikan kata sandi"):n("Tampilkan kata sandi")}
+            onClick=${()=>c(!h)}
           >
-            <${Ra} />
+            <${Lt} />
           </button>
         </span>
       </label>
@@ -173,16 +173,16 @@
           name="confirm"
           type="password"
           autocomplete="new-password"
-          value=${u}
-          onInput=${(_)=>d(_.currentTarget.value)}
+          value=${l}
+          onInput=${(w)=>u(w.currentTarget.value)}
         />
       </label>
-      <button id="authSubmit" type="submit" class="btn primary auth-submit" disabled=${l}>
+      <button id="authSubmit" type="submit" class="btn primary auth-submit" disabled=${d}>
         ${S?n("Simpan kata sandi"):n("Masuk")}
       </button>
-      <p id="authMsg" class="auth-msg" role="alert">${n(w)}</p>
+      <p id="authMsg" class="auth-msg" role="alert">${n(_)}</p>
     </form>
-  </div>`}var Aa=z.bind(V);function Cn({empty:e,routeType:a,brandName:t,brandLabel:i,onHome:o,onScan:r,onAdd:s,onRecordings:u,onSettings:d,updateBadge:y,canLogout:c,onLogout:w}){let[m,l]=h(!1);B(()=>{if(document.body.classList.toggle("nav-open",m),!m)return;let _=(R)=>{if(R.key==="Escape")l(!1)};return document.addEventListener("keydown",_),()=>{document.body.classList.remove("nav-open"),document.removeEventListener("keydown",_)}},[m]),B(()=>{if(typeof window>"u"||typeof document>"u")return;let _=!1,R=0,P=0,F=(f)=>{if(!window.matchMedia("(max-width: 760px)").matches)return;let C=f.touches[0];if(!C)return;if(!m&&C.clientX>24)return;_=!0,R=C.clientX,P=C.clientY},x=(f)=>{if(!_)return;_=!1;let C=f.changedTouches[0];if(!C)return;let I=C.clientX-R,G=C.clientY-P;if(Math.abs(G)>50||Math.abs(I)<Math.abs(G)*1.5)return;if(!m&&I>=60)l(!0);else if(m&&I<=-60)l(!1)},M=()=>{_=!1};return document.addEventListener("touchstart",F,{passive:!0}),document.addEventListener("touchend",x,{passive:!0}),document.addEventListener("touchcancel",M,{passive:!0}),()=>{document.removeEventListener("touchstart",F),document.removeEventListener("touchend",x),document.removeEventListener("touchcancel",M)}},[m]);let p=(_)=>()=>{l(!1),_()},b=a==="live"||a==="cam",g=a==="rec",S=i?`${t} · ${i}`:t;return Aa`<${Me}>
+  </div>`}var Ut=V.bind(W);function Ln({empty:e,routeType:t,brandName:a,brandLabel:i,onHome:o,onScan:r,onAdd:s,onRecordings:l,onSettings:u,updateBadge:h,canLogout:c,onLogout:_}){let[m,d]=b(!1);A(()=>{if(document.body.classList.toggle("nav-open",m),!m)return;let w=(R)=>{if(R.key==="Escape")d(!1)};return document.addEventListener("keydown",w),()=>{document.body.classList.remove("nav-open"),document.removeEventListener("keydown",w)}},[m]),A(()=>{if(typeof window>"u"||typeof document>"u")return;let w=!1,R=0,P=0,O=(k)=>{if(!window.matchMedia("(max-width: 760px)").matches)return;let T=k.touches[0];if(!T)return;if(!m&&T.clientX>24)return;w=!0,R=T.clientX,P=T.clientY},C=(k)=>{if(!w)return;w=!1;let T=k.changedTouches[0];if(!T)return;let M=T.clientX-R,U=T.clientY-P;if(Math.abs(U)>50||Math.abs(M)<Math.abs(U)*1.5)return;if(!m&&M>=60)d(!0);else if(m&&M<=-60)d(!1)},B=()=>{w=!1};return document.addEventListener("touchstart",O,{passive:!0}),document.addEventListener("touchend",C,{passive:!0}),document.addEventListener("touchcancel",B,{passive:!0}),()=>{document.removeEventListener("touchstart",O),document.removeEventListener("touchend",C),document.removeEventListener("touchcancel",B)}},[m]);let p=(w)=>()=>{d(!1),w()},f=t==="live"||t==="cam",g=t==="rec",S=i?`${a} · ${i}`:a;return Ut`<${Me}>
     <header class="mobile-bar">
       <button
         id="menuBtn"
@@ -191,25 +191,25 @@
         aria-label=${n("Buka menu")}
         title=${n("Buka menu")}
         aria-expanded=${String(m)}
-        onClick=${()=>l(!0)}
+        onClick=${()=>d(!0)}
       >
-        <${J} name="menu" />
+        <${Z} name="menu" />
       </button>
       <div class="brand" title=${S}>
-        <${J} name="brand" />
+        <${Z} name="brand" />
         <span class="brand-text">
-          <h1>${t}</h1>
-          ${i&&Aa`<span class="brand-label">${i}</span>`}
+          <h1>${a}</h1>
+          ${i&&Ut`<span class="brand-label">${i}</span>`}
         </span>
       </div>
     </header>
-    <div class="nav-backdrop" hidden=${!m} onClick=${()=>l(!1)}></div>
+    <div class="nav-backdrop" hidden=${!m} onClick=${()=>d(!1)}></div>
     <aside class=${"sidebar"+(m?" open":"")} aria-label=${n("Navigasi utama")}>
       <div class="side-head">
         <div class="brand" title=${S}>
-          <${J} name="brand" />
+          <${Z} name="brand" />
           <span class="brand-text">
-            <h1>${t}</h1>
+            <h1>${a}</h1>
           </span>
         </div>
         <button
@@ -218,21 +218,21 @@
           class="logout-btn"
           aria-label=${n("Tutup menu")}
           title=${n("Tutup menu")}
-          onClick=${()=>l(!1)}
+          onClick=${()=>d(!1)}
         >
-          <${J} name="close" />
+          <${Z} name="close" />
         </button>
       </div>
       <nav class="side-nav" aria-label=${n("Pantau")}>
         <button
           id="liveBtn"
           type="button"
-          class=${"btn side-link"+(b?" active":"")}
-          aria-current=${b?"page":"false"}
+          class=${"btn side-link"+(f?" active":"")}
+          aria-current=${f?"page":"false"}
           title="Live"
           onClick=${p(o)}
         >
-          <${J} name="live" />
+          <${Z} name="live" />
           <span class="side-label">Live</span>
         </button>
         <button
@@ -241,9 +241,9 @@
           class=${"btn side-link"+(g?" active":"")}
           aria-current=${g?"page":"false"}
           title=${n("Rekaman")}
-          onClick=${p(u)}
+          onClick=${p(l)}
         >
-          <${J} name="recordings" />
+          <${Z} name="recordings" />
           <span class="side-label">${n("Rekaman")}</span>
         </button>
       </nav>
@@ -256,7 +256,7 @@
           title=${n("Pindai jaringan")}
           onClick=${p(r)}
         >
-          <${J} name="scan" />
+          <${Z} name="scan" />
           <span class="side-label">${n("Pindai")}</span>
         </button>
         <button
@@ -267,7 +267,7 @@
           title=${n("Tambah kamera")}
           onClick=${p(s)}
         >
-          <${J} name="add" />
+          <${Z} name="add" />
           <span class="side-label">${n("Tambah")}</span>
         </button>
       </nav>
@@ -275,66 +275,66 @@
         <button
           id="settingsBtn"
           type="button"
-          class=${"btn side-link"+(a==="settings"?" active":"")}
-          aria-current=${a==="settings"?"page":"false"}
+          class=${"btn side-link"+(t==="settings"?" active":"")}
+          aria-current=${t==="settings"?"page":"false"}
           title=${n("Setelan")}
-          onClick=${p(d)}
+          onClick=${p(u)}
         >
-          <${J} name="settings" />
+          <${Z} name="settings" />
           <span class="side-label">${n("Setelan")}</span>
-          ${y&&Aa`<span class="upd-dot" role="img" aria-label=${n("Ada pembaruan")}></span>`}
+          ${h&&Ut`<span class="upd-dot" role="img" aria-label=${n("Ada pembaruan")}></span>`}
         </button>
       </nav>
-      ${c&&Aa`<div class="side-foot">
-        <button id="logoutBtn" type="button" class="btn side-link" title=${n("Keluar")} onClick=${p(w)}>
-          <${J} name="logout" />
+      ${c&&Ut`<div class="side-foot">
+        <button id="logoutBtn" type="button" class="btn side-link" title=${n("Keluar")} onClick=${p(_)}>
+          <${Z} name="logout" />
           <span class="side-label">${n("Keluar")}</span>
         </button>
       </div>`}
     </aside>
-  <//>`}var Yr=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1,Xr=typeof window.ManagedMediaSource<"u"||typeof window.MediaSource<"u",ha=new URLSearchParams(location.search).get("mode")||(Yr||!Xr?"hls":"mse");function xn(e){return`${location.protocol==="https:"?"wss:":"ws:"}//${location.host}/api/ws?src=${encodeURIComponent(e)}`}function Qr(e){if(/wrong user\/pass|user\/pass not provided/i.test(e))return v("Nama pengguna atau kata sandi salah. Coba lagi dalam beberapa menit.");if(/no route to host|connection refused|dial tcp/i.test(e))return v("Kamera tidak bisa dihubungi. Periksa IP, port, dan koneksi jaringan.");return e.replace(/^(webrtc\/offer|mse):\s*streams:\s*/i,"")}function En(e,a,t){let i=!1,o=!1,r=null,s=null,u=()=>{},d=setTimeout(()=>{if(!o)m(v("Video tidak muncul. Tutup aplikasi lain yang sedang menonton kamera ini, lalu coba lagi."))},ha==="hls"?15000:12000),y=(l,p,b)=>{if(t)t(l,p,b)};y("",v("Menghubungkan"),v("Menghubungkan…"));let c=()=>{if(o||i)return;o=!0,clearTimeout(d),y("live","Live","")};e.onresize=()=>{if(e.videoWidth>0)c()},e.onloadedmetadata=()=>{if(e.videoWidth>0)c()};let w=()=>{if(i)return;i=!0,clearTimeout(d);try{if(s)s.close()}catch(l){}try{if(r)r.close()}catch(l){}u()},m=(l)=>{if(i)return;i=!0,clearTimeout(d),y("error",v("Gagal"),Qr(l||v("Gagal memuat video.")));try{if(s)s.close()}catch(p){}try{if(r)r.close()}catch(p){}u()};if(ha==="mse"){let l=a();s=new WebSocket(xn(l)),s.binaryType="arraybuffer";let p="ManagedMediaSource"in window?window.ManagedMediaSource:window.MediaSource,b=new p;e.src=URL.createObjectURL(b);let g=null,S=!1,_=0,R=[],P=()=>{if(!g||g.updating||!R.length||i)return;let M=R.shift();_-=M.byteLength;try{g.appendBuffer(M)}catch(f){if(f.name==="QuotaExceededError")if(R.unshift(M),_+=M.byteLength,e.buffered.length)try{g.remove(0,Math.max(0,e.currentTime-10))}catch(I){}else m(v("Video tersendat."));else m(f.message||v("Gagal memutar video."))}},F=()=>{if(!g||g.updating||i)return;let M=e.buffered;if(!M.length)return;let f=e.currentTime-15;if(f>M.start(0)+5)try{g.remove(M.start(0),f)}catch(C){}},x=()=>{if(S||s.readyState!==1||b.readyState!=="open")return;S=!0;let M=["avc1.640029","avc1.64002A","avc1.640033","hvc1.1.6.L153.B0","mp4a.40.2","mp4a.40.5","flac"].filter((f)=>p.isTypeSupported(`video/mp4; codecs="${f}"`));s.send(JSON.stringify({type:"mse",value:M.join(",")}))};u=()=>{if(e.src.indexOf("blob:")===0)URL.revokeObjectURL(e.src)},b.addEventListener("sourceopen",x,{once:!0}),s.onopen=x,s.onmessage=(M)=>{if(i)return;if(typeof M.data==="string"){let f;try{f=JSON.parse(M.data)}catch(C){return}if(f.type==="error")m(f.value||v("Gagal memuat video."));else if(f.type==="mse")try{g=b.addSourceBuffer(f.value),g.mode="segments",g.addEventListener("updateend",()=>{if(i)return;let C=e.buffered;if(C.length){let I=C.end(C.length-1);if(Math.abs(e.currentTime-I)>1.5)e.currentTime=Math.max(0,I-0.2)}F(),P()}),e.play().catch(()=>{}),P()}catch(C){m(C.message||v("Browser tidak mendukung pemutaran video ini."))}}else{let f=new Uint8Array(M.data);if(R.push(f),_+=f.byteLength,R.length>240||_>8388608)R.splice(0,Math.floor(R.length/2)),_=R.reduce((C,I)=>C+I.byteLength,0);P()}}}else if(ha==="hls")e.onerror=()=>m(v("Video tidak dapat diputar.")),e.src=`/api/stream.m3u8?src=${encodeURIComponent(a())}`,e.play().catch(()=>{}),u=()=>{e.onerror=null,e.removeAttribute("src"),e.load()};else{let l=a();s=new WebSocket(xn(l)),s.binaryType="arraybuffer",r=new RTCPeerConnection({iceServers:[]});let p=typeof r.addTransceiver==="function";if(p){let b=new MediaStream,g=r.addTransceiver("video",{direction:"recvonly"});b.addTrack(g.receiver.track);let S=r.addTransceiver("audio",{direction:"recvonly"});b.addTrack(S.receiver.track),e.srcObject=b}else r.onaddstream=(b)=>{e.srcObject=b.stream};s.onopen=async()=>{try{r.onicecandidate=(g)=>{if(g.candidate&&s.readyState===1)s.send(JSON.stringify({type:"webrtc/candidate",value:g.candidate.candidate}))};let b=p?await r.createOffer():await r.createOffer({offerToReceiveAudio:!0,offerToReceiveVideo:!0});await r.setLocalDescription(b),s.send(JSON.stringify({type:"webrtc/offer",value:r.localDescription.sdp}))}catch(b){m(v("Gagal menghubungkan."))}},s.onmessage=async(b)=>{try{let g=JSON.parse(b.data);if(g.type==="webrtc/candidate")await r.addIceCandidate({candidate:g.value,sdpMid:"0"});else if(g.type==="webrtc/answer")await r.setRemoteDescription({type:"answer",sdp:g.value});else if(g.type==="error")m(g.value||v("Gagal memuat video."))}catch(g){}}}if(s)s.onclose=()=>m(v("Koneksi terputus.")),s.onerror=()=>m(v("Gagal menghubungkan."));return w}var ei=z.bind(V);function Ia({videoRef:e,streamKey:a,getName:t,paused:i,onState:o,retry:r,style:s,ariaLabel:u,muted:d}){let y=U(t);y.current=t;let c=U(o);c.current=o;let w=U(d!==!1);return w.current=d!==!1,B(()=>{let m=e.current;if(m)m.muted=d!==!1},[d]),B(()=>{let m=e.current;if(!m||i)return;m.muted=w.current;let l=En(m,()=>y.current(),(p,b,g)=>{if(c.current)c.current(p,b,g)});return()=>{l()}},[a,i,r]),ei`<video ref=${e} autoplay playsinline style=${s} aria-label=${u}></video>`}var gt=null;function ht(e){gt=e}async function ft(e,a){return window.fetch(e,Object.assign({credentials:"same-origin"},a))}async function Mn(e,a){let t=await ft(e,a);if(t.status===401&&e.indexOf("/api/auth/")!==0){if(gt)gt()}return t}async function ee(e,a){let t=await Mn(e,a),i={};try{i=await t.json()}catch(o){}if(!t.ok){let o=t.status===502||t.status===503||t.status===504?v("Server tidak bisa dihubungi lewat tunnel. Coba lagi."):`HTTP ${t.status}`,r=Error(i.error||o);throw r.status=t.status,r}return i}var bt=()=>ft("/api/auth/status").then((e)=>e.json()),Rn=(e)=>ee("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:e})}),Ln=(e)=>ee("/api/auth/setup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:e})}),Bn=()=>ft("/api/auth/logout",{method:"POST"}).catch(()=>{}),Dn=(e,a,t=!1)=>ee("/api/auth/password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({current:e,password:a,reset:t})}),An=()=>ee("/api/streams"),In=()=>ee("/api/meta"),Nn=()=>ee("/api/scan"),On=(e)=>ee("/api/cameras/test",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(e)}),kt=(e)=>Mn("/api/cameras/test?name="+encodeURIComponent(e),{method:"DELETE"}).catch(()=>{}),jn=(e)=>ee("/api/cameras",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(e)}),Hn=(e,a,t,i)=>ee("/api/cameras",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:e,newName:a,vendor:t,serial:i})}),Un=(e)=>ee("/api/cameras?name="+encodeURIComponent(e),{method:"DELETE"});var Fn=()=>ee("/api/branding",{cache:"no-store"}),Gn=(e)=>ee("/api/branding",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(e)}),Kn=()=>ee("/api/branding",{method:"DELETE"}),zn=()=>ee("/api/branding/background",{method:"DELETE"}),Vn=(e,a="image/jpeg")=>ee("/api/branding/background",{method:"PUT",headers:{"Content-Type":a},body:e}),vt=()=>ee("/api/recordings/settings"),yt=(e)=>ee("/api/recordings/settings",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(e)}),Wn=()=>ee("/api/recordings/status"),qn=()=>ee("/api/recordings/usage"),Jn=(e)=>ee("/api/recordings?camera="+encodeURIComponent(e),{method:"DELETE"});function aa(e){if("EventSource"in window){let t=new EventSource("/api/recordings/events");return t.addEventListener("refresh",e),()=>t.close()}let a=window.setInterval(e,15000);return()=>window.clearInterval(a)}var Na=(e,a)=>{let[t,i,o]=a.split("-").map(Number),r=new URLSearchParams({camera:e||"",from:String(new Date(t,i-1,o).getTime()),to:String(new Date(t,i-1,o+1).getTime())});return ee("/api/recordings?"+r.toString())},Zn=(e)=>{let a=new URLSearchParams({camera:e,offset:String(-new Date().getTimezoneOffset())});return ee("/api/recordings/days?"+a.toString())},Oa=(e,a)=>`/api/recordings/file/${e}.mp4`+(a?"?dl=1":""),Yn=(e,a,t,i=4)=>ee("/api/ptz",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:e,dir:a,action:t,speed:i})}),fa=()=>ee("/api/update/status"),Xn=()=>ee("/api/update/check",{method:"POST"}),Qn=()=>ee("/api/update/apply",{method:"POST"}),er=(e)=>ee("/api/fs/dirs?path="+encodeURIComponent(e||"")),ar=(e,a)=>ee("/api/fs/mkdir",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({parent:e,name:a})});async function ja(e,a,t){let i=await vt(),o=new Set(e.concat([a])),r=new Set(i.cameras===null?o:i.cameras);if(t)r.add(a);else r.delete(a);let s=Array.from(o).every((u)=>r.has(u))?null:Array.from(r);return yt(Object.assign({},i,{cameras:s}))}var Ha=()=>ee("/api/adb"),tr=()=>ee("/api/adb/open",{method:"POST"});var Ua=z.bind(V),Ae="PointerEvent"in window;function Fa({camera:e,hasPtz:a,hasDiag:t,recording:i,paused:o,onOpen:r,onEdit:s,onDelete:u}){let{toast:d,askConfirm:y}=he(me),c=U(null),w=U(null),m=U(null),l=U(e.name);l.current=e.name;let[p,b]=h({state:"",label:v("Menghubungkan"),msg:""}),[g,S]=h(0),[_,R]=h(!1),[P,F]=h({s:1,x:0,y:0}),[x,M]=h(!1),[f,C]=h(!1),[I,G]=h(null),[W,Z]=h(!1),D=U(null),L=U(null),le=U(0),ne=U(0),pe=(k,E,K)=>{let A=w.current;if(!A)return{s:k,x:E,y:K};let Q=(k-1)*A.clientWidth/2,ie=(k-1)*A.clientHeight/2;return{s:k,x:Math.max(-Q,Math.min(Q,E)),y:Math.max(-ie,Math.min(ie,K))}},oe=(k)=>{let E=Math.max(1,Math.min(5,Math.round(k*100)/100));if(E===1)F({s:1,x:0,y:0});else F(pe(E,P.x,P.y))},ke=(k,E,K,A)=>{if(P.s===1||k&&k.closest&&k.closest(".overlay, button"))return!1;return D.current={id:E,x:K,y:A,vx:P.x,vy:P.y,s:P.s},M(!0),!0},X=(k,E,K)=>{let A=D.current;if(!A||k!==A.id)return;let Q=A.vx+(E-A.x),ie=A.vy+(K-A.y);F(pe(A.s,Q,ie))},ve=(k)=>{let E=D.current;if(!E||k!==E.id)return;D.current=null,M(!1)},Le=(k)=>{if(!ke(k.target,k.pointerId,k.clientX,k.clientY))return;k.currentTarget.setPointerCapture(k.pointerId)},_e=(k)=>X(k.pointerId,k.clientX,k.clientY),re=(k)=>ve(k.pointerId),q=(k)=>{let E=k.touches[0];if(E&&ke(k.target,E.identifier,E.clientX,E.clientY))k.preventDefault()},O=(k)=>{let E=D.current;if(!E)return;for(let K=0;K<k.touches.length;K++){let A=k.touches[K];if(A.identifier===E.id){k.preventDefault(),X(A.identifier,A.clientX,A.clientY);return}}},Y=(k)=>{for(let E=0;E<k.changedTouches.length;E++)ve(k.changedTouches[E].identifier)},ae=(k)=>{if(k.button!==0)return;if(!ke(k.target,-1,k.clientX,k.clientY))return;k.preventDefault();let E=(A)=>X(-1,A.clientX,A.clientY),K=()=>{window.removeEventListener("mousemove",E),window.removeEventListener("mouseup",K),ve(-1)};window.addEventListener("mousemove",E),window.addEventListener("mouseup",K)},ue=async(k,E)=>{try{let K=await Yn(l.current,k,E,4);if(K&&K.ok===!1)d(n("Gagal menggerakkan kamera: {reason}",{reason:n(K.error||v("tidak ada keterangan"))}))}catch(K){let A=K&&K.status?K.message||v("tidak ada keterangan"):v("server tidak bisa dihubungi");d(n("Gagal menggerakkan kamera: {reason}",{reason:n(A)}))}},se=()=>{let k=L.current;if(!k)return;let E=Math.max(0,500-(performance.now()-le.current));if(L.current=null,G(null),window.clearTimeout(ne.current),E>0)ne.current=window.setTimeout(()=>ue(k,"stop"),E);else ue(k,"stop")},xe=(k)=>{if(window.clearTimeout(ne.current),L.current===k)return;if(L.current){let E=L.current;L.current=null,G(null),ue(E,"stop")}L.current=k,le.current=performance.now(),G(k),ue(k,"start")};B(()=>{let k=()=>se();window.addEventListener("blur",k);let E=()=>Z(pa()===c.current);return document.addEventListener("fullscreenchange",E),document.addEventListener("webkitfullscreenchange",E),()=>{if(window.removeEventListener("blur",k),document.removeEventListener("fullscreenchange",E),document.removeEventListener("webkitfullscreenchange",E),window.clearTimeout(ne.current),L.current){let K=L.current;L.current=null,ue(K,"stop")}}},[]);let He=()=>{if(f)se();C(!f)},Ue=()=>{let k=m.current;if(!k||!k.videoWidth)return;let E=document.createElement("canvas");E.width=k.videoWidth,E.height=k.videoHeight;let K=E.getContext("2d");if(!K)return;K.drawImage(k,0,0),E.toBlob((A)=>{if(!A)return;let Q=document.createElement("a"),ie=URL.createObjectURL(A),fe="download"in HTMLAnchorElement.prototype;if(Q.href=ie,Q.download=`${l.current}-${Date.now()}.jpg`,!fe)Q.target="_blank";Q.click(),setTimeout(()=>URL.revokeObjectURL(ie),fe?1000:1e4)},"image/jpeg",0.9)},Ne=()=>{let k=c.current;if(!k)return;if(pa()===k)Ma();else Ea(k)},Fe=async()=>{let k=l.current;if(await y({title:n("Hapus kamera {name}?",{name:k}),body:n("Aplikasi menghapus kamera ini dari daftar. Kamera fisik dan rekaman tidak dihapus.")}))await u(k)},ye=(k,E,K)=>Ua`<button
+  <//>`}var di={moov:!0,trak:!0,mdia:!0,minf:!0,stbl:!0};function Nt(e){let t=[],a=0;while(a+8<=e.length){let o=new DataView(e.buffer,e.byteOffset+a,e.length-a).getUint32(0),r=Oe(e,a+4);if(o<8||a+o>e.length)break;let s=new Uint8Array(e.subarray(a+8,a+o)),l={type:r,payload:s};if(di[r])l.children=Nt(s);t.push(l),a+=o}return t}function Ot(e){let t=[],a=0;for(let r of e){let s=r.children?Ot(r.children):r.payload,l=new Uint8Array(8);new DataView(l.buffer).setUint32(0,s.length+8),l.set(new TextEncoder().encode(r.type),4),t.push(l,s),a+=8+s.length}let i=new Uint8Array(a),o=0;for(let r of t)i.set(r,o),o+=r.length;return i}function Oe(e,t){return String.fromCharCode(e[t],e[t+1],e[t+2],e[t+3])}function je(e){let t=new DataView(e.buffer,e.byteOffset,e.byteLength),a=[],i=0;while(i+8<=e.length){let o=t.getUint32(i);if(o<8||i+o>e.length)break;a.push({type:Oe(e,i+4),start:i,size:o}),i+=o}return a}function ka(e){let t=new DataView(e.buffer,e.byteOffset,e.byteLength),a=[],i=0;while(i+8<=e.length){let o=t.getUint32(i);if(o<8||i+o>e.length)break;a.push({type:Oe(e,i+4),start:i,size:o}),i+=o}return a}class An{b;pos=0;constructor(e){this.b=e}bit(){let e=this.b[this.pos>>3]>>7-(this.pos&7)&1;return this.pos++,e}bits(e){let t=0;for(let a=0;a<e;a++)t=t<<1|this.bit();return t}ue(){let e=0;while(this.bit()===0)e++;let t=0;for(let a=0;a<e;a++)t=t<<1|this.bit();return(1<<e)-1+t}se(){let e=this.ue();return e%2===1?(e+1)/2:-(e/2)}}function ci(e){let t=[];for(let a=0;a<e.length;a++){if(a>=2&&e[a]===3&&e[a-1]===0&&e[a-2]===0)continue;t.push(e[a])}return new Uint8Array(t)}function Dn(e){if(e.length<4)return null;let t=ci(e),a=new An(t.subarray(1)),i=a.bits(8);a.bits(8),a.bits(8),a.ue();let o=1;if([100,110,122,244,44,83,86,118,128,138,139,134,135].includes(i)){if(o=a.ue(),o===3)a.bit();if(a.ue(),a.ue(),a.bit(),a.bit())for(let S=0;S<(o!==3?8:12);S++){if(!a.bit())continue;let w=8,R=8,P=S<6?16:64;for(let O=0;O<P;O++){if(R!==0)R=(w+a.se()+256)%256;w=R===0?w:R}}}a.ue();let r=a.ue();if(r===0)a.ue();else if(r===1){a.bit(),a.se(),a.se();let S=a.ue();for(let w=0;w<S;w++)a.se()}a.ue(),a.bit();let s=a.ue()+1,l=a.ue()+1,u=a.bit();if(!u)a.bit();a.bit();let h=0,c=0,_=0,m=0;if(a.bit())h=a.ue(),c=a.ue(),_=a.ue(),m=a.ue();let d=o===1||o===2?2:1,p=o===1?2:1,f=s*16-(h+c)*d,g=(2-u)*l*16-(_+m)*p*(2-u);return f>0&&g>0?{width:f,height:g}:null}function In(e,t){let a=new DataView(e.buffer,e.byteOffset,e.byteLength),i=t==="hvc1"||t==="hev1",o={},r=8;while(r+4<=e.length){let s=a.getUint32(r);if(s===0||r+4+s>e.length)break;let l=e.slice(r+4,r+4+s),u=i?l[0]>>1&63:l[0]&31;if(i?u===33:u===7)o.sps=l;else if(i?u===34:u===8)o.pps=l;r+=4+s}return o}function Un(e,t){let a=Nt(e),i=a.find((o)=>o.type==="moov");if(!i?.children)return e;for(let o of i.children){if(o.type!=="trak"||!o.children)continue;let r=o.children.find((T)=>T.type==="mdia"),s=o.children.find((T)=>T.type==="tkhd");if(!r?.children||!s)continue;let l=r.children.find((T)=>T.type==="hdlr");if(!l||Oe(l.payload,8)!=="vide")continue;let c=r.children.find((T)=>T.type==="minf")?.children?.find((T)=>T.type==="stbl")?.children?.find((T)=>T.type==="stsd");if(!c)continue;let _=c.payload;if(_.length<16)continue;let d=new DataView(_.buffer,_.byteOffset,_.byteLength).getUint32(8),p=Oe(_,12);if(p!=="avc1"&&p!=="hev1"&&p!=="hvc1"||d<86||8+d>_.length)continue;let f=_.slice(16,8+d),g=Nt(f.subarray(78)),S=null,w="";for(let T of g){if(T.type==="avcC"&&t?.sps&&t?.pps){let{sps:M,pps:U}=t,N=new Uint8Array(8+M.length+1+2+U.length);N[0]=1,N[1]=M[1],N[2]=M[2],N[3]=M[3],N[4]=255,N[5]=225,N[6]=M.length>>8&255,N[7]=M.length&255,N.set(M,8);let q=8+M.length;N[q]=1,N[q+1]=U.length>>8&255,N[q+2]=U.length&255,N.set(U,q+3),T.payload=N,S=Dn(M)}if(T.type==="hvcC"&&p==="hev1"&&T.payload.length>22&&T.payload[22]>0)w="hvc1"}let R=Ot(g),P=new Uint8Array(78+R.length);if(P.set(f.subarray(0,78),0),P.set(R,78),S){let T=new DataView(P.buffer,P.byteOffset,P.byteLength);T.setUint16(24,S.width),T.setUint16(26,S.height);let M=new DataView(s.payload.buffer,s.payload.byteOffset,s.payload.byteLength);M.setUint32(s.payload.length-8,S.width*65536),M.setUint32(s.payload.length-4,S.height*65536)}let O=w||p,C=new Uint8Array(8+P.length);new DataView(C.buffer).setUint32(0,C.length),C.set(new TextEncoder().encode(O),4),C.set(P,8);let B=_.subarray(8+d),k=new Uint8Array(8+C.length+B.length);k.set(_.subarray(0,8),0),k.set(C,8),k.set(B,8+C.length),c.payload=k}return Ot(a)}function Nn(e){let t={videoTrackId:null,audioTrackId:null,videoCodec:""},a=new DataView(e.buffer,e.byteOffset,e.byteLength);for(let i of je(e.subarray(8))){if(i.type!=="trak")continue;let o=8+i.start,r=e.subarray(o+8,o+i.size),s=0,l="",u="";for(let h of je(r))if(h.type==="tkhd"){let c=r[h.start+8];s=a.getUint32(o+8+h.start+(c===1?28:20))}else if(h.type==="mdia"){let c=r.subarray(h.start+8,h.start+h.size);for(let _ of je(c))if(_.type==="hdlr")l=Oe(c,_.start+16);else if(_.type==="minf"){let m=c.subarray(_.start+8,_.start+_.size);for(let d of je(m)){if(d.type!=="stbl")continue;let p=m.subarray(d.start+8,d.start+d.size);for(let f of je(p))if(f.type==="stsd")u=Oe(p,f.start+20)}}}if(l==="vide")t.videoTrackId=s,t.videoCodec=u;else if(l==="soun")t.audioTrackId=s}return t}function On(e,t,a,i){let o=new DataView(e.buffer,e.byteOffset,e.byteLength),r=0,s=e.subarray(8);for(let c of je(s)){if(c.type!=="traf")continue;let _=s.subarray(c.start+8,c.start+c.size);for(let m of je(_))if(m.type==="tfhd")r=o.getUint32(8+c.start+8+m.start+12)}if(r!==a)return!1;let l=new DataView(t.buffer,t.byteOffset,t.byteLength),u=i==="hvc1"||i==="hev1",h=8;while(h+4<=t.length){let c=l.getUint32(h);if(c===0||h+4+c>t.length)break;let _=t[h+4],m=u?_>>1&63:_&31;if(u?m===19||m===20||m===21:m===5)return!0;h+=4+c}return!1}var mi=60,va=(e,t)=>{let a=ka(e).find((i)=>i.type===t);return a?e.subarray(a.start,a.start+a.size):null};function jn(){let e=[],t=null,a=!1;return(i)=>{if(a)return[i];if(e.push(i),e.length===1){let r=va(i,"moov"),s=r&&Nn(r);if(!s||s.videoCodec!=="avc1")a=!0;else t=s.videoTrackId}else{let r=va(i,"moof"),s=va(i,"mdat");if(r&&s&&t!==null&&On(r,s,t,"avc1")){let l=In(s,"avc1");if(l.sps&&l.pps)e[0]=Un(e[0],l);a=!0}else if(e.length>mi)a=!0}if(!a)return[];let o=e;return e=[],o}}var pi=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1,gi=typeof window.ManagedMediaSource<"u"||typeof window.MediaSource<"u",bt=new URLSearchParams(location.search).get("mode")||(pi||!gi?"hls":"mse");function Hn(e){return`${location.protocol==="https:"?"wss:":"ws:"}//${location.host}/api/ws?src=${encodeURIComponent(e)}`}function hi(e){if(/wrong user\/pass|user\/pass not provided/i.test(e))return y("Nama pengguna atau kata sandi salah. Coba lagi dalam beberapa menit.");if(/no route to host|connection refused|dial tcp/i.test(e))return y("Kamera tidak bisa dihubungi. Periksa IP, port, dan koneksi jaringan.");return e.replace(/^(webrtc\/offer|mse):\s*streams:\s*/i,"")}function Fn(e,t,a){let i=!1,o=!1,r=null,s=null,l=()=>{},u=setTimeout(()=>{if(!o)m(y("Video tidak muncul. Tutup aplikasi lain yang sedang menonton kamera ini, lalu coba lagi."))},bt==="hls"?15000:12000),h=(d,p,f)=>{if(a)a(d,p,f)};h("",y("Menghubungkan"),y("Menghubungkan…"));let c=()=>{if(o||i)return;o=!0,clearTimeout(u),h("live","Live","")};e.onresize=()=>{if(e.videoWidth>0)c()},e.onloadedmetadata=()=>{if(e.videoWidth>0)c()};let _=()=>{if(i)return;i=!0,clearTimeout(u);try{if(s)s.close()}catch(d){}try{if(r)r.close()}catch(d){}l()},m=(d)=>{if(i)return;i=!0,clearTimeout(u),h("error",y("Gagal"),hi(d||y("Gagal memuat video.")));try{if(s)s.close()}catch(p){}try{if(r)r.close()}catch(p){}l()};if(bt==="mse"){let d=t();s=new WebSocket(Hn(d)),s.binaryType="arraybuffer";let p="ManagedMediaSource"in window?window.ManagedMediaSource:window.MediaSource,f=new p;e.src=URL.createObjectURL(f);let g=null,S=!1,w=0,R=[],P=jn(),O=()=>{if(!g||g.updating||!R.length||i)return;let k=R.shift();w-=k.byteLength;try{g.appendBuffer(k)}catch(T){if(T.name==="QuotaExceededError")if(R.unshift(k),w+=k.byteLength,e.buffered.length)try{g.remove(0,Math.max(0,e.currentTime-10))}catch(U){}else m(y("Video tersendat."));else m(T.message||y("Gagal memutar video."))}},C=()=>{if(!g||g.updating||i)return;let k=e.buffered;if(!k.length)return;let T=e.currentTime-15;if(T>k.start(0)+5)try{g.remove(k.start(0),T)}catch(M){}},B=()=>{if(S||s.readyState!==1||f.readyState!=="open")return;S=!0;let k=["avc1.640029","avc1.64002A","avc1.640033","hvc1.1.6.L153.B0","mp4a.40.2","mp4a.40.5","flac"].filter((T)=>p.isTypeSupported(`video/mp4; codecs="${T}"`));s.send(JSON.stringify({type:"mse",value:k.join(",")}))};l=()=>{if(e.src.indexOf("blob:")===0)URL.revokeObjectURL(e.src)},f.addEventListener("sourceopen",B,{once:!0}),s.onopen=B,s.onmessage=(k)=>{if(i)return;if(typeof k.data==="string"){let T;try{T=JSON.parse(k.data)}catch(M){return}if(T.type==="error")m(T.value||y("Gagal memuat video."));else if(T.type==="mse")try{g=f.addSourceBuffer(T.value),g.mode="segments",g.addEventListener("updateend",()=>{if(i)return;let M=e.buffered;if(M.length){let U=M.end(M.length-1);if(Math.abs(e.currentTime-U)>1.5)e.currentTime=Math.max(0,U-0.2)}C(),O()}),e.play().catch(()=>{}),O()}catch(M){m(M.message||y("Browser tidak mendukung pemutaran video ini."))}}else{for(let T of P(new Uint8Array(k.data)))R.push(T),w+=T.byteLength;if(R.length>240||w>8388608)R.splice(0,Math.floor(R.length/2)),w=R.reduce((T,M)=>T+M.byteLength,0);O()}}}else if(bt==="hls")e.onerror=()=>m(y("Video tidak dapat diputar.")),e.src=`/api/stream.m3u8?src=${encodeURIComponent(t())}`,e.play().catch(()=>{}),l=()=>{e.onerror=null,e.removeAttribute("src"),e.load()};else{let d=t();s=new WebSocket(Hn(d)),s.binaryType="arraybuffer",r=new RTCPeerConnection({iceServers:[]});let p=typeof r.addTransceiver==="function";if(p){let f=new MediaStream,g=r.addTransceiver("video",{direction:"recvonly"});f.addTrack(g.receiver.track);let S=r.addTransceiver("audio",{direction:"recvonly"});f.addTrack(S.receiver.track),e.srcObject=f}else r.onaddstream=(f)=>{e.srcObject=f.stream};s.onopen=async()=>{try{r.onicecandidate=(g)=>{if(g.candidate&&s.readyState===1)s.send(JSON.stringify({type:"webrtc/candidate",value:g.candidate.candidate}))};let f=p?await r.createOffer():await r.createOffer({offerToReceiveAudio:!0,offerToReceiveVideo:!0});await r.setLocalDescription(f),s.send(JSON.stringify({type:"webrtc/offer",value:r.localDescription.sdp}))}catch(f){m(y("Gagal menghubungkan."))}},s.onmessage=async(f)=>{try{let g=JSON.parse(f.data);if(g.type==="webrtc/candidate")await r.addIceCandidate({candidate:g.value,sdpMid:"0"});else if(g.type==="webrtc/answer")await r.setRemoteDescription({type:"answer",sdp:g.value});else if(g.type==="error")m(g.value||y("Gagal memuat video."))}catch(g){}}}if(s)s.onclose=()=>m(y("Koneksi terputus.")),s.onerror=()=>m(y("Gagal menghubungkan."));return _}var fi=V.bind(W);function jt({videoRef:e,streamKey:t,getName:a,paused:i,onState:o,retry:r,style:s,ariaLabel:l,muted:u}){let h=K(a);h.current=a;let c=K(o);c.current=o;let _=K(u!==!1);return _.current=u!==!1,A(()=>{let m=e.current;if(m)m.muted=u!==!1},[u]),A(()=>{let m=e.current;if(!m||i)return;m.muted=_.current;let d=Fn(m,()=>h.current(),(p,f,g)=>{if(c.current)c.current(p,f,g)});return()=>{d()}},[t,i,r]),fi`<video ref=${e} autoplay playsinline style=${s} aria-label=${l}></video>`}var ya=null;function $a(e){ya=e}async function wa(e,t){return window.fetch(e,Object.assign({credentials:"same-origin"},t))}async function Gn(e,t){let a=await wa(e,t);if(a.status===401&&e.indexOf("/api/auth/")!==0){if(ya)ya()}return a}async function ee(e,t){let a=await Gn(e,t),i={};try{i=await a.json()}catch(o){}if(!a.ok){let o=a.status===502||a.status===503||a.status===504?y("Server tidak bisa dihubungi lewat tunnel. Coba lagi."):`HTTP ${a.status}`,r=Error(i.error||o);throw r.status=a.status,r}return i}var _a=()=>wa("/api/auth/status").then((e)=>e.json()),Kn=(e)=>ee("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:e})}),zn=(e)=>ee("/api/auth/setup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:e})}),Vn=()=>wa("/api/auth/logout",{method:"POST"}).catch(()=>{}),Wn=(e,t,a=!1)=>ee("/api/auth/password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({current:e,password:t,reset:a})}),qn=()=>ee("/api/streams"),Jn=()=>ee("/api/meta"),Zn=()=>ee("/api/scan"),Yn=(e)=>ee("/api/cameras/test",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(e)}),Ta=(e)=>Gn("/api/cameras/test?name="+encodeURIComponent(e),{method:"DELETE"}).catch(()=>{}),Xn=(e)=>ee("/api/cameras",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(e)}),Qn=(e,t,a,i)=>ee("/api/cameras",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:e,newName:t,vendor:a,serial:i})}),er=(e)=>ee("/api/cameras?name="+encodeURIComponent(e),{method:"DELETE"});var tr=()=>ee("/api/branding",{cache:"no-store"}),ar=(e)=>ee("/api/branding",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(e)}),nr=()=>ee("/api/branding",{method:"DELETE"}),rr=()=>ee("/api/branding/background",{method:"DELETE"}),ir=(e,t="image/jpeg")=>ee("/api/branding/background",{method:"PUT",headers:{"Content-Type":t},body:e}),Sa=()=>ee("/api/recordings/settings"),Pa=(e)=>ee("/api/recordings/settings",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(e)}),or=()=>ee("/api/recordings/status"),sr=()=>ee("/api/recordings/usage"),lr=(e)=>ee("/api/recordings?camera="+encodeURIComponent(e),{method:"DELETE"});function nt(e){if("EventSource"in window){let a=new EventSource("/api/recordings/events");return a.addEventListener("refresh",e),()=>a.close()}let t=window.setInterval(e,15000);return()=>window.clearInterval(t)}var Ht=(e,t)=>{let[a,i,o]=t.split("-").map(Number),r=new URLSearchParams({camera:e||"",from:String(new Date(a,i-1,o).getTime()),to:String(new Date(a,i-1,o+1).getTime())});return ee("/api/recordings?"+r.toString())},ur=(e)=>{let t=new URLSearchParams({camera:e,offset:String(-new Date().getTimezoneOffset())});return ee("/api/recordings/days?"+t.toString())},Ft=(e,t)=>`/api/recordings/file/${e}.mp4`+(t?"?dl=1":""),dr=(e,t,a,i=4)=>ee("/api/ptz",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:e,dir:t,action:a,speed:i})}),kt=()=>ee("/api/update/status"),cr=()=>ee("/api/update/check",{method:"POST"}),mr=()=>ee("/api/update/apply",{method:"POST"}),pr=(e)=>ee("/api/fs/dirs?path="+encodeURIComponent(e||"")),gr=(e,t)=>ee("/api/fs/mkdir",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({parent:e,name:t})});async function Gt(e,t,a){let i=await Sa(),o=new Set(e.concat([t])),r=new Set(i.cameras===null?o:i.cameras);if(a)r.add(t);else r.delete(t);let s=Array.from(o).every((l)=>r.has(l))?null:Array.from(r);return Pa(Object.assign({},i,{cameras:s}))}var Kt=()=>ee("/api/adb"),hr=()=>ee("/api/adb/open",{method:"POST"});var zt=V.bind(W),De="PointerEvent"in window;function Vt({camera:e,hasPtz:t,hasDiag:a,recording:i,paused:o,onOpen:r,onEdit:s,onDelete:l}){let{toast:u,askConfirm:h}=he(me),c=K(null),_=K(null),m=K(null),d=K(e.name);d.current=e.name;let[p,f]=b({state:"",label:y("Menghubungkan"),msg:""}),[g,S]=b(0),[w,R]=b(!1),[P,O]=b({s:1,x:0,y:0}),[C,B]=b(!1),[k,T]=b(!1),[M,U]=b(null),[N,q]=b(!1),D=K(null),L=K(null),le=K(0),ne=K(0),pe=(v,E,z)=>{let I=_.current;if(!I)return{s:v,x:E,y:z};let Q=(v-1)*I.clientWidth/2,ie=(v-1)*I.clientHeight/2;return{s:v,x:Math.max(-Q,Math.min(Q,E)),y:Math.max(-ie,Math.min(ie,z))}},oe=(v)=>{let E=Math.max(1,Math.min(5,Math.round(v*100)/100));if(E===1)O({s:1,x:0,y:0});else O(pe(E,P.x,P.y))},ke=(v,E,z,I)=>{if(P.s===1||v&&v.closest&&v.closest(".overlay, button"))return!1;return D.current={id:E,x:z,y:I,vx:P.x,vy:P.y,s:P.s},B(!0),!0},X=(v,E,z)=>{let I=D.current;if(!I||v!==I.id)return;let Q=I.vx+(E-I.x),ie=I.vy+(z-I.y);O(pe(I.s,Q,ie))},ve=(v)=>{let E=D.current;if(!E||v!==E.id)return;D.current=null,B(!1)},Be=(v)=>{if(!ke(v.target,v.pointerId,v.clientX,v.clientY))return;v.currentTarget.setPointerCapture(v.pointerId)},we=(v)=>X(v.pointerId,v.clientX,v.clientY),re=(v)=>ve(v.pointerId),J=(v)=>{let E=v.touches[0];if(E&&ke(v.target,E.identifier,E.clientX,E.clientY))v.preventDefault()},H=(v)=>{let E=D.current;if(!E)return;for(let z=0;z<v.touches.length;z++){let I=v.touches[z];if(I.identifier===E.id){v.preventDefault(),X(I.identifier,I.clientX,I.clientY);return}}},Y=(v)=>{for(let E=0;E<v.changedTouches.length;E++)ve(v.changedTouches[E].identifier)},te=(v)=>{if(v.button!==0)return;if(!ke(v.target,-1,v.clientX,v.clientY))return;v.preventDefault();let E=(I)=>X(-1,I.clientX,I.clientY),z=()=>{window.removeEventListener("mousemove",E),window.removeEventListener("mouseup",z),ve(-1)};window.addEventListener("mousemove",E),window.addEventListener("mouseup",z)},ue=async(v,E)=>{try{let z=await dr(d.current,v,E,4);if(z&&z.ok===!1)u(n("Gagal menggerakkan kamera: {reason}",{reason:n(z.error||y("tidak ada keterangan"))}))}catch(z){let I=z&&z.status?z.message||y("tidak ada keterangan"):y("server tidak bisa dihubungi");u(n("Gagal menggerakkan kamera: {reason}",{reason:n(I)}))}},se=()=>{let v=L.current;if(!v)return;let E=Math.max(0,500-(performance.now()-le.current));if(L.current=null,U(null),window.clearTimeout(ne.current),E>0)ne.current=window.setTimeout(()=>ue(v,"stop"),E);else ue(v,"stop")},Ce=(v)=>{if(window.clearTimeout(ne.current),L.current===v)return;if(L.current){let E=L.current;L.current=null,U(null),ue(E,"stop")}L.current=v,le.current=performance.now(),U(v),ue(v,"start")};A(()=>{let v=()=>se();window.addEventListener("blur",v);let E=()=>q(ht()===c.current);return document.addEventListener("fullscreenchange",E),document.addEventListener("webkitfullscreenchange",E),()=>{if(window.removeEventListener("blur",v),document.removeEventListener("fullscreenchange",E),document.removeEventListener("webkitfullscreenchange",E),window.clearTimeout(ne.current),L.current){let z=L.current;L.current=null,ue(z,"stop")}}},[]);let Fe=()=>{if(k)se();T(!k)},Ge=()=>{let v=m.current;if(!v||!v.videoWidth)return;let E=document.createElement("canvas");E.width=v.videoWidth,E.height=v.videoHeight;let z=E.getContext("2d");if(!z)return;z.drawImage(v,0,0),E.toBlob((I)=>{if(!I)return;let Q=document.createElement("a"),ie=URL.createObjectURL(I),fe="download"in HTMLAnchorElement.prototype;if(Q.href=ie,Q.download=`${d.current}-${Date.now()}.jpg`,!fe)Q.target="_blank";Q.click(),setTimeout(()=>URL.revokeObjectURL(ie),fe?1000:1e4)},"image/jpeg",0.9)},Ue=()=>{let v=c.current;if(!v)return;if(ht()===v)Bt();else Rt(v)},Ke=async()=>{let v=d.current;if(await h({title:n("Hapus kamera {name}?",{name:v}),body:n("Aplikasi menghapus kamera ini dari daftar. Kamera fisik dan rekaman tidak dihapus.")}))await l(v)},ye=(v,E,z)=>zt`<button
     type="button"
-    key=${k}
-    data-dir=${k}
-    class=${I===k?"active":""}
+    key=${v}
+    data-dir=${v}
+    class=${M===v?"active":""}
     aria-label=${E}
-    onPointerDown=${(A)=>{A.preventDefault(),A.currentTarget.setPointerCapture(A.pointerId),xe(k)}}
+    onPointerDown=${(I)=>{I.preventDefault(),I.currentTarget.setPointerCapture(I.pointerId),Ce(v)}}
     onPointerUp=${se}
     onPointerCancel=${se}
     onLostPointerCapture=${se}
-    onTouchStart=${Ae?null:(A)=>{A.preventDefault(),xe(k)}}
-    onTouchEnd=${Ae?null:se}
-    onTouchCancel=${Ae?null:se}
-    onMouseDown=${Ae?null:(A)=>{if(A.button!==0)return;if(A.preventDefault(),L.current===k)return;xe(k);let Q=()=>{window.removeEventListener("mouseup",Q),se()};window.addEventListener("mouseup",Q)}}
-    onKeyDown=${(A)=>{if((A.key==="Enter"||A.key===" ")&&!A.repeat)A.preventDefault(),xe(k)}}
-    onKeyUp=${(A)=>{if(A.key==="Enter"||A.key===" ")se()}}
+    onTouchStart=${De?null:(I)=>{I.preventDefault(),Ce(v)}}
+    onTouchEnd=${De?null:se}
+    onTouchCancel=${De?null:se}
+    onMouseDown=${De?null:(I)=>{if(I.button!==0)return;if(I.preventDefault(),L.current===v)return;Ce(v);let Q=()=>{window.removeEventListener("mouseup",Q),se()};window.addEventListener("mouseup",Q)}}
+    onKeyDown=${(I)=>{if((I.key==="Enter"||I.key===" ")&&!I.repeat)I.preventDefault(),Ce(v)}}
+    onKeyUp=${(I)=>{if(I.key==="Enter"||I.key===" ")se()}}
     onBlur=${se}
   >
-    <${J} name=${K} />
-  </button>`,j="cam"+(ha==="mse"?" mse":"")+(P.s>1?" zoomed":"")+(x?" dragging":"");return Ua`<article class=${j} data-name=${e.name} ref=${c}>
+    <${Z} name=${z} />
+  </button>`,F="cam"+(bt==="mse"?" mse":"")+(P.s>1?" zoomed":"")+(C?" dragging":"");return zt`<article class=${F} data-name=${e.name} ref=${c}>
     <div
       class="stage"
-      ref=${w}
-      onPointerDown=${Le}
-      onPointerMove=${_e}
+      ref=${_}
+      onPointerDown=${Be}
+      onPointerMove=${we}
       onPointerUp=${re}
       onPointerCancel=${re}
-      onTouchStart=${Ae?null:q}
-      onTouchMove=${Ae?null:O}
-      onTouchEnd=${Ae?null:Y}
-      onTouchCancel=${Ae?null:Y}
-      onMouseDown=${Ae?null:ae}
+      onTouchStart=${De?null:J}
+      onTouchMove=${De?null:H}
+      onTouchEnd=${De?null:Y}
+      onTouchCancel=${De?null:Y}
+      onMouseDown=${De?null:te}
     >
-      <${Ia}
+      <${jt}
         videoRef=${m}
         streamKey=${e.id}
-        muted=${!_}
-        getName=${()=>l.current}
+        muted=${!w}
+        getName=${()=>d.current}
         paused=${o}
         retry=${g}
         style=${`transform:translate(${P.x}px, ${P.y}px) scale(${P.s})`}
         ariaLabel=${n("Video langsung {name}",{name:e.name})}
-        onState=${(k,E,K)=>b({state:k,label:E,msg:K||""})}
+        onState=${(v,E,z)=>f({state:v,label:E,msg:z||""})}
       />
       <div class="overlay">
         <div class="ident">
@@ -347,25 +347,25 @@
         <div class="group">
           <button
             type="button"
-            class=${"iconbtn sound"+(_?" on":"")}
-            aria-label=${_?n("Matikan suara"):n("Nyalakan suara")}
-            aria-pressed=${String(_)}
+            class=${"iconbtn sound"+(w?" on":"")}
+            aria-label=${w?n("Matikan suara"):n("Nyalakan suara")}
+            aria-pressed=${String(w)}
             title=${n("Suara")}
-            onClick=${()=>R(!_)}
+            onClick=${()=>R(!w)}
           >
-            <${J} name="soundOff" />
+            <${Z} name="soundOff" />
           </button>
-          <button type="button" class="iconbtn snap" aria-label=${n("Ambil gambar JPG")} title=${n("Simpan gambar JPG")} onClick=${Ue}>
-            <${J} name="snap" />
+          <button type="button" class="iconbtn snap" aria-label=${n("Ambil gambar JPG")} title=${n("Simpan gambar JPG")} onClick=${Ge}>
+            <${Z} name="snap" />
           </button>
           <button
             type="button"
             class="iconbtn full"
-            aria-label=${W?n("Keluar layar penuh"):n("Layar penuh")}
+            aria-label=${N?n("Keluar layar penuh"):n("Layar penuh")}
             title=${n("Layar penuh")}
-            onClick=${Ne}
+            onClick=${Ue}
           >
-            <${J} name="full" />
+            <${Z} name="full" />
           </button>
         </div>
       </div>
@@ -379,7 +379,7 @@
     <div class="cam-bar">
       <div class="zoomctl" role="group" aria-label=${n("Zoom digital")}>
         <button type="button" class="zout" aria-label=${n("Perkecil")} title=${n("Perkecil")} onClick=${()=>oe(P.s-0.25)}>
-          <${J} name="minus" />
+          <${Z} name="minus" />
         </button>
         <button
           type="button"
@@ -391,43 +391,43 @@
           ${P.s.toFixed(1)}x
         </button>
         <button type="button" class="zin" aria-label=${n("Perbesar")} title=${n("Perbesar")} onClick=${()=>oe(P.s+0.25)}>
-          <${J} name="plus" />
+          <${Z} name="plus" />
         </button>
       </div>
       <div class="bar-right">
         <button type="button" class="btn detail" onClick=${()=>r(e.name)}>
-          <${J} name="detail" /><span>${n("Detail")}</span>
+          <${Z} name="detail" /><span>${n("Detail")}</span>
         </button>
-        ${a&&Ua`<button type="button" class="btn ptz-toggle" aria-expanded=${String(f)} onClick=${He}>
-          <${J} name="ptz" /><span>PTZ</span>
+        ${t&&zt`<button type="button" class="btn ptz-toggle" aria-expanded=${String(k)} onClick=${Fe}>
+          <${Z} name="ptz" /><span>PTZ</span>
         </button>`}
         <button type="button" class="btn edit" onClick=${()=>s(e.name)}>
-          <${J} name="edit" /><span>${n("Ubah")}</span>
+          <${Z} name="edit" /><span>${n("Ubah")}</span>
         </button>
-        <button type="button" class="btn del" aria-label=${n("Hapus kamera")} onClick=${Fe}>
-          <${J} name="trash" /><span>${n("Hapus")}</span>
+        <button type="button" class="btn del" aria-label=${n("Hapus kamera")} onClick=${Ke}>
+          <${Z} name="trash" /><span>${n("Hapus")}</span>
         </button>
       </div>
-      ${a&&Ua`<div class="ptz" role="group" aria-label=${n("Kontrol PTZ")} hidden=${!f}>
-        ${t&&ye("up-left",n("Kiri atas"),"upLeft")}
+      ${t&&zt`<div class="ptz" role="group" aria-label=${n("Kontrol PTZ")} hidden=${!k}>
+        ${a&&ye("up-left",n("Kiri atas"),"upLeft")}
         ${ye("up",n("Atas"),"up")}
-        ${t&&ye("up-right",n("Kanan atas"),"upRight")}
+        ${a&&ye("up-right",n("Kanan atas"),"upRight")}
         ${ye("left",n("Kiri"),"left")}
         ${ye("right",n("Kanan"),"right")}
-        ${t&&ye("down-left",n("Kiri bawah"),"downLeft")}
+        ${a&&ye("down-left",n("Kiri bawah"),"downLeft")}
         ${ye("down",n("Bawah"),"down")}
-        ${t&&ye("down-right",n("Kanan bawah"),"downRight")}
+        ${a&&ye("down-right",n("Kanan bawah"),"downRight")}
       </div>`}
     </div>
-  </article>`}var $t=z.bind(V),nr=[{value:"",label:v("Otomatis")},{value:"ezviz",label:"EZVIZ"},{value:"hikvision",label:"Hikvision"},{value:"dahua",label:"Dahua"},{value:"imou",label:"Imou"},{value:"reolink",label:"Reolink"},{value:"tapo",label:"TP-Link Tapo"},{value:"xiaomi",label:"Xiaomi"},{value:"v380",label:"V380"}];function rr(e){if(!e)return v("Nama kamera belum diisi.");if(!/^[a-z0-9_-]{1,32}$/.test(e))return v("Nama kamera hanya boleh huruf kecil, angka, - atau _, maksimal 32 karakter.");return""}function ir({mode:e,editName:a,editMeta:t,prefill:i,streams:o,onClose:r,onSaved:s,onRenamed:u}){let{toast:d}=he(me),y=e==="edit"?a||"":"",[c,w]=h({name:y,ip:e==="add"&&i&&i.ip?i.ip:"",user:"",pass:"",url:"",serial:e==="edit"&&t?t.serial:"",record:!0}),[m,l]=h(e==="edit"&&t?t.vendor:""),[p,b]=h({}),[g,S]=h(!1),[_,R]=h(null),[P,F]=h(0),[x,M]=h(!1),[f,C]=h(""),[I,G]=h("preview-state"),[W,Z]=h({state:"",label:"",msg:""}),[D,L]=h(!1),[le,ne]=h(!1),[pe,oe]=h({text:"",ok:!0}),ke=U(e==="add"&&i&&i.xaddr?i.xaddr:""),X=U(null);X.current=_;let ve=U(null),Le=U(null),_e=U({});_e.current.name=ve.current;let re=(j,k)=>(E)=>{if(_e.current[j]=E,k)k.current=E};B(()=>{if(ve.current){if(ve.current.focus(),y)ve.current.select()}return()=>{if(X.current&&X.current.name)kt(X.current.name)}},[]);let q=(j)=>{b((k)=>{if(!(j in k))return k;let E=Object.assign({},k);return delete E[j],E})},O=(j)=>{if(j&&X.current&&X.current.name)kt(X.current.name);R(null),M(!1),C(""),G("preview-state"),Z({state:"",label:"",msg:""})},Y=(j,k)=>{if(w((E)=>{let K=Object.assign({},E);return K[j]=k,K}),q(j),X.current)O(!0)},ae=(j)=>{if(l(j),q("vendor"),j!=="ezviz")w((k)=>Object.assign({},k,{serial:""}));if(X.current)O(!0)},ue=(j)=>{let k={},E=c.name.trim();if(j){let Be=rr(E);if(Be)k.name=Be}let K=c.ip.trim(),A=c.url.trim(),Q=c.serial.trim();if(Q&&!/^[A-Za-z0-9_-]{4,64}$/.test(Q))k.serial=v("Nomor seri tidak valid.");if(Q&&!m)k.vendor=v("Pilih merek kamera kalau ingin mengisi nomor seri.");let ie="",fe="";if(A.indexOf("rtsp://")===0||A.indexOf("rtsps://")===0)ie=A;else if(A.indexOf("/")===0)fe=A;else if(A)k.url=v("Alamat video harus diawali rtsp:// atau /.");if(!K&&!ie&&!ke.current&&!k.url)k.ip=v("Isi IP kamera atau alamat video kamera.");if(Object.keys(k).length)return{errors:k};return{errors:k,body:{name:E,ip:K,user:c.user,pass:c.pass,url:ie,path:fe,xaddr:ke.current,vendor:m,serial:Q}}},se=(j)=>{b(j);let k=Object.keys(j)[0];if(k){let E=_e.current[k];if(E&&E.focus)E.focus()}},xe=async()=>{oe({text:"",ok:!0}),b({});let j=ue(!1);if(Object.keys(j.errors).length){se(j.errors);return}let k=c.name.trim()||"preview",E=Object.assign({},j.body,{name:k});O(!0),L(!0),M(!0),C("Menguji koneksi…"),G("preview-state");try{let K=await On(E),A={name:K.preview,brand:K.brand||"",model:K.model||""};X.current=A,R(A),F((ie)=>ie+1);let Q=[A.brand,A.model].filter(Boolean).join(" ");C(Q?n("Terhubung: {camera}",{camera:Q}):n("Terhubung. Menunggu video…"))}catch(K){G("preview-state error"),C(K.message||v("Gagal menghubungkan."))}finally{L(!1)}},He=(j,k,E)=>{if(Z({state:j,label:k,msg:E||""}),j==="live"){let K=X.current,A=K?[K.brand,K.model].filter(Boolean).join(" "):"";G("preview-state ok"),C(A?n("Terhubung: {camera}",{camera:A}):n("Langsung"))}else if(j==="error")G("preview-state error"),C(E||v("Gagal menghubungkan."))},Ue=async(j)=>{j.preventDefault(),oe({text:"",ok:!0});let k=c.name.trim();if(y){let Q=rr(k);if(Q){se({name:Q});return}let ie=c.serial.trim(),fe={};if(ie&&!/^[A-Za-z0-9_-]{4,64}$/.test(ie))fe.serial=v("Nomor seri tidak valid.");if(ie&&!m)fe.vendor=v("Pilih merek kamera kalau ingin mengisi nomor seri.");if(Object.keys(fe).length){se(fe);return}let Be=m!==(t?.vendor||"")||ie!==(t?.serial||"");if(k===y&&!Be){r();return}ne(!0);try{await Hn(y,k,m,ie);let Ge=y;r(),d(k===y?n("Kamera {name} diperbarui",{name:k}):n("Kamera {old} diubah menjadi {name}",{old:Ge,name:k})),u(Ge,k)}catch(Ge){oe({text:Ge.message||v("Gagal menyimpan."),ok:!1})}finally{ne(!1)}return}b({});let E=ue(!0);if(Object.keys(E.errors).length){se(E.errors);return}ne(!0);let K=X.current?Object.assign({},E.body,{preview:X.current.name}):E.body,A=c.record;try{let Q=await jn(K),ie=[Q.brand,Q.model].filter(Boolean).join(" "),fe="";try{await ja(Object.keys(o),k,A)}catch(Be){fe=Be.message||v("tidak ada keterangan")}if(O(!0),r(),s(k),d(ie?n("Kamera {name} ditambahkan ({camera})",{name:k,camera:ie}):n("Kamera {name} ditambahkan",{name:k})),fe)d(n("Kamera ditambahkan, tapi pengaturan rekaman gagal: {reason}",{reason:n(fe)}))}catch(Q){if(I.indexOf("error")>=0)C(""),G("preview-state"),M(!1),R(null);oe({text:Q.message||v("Gagal menyimpan."),ok:!1})}finally{ne(!1)}},Ne=m==="ezviz",Fe=m&&m!=="ezviz"?n("{brand}: tidak perlu isian tambahan. Arah kamera bisa dikontrol otomatis lewat ONVIF.",{brand:(nr.find((j)=>j.value===m)||{label:m}).label}):"",ye=(j)=>$t`<span class="field-error" data-error-for=${j} hidden=${!p[j]}>${n(p[j]||"")}</span>`;return $t`<${Je} onClose=${()=>{O(!0),r()}} labelledBy="addTitle">
-    <form id="addForm" class=${y?"editing":""} novalidate onSubmit=${Ue}>
+  </article>`}var xa=V.bind(W),fr=[{value:"",label:y("Otomatis")},{value:"ezviz",label:"EZVIZ"},{value:"hikvision",label:"Hikvision"},{value:"dahua",label:"Dahua"},{value:"imou",label:"Imou"},{value:"reolink",label:"Reolink"},{value:"tapo",label:"TP-Link Tapo"},{value:"xiaomi",label:"Xiaomi"},{value:"v380",label:"V380"}];function br(e){if(!e)return y("Nama kamera belum diisi.");if(!/^[a-z0-9_-]{1,32}$/.test(e))return y("Nama kamera hanya boleh huruf kecil, angka, - atau _, maksimal 32 karakter.");return""}function kr({mode:e,editName:t,editMeta:a,prefill:i,streams:o,onClose:r,onSaved:s,onRenamed:l}){let{toast:u}=he(me),h=e==="edit"?t||"":"",[c,_]=b({name:h,ip:e==="add"&&i&&i.ip?i.ip:"",user:"",pass:"",url:"",serial:e==="edit"&&a?a.serial:"",record:!0}),[m,d]=b(e==="edit"&&a?a.vendor:""),[p,f]=b({}),[g,S]=b(!1),[w,R]=b(null),[P,O]=b(0),[C,B]=b(!1),[k,T]=b(""),[M,U]=b("preview-state"),[N,q]=b({state:"",label:"",msg:""}),[D,L]=b(!1),[le,ne]=b(!1),[pe,oe]=b({text:"",ok:!0}),ke=K(e==="add"&&i&&i.xaddr?i.xaddr:""),X=K(null);X.current=w;let ve=K(null),Be=K(null),we=K({});we.current.name=ve.current;let re=(F,v)=>(E)=>{if(we.current[F]=E,v)v.current=E};A(()=>{if(ve.current){if(ve.current.focus(),h)ve.current.select()}return()=>{if(X.current&&X.current.name)Ta(X.current.name)}},[]);let J=(F)=>{f((v)=>{if(!(F in v))return v;let E=Object.assign({},v);return delete E[F],E})},H=(F)=>{if(F&&X.current&&X.current.name)Ta(X.current.name);R(null),B(!1),T(""),U("preview-state"),q({state:"",label:"",msg:""})},Y=(F,v)=>{if(_((E)=>{let z=Object.assign({},E);return z[F]=v,z}),J(F),X.current)H(!0)},te=(F)=>{if(d(F),J("vendor"),F!=="ezviz")_((v)=>Object.assign({},v,{serial:""}));if(X.current)H(!0)},ue=(F)=>{let v={},E=c.name.trim();if(F){let Le=br(E);if(Le)v.name=Le}let z=c.ip.trim(),I=c.url.trim(),Q=c.serial.trim();if(Q&&!/^[A-Za-z0-9_-]{4,64}$/.test(Q))v.serial=y("Nomor seri tidak valid.");if(Q&&!m)v.vendor=y("Pilih merek kamera kalau ingin mengisi nomor seri.");let ie="",fe="";if(I.indexOf("rtsp://")===0||I.indexOf("rtsps://")===0)ie=I;else if(I.indexOf("/")===0)fe=I;else if(I)v.url=y("Alamat video harus diawali rtsp:// atau /.");if(!z&&!ie&&!ke.current&&!v.url)v.ip=y("Isi IP kamera atau alamat video kamera.");if(Object.keys(v).length)return{errors:v};return{errors:v,body:{name:E,ip:z,user:c.user,pass:c.pass,url:ie,path:fe,xaddr:ke.current,vendor:m,serial:Q}}},se=(F)=>{f(F);let v=Object.keys(F)[0];if(v){let E=we.current[v];if(E&&E.focus)E.focus()}},Ce=async()=>{oe({text:"",ok:!0}),f({});let F=ue(!1);if(Object.keys(F.errors).length){se(F.errors);return}let v=c.name.trim()||"preview",E=Object.assign({},F.body,{name:v});H(!0),L(!0),B(!0),T("Menguji koneksi…"),U("preview-state");try{let z=await Yn(E),I={name:z.preview,brand:z.brand||"",model:z.model||""};X.current=I,R(I),O((ie)=>ie+1);let Q=[I.brand,I.model].filter(Boolean).join(" ");T(Q?n("Terhubung: {camera}",{camera:Q}):n("Terhubung. Menunggu video…"))}catch(z){U("preview-state error"),T(z.message||y("Gagal menghubungkan."))}finally{L(!1)}},Fe=(F,v,E)=>{if(q({state:F,label:v,msg:E||""}),F==="live"){let z=X.current,I=z?[z.brand,z.model].filter(Boolean).join(" "):"";U("preview-state ok"),T(I?n("Terhubung: {camera}",{camera:I}):n("Langsung"))}else if(F==="error")U("preview-state error"),T(E||y("Gagal menghubungkan."))},Ge=async(F)=>{F.preventDefault(),oe({text:"",ok:!0});let v=c.name.trim();if(h){let Q=br(v);if(Q){se({name:Q});return}let ie=c.serial.trim(),fe={};if(ie&&!/^[A-Za-z0-9_-]{4,64}$/.test(ie))fe.serial=y("Nomor seri tidak valid.");if(ie&&!m)fe.vendor=y("Pilih merek kamera kalau ingin mengisi nomor seri.");if(Object.keys(fe).length){se(fe);return}let Le=m!==(a?.vendor||"")||ie!==(a?.serial||"");if(v===h&&!Le){r();return}ne(!0);try{await Qn(h,v,m,ie);let ze=h;r(),u(v===h?n("Kamera {name} diperbarui",{name:v}):n("Kamera {old} diubah menjadi {name}",{old:ze,name:v})),l(ze,v)}catch(ze){oe({text:ze.message||y("Gagal menyimpan."),ok:!1})}finally{ne(!1)}return}f({});let E=ue(!0);if(Object.keys(E.errors).length){se(E.errors);return}ne(!0);let z=X.current?Object.assign({},E.body,{preview:X.current.name}):E.body,I=c.record;try{let Q=await Xn(z),ie=[Q.brand,Q.model].filter(Boolean).join(" "),fe="";try{await Gt(Object.keys(o),v,I)}catch(Le){fe=Le.message||y("tidak ada keterangan")}if(H(!0),r(),s(v),u(ie?n("Kamera {name} ditambahkan ({camera})",{name:v,camera:ie}):n("Kamera {name} ditambahkan",{name:v})),fe)u(n("Kamera ditambahkan, tapi pengaturan rekaman gagal: {reason}",{reason:n(fe)}))}catch(Q){if(M.indexOf("error")>=0)T(""),U("preview-state"),B(!1),R(null);oe({text:Q.message||y("Gagal menyimpan."),ok:!1})}finally{ne(!1)}},Ue=m==="ezviz",Ke=m&&m!=="ezviz"?n("{brand}: tidak perlu isian tambahan. Arah kamera bisa dikontrol otomatis lewat ONVIF.",{brand:(fr.find((F)=>F.value===m)||{label:m}).label}):"",ye=(F)=>xa`<span class="field-error" data-error-for=${F} hidden=${!p[F]}>${n(p[F]||"")}</span>`;return xa`<${Ye} onClose=${()=>{H(!0),r()}} labelledBy="addTitle">
+    <form id="addForm" class=${h?"editing":""} novalidate onSubmit=${Ge}>
       <div class="dialog-head">
-        <h2 id="addTitle">${y?n("Ubah kamera"):n("Tambah kamera")}</h2>
+        <h2 id="addTitle">${h?n("Ubah kamera"):n("Tambah kamera")}</h2>
         <button
           type="button"
           class="iconbtn"
           aria-label=${n("Tutup")}
-          onClick=${()=>{O(!0),r()}}
+          onClick=${()=>{H(!0),r()}}
         >
           ×
         </button>
@@ -444,23 +444,23 @@
             autocomplete="off"
             class=${p.name?"invalid":null}
             value=${c.name}
-            onInput=${(j)=>Y("name",j.currentTarget.value)}
+            onInput=${(F)=>Y("name",F.currentTarget.value)}
           />
           ${ye("name")}
         </label>
         <div class="vendor-field">
           <span class="field-label">${n("Merek kamera")}</span>
-          <${ea}
+          <${at}
             value=${m}
-            options=${nr.map((j)=>({value:j.value,label:n(j.label)}))}
+            options=${fr.map((F)=>({value:F.value,label:n(F.label)}))}
             invalid=${!!p.vendor}
             ariaLabel=${n("Merek kamera")}
-            onChange=${ae}
+            onChange=${te}
           />
-          <span class="field-hint" id="vendorHint" hidden=${!Fe}>${Fe}</span>
+          <span class="field-hint" id="vendorHint" hidden=${!Ke}>${Ke}</span>
           ${ye("vendor")}
         </div>
-        <label class="wide" id="serialWrap" hidden=${!Ne}>
+        <label class="wide" id="serialWrap" hidden=${!Ue}>
           ${n("Nomor seri kamera (SN)")}
           <input
             ref=${re("serial")}
@@ -470,7 +470,7 @@
             placeholder=${n("mis. E38485058")}
             class=${p.serial?"invalid":null}
             value=${c.serial}
-            onInput=${(j)=>Y("serial",j.currentTarget.value)}
+            onInput=${(F)=>Y("serial",F.currentTarget.value)}
           />
           <span class="field-hint">
             ${n("Opsional. Isi kalau ingin bisa menggeser arah kamera (atas/bawah/kiri/kanan) dari aplikasi ini. Kalau kamera sudah mendukung ONVIF, kolom ini boleh dikosongkan. SN ada di stiker kamera.")}
@@ -487,7 +487,7 @@
             autocomplete="off"
             class=${p.ip?"invalid":null}
             value=${c.ip}
-            onInput=${(j)=>Y("ip",j.currentTarget.value)}
+            onInput=${(F)=>Y("ip",F.currentTarget.value)}
           />
           ${ye("ip")}
         </label>
@@ -498,7 +498,7 @@
             name="user"
             autocomplete="off"
             value=${c.user}
-            onInput=${(j)=>Y("user",j.currentTarget.value)}
+            onInput=${(F)=>Y("user",F.currentTarget.value)}
           />
         </label>
         <label>
@@ -510,7 +510,7 @@
               type=${g?"text":"password"}
               autocomplete="off"
               value=${c.pass}
-              onInput=${(j)=>Y("pass",j.currentTarget.value)}
+              onInput=${(F)=>Y("pass",F.currentTarget.value)}
             />
             <button
               type="button"
@@ -518,9 +518,9 @@
               aria-label=${g?n("Sembunyikan kata sandi"):n("Tampilkan kata sandi")}
               aria-pressed=${String(g)}
               title=${g?n("Sembunyikan kata sandi"):n("Tampilkan kata sandi")}
-              onClick=${()=>{S(!g),window.setTimeout(()=>{if(_e.current.pass)_e.current.pass.focus()},0)}}
+              onClick=${()=>{S(!g),window.setTimeout(()=>{if(we.current.pass)we.current.pass.focus()},0)}}
             >
-              <${Ra} />
+              <${Lt} />
             </button>
           </span>
         </label>
@@ -533,7 +533,7 @@
             autocomplete="off"
             class=${p.url?"invalid":null}
             value=${c.url}
-            onInput=${(j)=>Y("url",j.currentTarget.value)}
+            onInput=${(F)=>Y("url",F.currentTarget.value)}
           />
           ${ye("url")}
         </label>
@@ -543,32 +543,32 @@
             type="checkbox"
             name="record"
             checked=${c.record}
-            onChange=${(j)=>w((k)=>Object.assign({},k,{record:j.currentTarget.checked}))}
+            onChange=${(F)=>_((v)=>Object.assign({},v,{record:F.currentTarget.checked}))}
           />
         </label>
       </div>
       <p class="hint add-hint">${n("Kalau alamat video dikosongkan, aplikasi mencarinya otomatis.")}</p>
-      <div id="addPreview" class="preview" hidden=${!x}>
+      <div id="addPreview" class="preview" hidden=${!C}>
         <div id="previewMount">
-          ${_&&$t`<div class="preview-cam">
-            <${Ia}
-              videoRef=${Le}
+          ${w&&xa`<div class="preview-cam">
+            <${jt}
+              videoRef=${Be}
               streamKey=${P}
               getName=${()=>X.current?X.current.name:""}
               retry=${P}
               ariaLabel=${n("Pratinjau kamera")}
-              onState=${He}
+              onState=${Fe}
             />
-            <span class=${"state "+W.state} hidden=${!W.label}>${n(W.label)}</span>
-            <div class=${"msg"+(W.msg?" show":"")}>
-              <span class="msg-text">${n(W.msg)}</span>
-              <button type="button" class="retry" hidden=${W.state!=="error"} onClick=${xe}>
+            <span class=${"state "+N.state} hidden=${!N.label}>${n(N.label)}</span>
+            <div class=${"msg"+(N.msg?" show":"")}>
+              <span class="msg-text">${n(N.msg)}</span>
+              <button type="button" class="retry" hidden=${N.state!=="error"} onClick=${Ce}>
                 ${n("Coba lagi")}
               </button>
             </div>
           </div>`}
         </div>
-        <p id="previewState" class=${I} role="status" aria-live="polite">${n(f)}</p>
+        <p id="previewState" class=${M} role="status" aria-live="polite">${n(k)}</p>
       </div>
       <p id="addResult" class=${"result "+(pe.ok?"ok":"error")} role="status" hidden=${!pe.text}>
         ${n(pe.text)}
@@ -578,11 +578,11 @@
           id="addCancel"
           type="button"
           class="btn"
-          onClick=${()=>{O(!0),r()}}
+          onClick=${()=>{H(!0),r()}}
         >
           ${n("Batal")}
         </button>
-        <button id="addTest" type="button" class="btn" disabled=${D} onClick=${xe}>
+        <button id="addTest" type="button" class="btn" disabled=${D} onClick=${Ce}>
           ${D?n("Menguji…"):n("Uji koneksi")}
         </button>
         <button id="addSave" type="submit" class="btn primary" disabled=${le}>
@@ -590,55 +590,55 @@
         </button>
       </div>
     </form>
-  <//>`}var Ga=z.bind(V),or=7;function ai(e,a){if(a<=or)return Array.from({length:a},(t,i)=>i+1);if(e<=4)return[1,2,3,4,5,0,a];if(e>=a-3)return[1,0,a-4,a-3,a-2,a-1,a];return[1,0,e-1,e,e+1,0,a]}function sr({page:e,pages:a,onPage:t}){let i=(o)=>{o.preventDefault();let r=o.currentTarget.elements.namedItem("page"),s=Math.floor(Number(r.value));if(r.value="",s>=1)t(Math.min(s,a))};return Ga`<nav class="rec-pager" aria-label=${n("Halaman rekaman")}>
+  <//>`}var Wt=V.bind(W),vr=7;function bi(e,t){if(t<=vr)return Array.from({length:t},(a,i)=>i+1);if(e<=4)return[1,2,3,4,5,0,t];if(e>=t-3)return[1,0,t-4,t-3,t-2,t-1,t];return[1,0,e-1,e,e+1,0,t]}function yr({page:e,pages:t,onPage:a}){let i=(o)=>{o.preventDefault();let r=o.currentTarget.elements.namedItem("page"),s=Math.floor(Number(r.value));if(r.value="",s>=1)a(Math.min(s,t))};return Wt`<nav class="rec-pager" aria-label=${n("Halaman rekaman")}>
     <div class="pager-row">
-      <button type="button" class="pager-btn" aria-label=${n("Halaman sebelumnya")} disabled=${e===1} onClick=${()=>t(e-1)}>‹</button>
-      ${ai(e,a).map((o,r)=>o?Ga`<button
+      <button type="button" class="pager-btn" aria-label=${n("Halaman sebelumnya")} disabled=${e===1} onClick=${()=>a(e-1)}>‹</button>
+      ${bi(e,t).map((o,r)=>o?Wt`<button
               key=${o}
               type="button"
               class=${"pager-btn"+(o===e?" active":"")}
               aria-label=${n("Halaman {page}",{page:o})}
               aria-current=${o===e?"page":void 0}
-              onClick=${()=>t(o)}
+              onClick=${()=>a(o)}
             >
               ${o}
-            </button>`:Ga`<span key=${"gap"+r} class="pager-gap" aria-hidden="true">…</span>`)}
-      <button type="button" class="pager-btn" aria-label=${n("Halaman berikutnya")} disabled=${e===a} onClick=${()=>t(e+1)}>›</button>
+            </button>`:Wt`<span key=${"gap"+r} class="pager-gap" aria-hidden="true">…</span>`)}
+      <button type="button" class="pager-btn" aria-label=${n("Halaman berikutnya")} disabled=${e===t} onClick=${()=>a(e+1)}>›</button>
     </div>
-    ${a>or&&Ga`<form class="pager-jump" onSubmit=${i}>
-      <label>${n("Ke halaman")} <input name="page" type="number" inputmode="numeric" min="1" max=${a} required /></label>
+    ${t>vr&&Wt`<form class="pager-jump" onSubmit=${i}>
+      <label>${n("Ke halaman")} <input name="page" type="number" inputmode="numeric" min="1" max=${t} required /></label>
       <button type="submit" class="btn">${n("Buka")}</button>
     </form>`}
-  </nav>`}var je=z.bind(V),Ka=15,Ze={hour:"",page:1};function lr(e){let a=e.get("hour")||"",t=e.get("page")||"";return{hour:/^([01]\d|2[0-3])$/.test(a)?a:"",page:/^[1-9]\d{0,4}$/.test(t)?Number(t):1}}function za(e,{hour:a,page:t}){if(a)e.set("hour",a);if(t>1)e.set("page",String(t))}function ti(e){let a=new Date(e.startedAt).getHours(),t=new Date(e.endedAt).getHours(),i=[a];for(let o=a+1;o<=(t<a?23:t);o++)i.push(o);return i}function Va({segments:e,loading:a,error:t,activeId:i,showCamera:o,position:r,onPosition:s,onPick:u}){let{hour:d,page:y}=r,c=Qe(()=>{let b=new Map;for(let g of e)for(let S of ti(g)){let _=String(S).padStart(2,"0"),R=b.get(_);if(R)R.push(g);else b.set(_,[g])}return b},[e]);if(a)return je`<p class="rec-empty">${n("Memuat rekaman…")}</p>`;if(t)return je`<p class="rec-empty">${n("Gagal memuat rekaman: {reason}",{reason:n(t)})}</p>`;if(!e.length)return je`<p class="rec-empty">${n("Belum ada rekaman pada tanggal ini.")}</p>`;let w=c.get(d)||e,m=Math.ceil(w.length/Ka),l=Math.min(y,m),p=[{value:"",label:n("Semua jam ({count})",{count:e.length})}].concat(Array.from(c.keys()).sort().map((b)=>({value:b,label:`${b}:00–${b}:59 (${c.get(b).length})`})));return je`<${Me}>
-    ${e.length>Ka&&je`<div class="rec-hour">
-      <${ea}
-        value=${c.has(d)?d:""}
+  </nav>`}var He=V.bind(W),qt=15,Xe={hour:"",page:1};function $r(e){let t=e.get("hour")||"",a=e.get("page")||"";return{hour:/^([01]\d|2[0-3])$/.test(t)?t:"",page:/^[1-9]\d{0,4}$/.test(a)?Number(a):1}}function Jt(e,{hour:t,page:a}){if(t)e.set("hour",t);if(a>1)e.set("page",String(a))}function ki(e){let t=new Date(e.startedAt).getHours(),a=new Date(e.endedAt).getHours(),i=[t];for(let o=t+1;o<=(a<t?23:a);o++)i.push(o);return i}function Zt({segments:e,loading:t,error:a,activeId:i,showCamera:o,position:r,onPosition:s,onPick:l}){let{hour:u,page:h}=r,c=tt(()=>{let f=new Map;for(let g of e)for(let S of ki(g)){let w=String(S).padStart(2,"0"),R=f.get(w);if(R)R.push(g);else f.set(w,[g])}return f},[e]);if(t)return He`<p class="rec-empty">${n("Memuat rekaman…")}</p>`;if(a)return He`<p class="rec-empty">${n("Gagal memuat rekaman: {reason}",{reason:n(a)})}</p>`;if(!e.length)return He`<p class="rec-empty">${n("Belum ada rekaman pada tanggal ini.")}</p>`;let _=c.get(u)||e,m=Math.ceil(_.length/qt),d=Math.min(h,m),p=[{value:"",label:n("Semua jam ({count})",{count:e.length})}].concat(Array.from(c.keys()).sort().map((f)=>({value:f,label:`${f}:00–${f}:59 (${c.get(f).length})`})));return He`<${Me}>
+    ${e.length>qt&&He`<div class="rec-hour">
+      <${at}
+        value=${c.has(u)?u:""}
         options=${p}
         ariaLabel=${n("Pilih jam")}
-        onChange=${(b)=>s({hour:b,page:1})}
+        onChange=${(f)=>s({hour:f,page:1})}
       />
     </div>`}
-    <ul class="rec-list" key=${d+"/"+l}>
-      ${w.slice((l-1)*Ka,l*Ka).map((b)=>je`<li key=${b.id} class=${i===b.id?"rec-active":""}>
+    <ul class="rec-list" key=${u+"/"+d}>
+      ${_.slice((d-1)*qt,d*qt).map((f)=>He`<li key=${f.id} class=${i===f.id?"rec-active":""}>
           <button
             type="button"
-            class=${"rec-item"+(i===b.id?" active":"")}
-            onClick=${()=>u(b)}
+            class=${"rec-item"+(i===f.id?" active":"")}
+            onClick=${()=>l(f)}
           >
-            ${o&&je`<span class="rec-cam" title=${b.camera}>${b.camera}</span>`}
+            ${o&&He`<span class="rec-cam" title=${f.camera}>${f.camera}</span>`}
             <span class="rec-when">
-              <span class="rec-range">${De(b.startedAt)}–${De(b.endedAt)}</span>
-              <span class="rec-size">${Pe(b.bytes)}</span>
+              <span class="rec-range">${Ae(f.startedAt)}–${Ae(f.endedAt)}</span>
+              <span class="rec-size">${Pe(f.bytes)}</span>
             </span>
           </button>
-          <a class="rec-dl" href=${`/api/recordings/file?id=${b.id}&dl=1`}>${n("Unduh")}</a>
+          <a class="rec-dl" href=${`/api/recordings/file?id=${f.id}&dl=1`}>${n("Unduh")}</a>
         </li>`)}
     </ul>
-    ${m>1&&je`<${sr} page=${l} pages=${m} onPage=${(b)=>s({hour:d,page:b})} />`}
-  <//>`}var ni=z.bind(V);function Wa(e,a){let[t,i]=h(null);return B(()=>{let o=!0;return Zn(e).then((r)=>o&&i(r.days||[])).catch(()=>o&&i(null)),()=>{o=!1}},[e,a]),t}var ur=(e)=>{let[a,t,i]=e.split("-").map(Number);return new Date(a,t-1,i).toLocaleDateString(Ca(),{day:"numeric",month:"short",year:"numeric"})};function qa({days:e}){if(!e||!e.length)return null;let a=ur(e[0]),t=ur(e[e.length-1]);return ni`<p class="rec-days">
-    ${e.length===1?n("Ada rekaman: {day}",{day:a}):n("Ada rekaman: {from} – {to} ({count} hari)",{from:a,to:t,count:e.length})}
-  </p>`}var _t=z.bind(V),Ja="PointerEvent"in window;function dr(e){if(!Number.isFinite(e))return"0:00";let a=Math.floor(e/60),t=Math.floor(e%60);return`${a}:${String(t).padStart(2,"0")}`}function Za({src:e,label:a,variant:t,onBackLive:i,onClose:o,toast:r}){let s=U(null),u=U(null),d=U(null),y=U(!1),[c,w]=h(!1),[m,l]=h(!1),[p,b]=h({text:"0:00 / 0:00",seek:0}),g=U(r);g.current=r,B(()=>{let f=u.current;if(!f||!e)return;f.muted=!1,l(!1),f.src=e,y.current=!1,b({text:"0:00 / 0:00",seek:0}),f.play().catch(()=>{});let C=()=>w(!f.paused),I=()=>l(f.muted),G=()=>{let Z=`${dr(f.currentTime)} / ${dr(f.duration)}`;if(!y.current&&Number.isFinite(f.duration)&&f.duration>0){let D=Math.round(f.currentTime/f.duration*1000);b({text:Z,seek:D})}else b((D)=>({text:Z,seek:D.seek}))},W=()=>{let Z=f.error&&f.error.code;if(Z&&g.current)g.current(n("Rekaman tidak dapat diputar di browser ini (kode {code}).",{code:Z}))};return f.addEventListener("play",C),f.addEventListener("pause",C),f.addEventListener("timeupdate",G),f.addEventListener("loadedmetadata",G),f.addEventListener("durationchange",G),f.addEventListener("volumechange",I),f.addEventListener("error",W),C(),I(),G(),()=>{f.removeEventListener("play",C),f.removeEventListener("pause",C),f.removeEventListener("timeupdate",G),f.removeEventListener("loadedmetadata",G),f.removeEventListener("durationchange",G),f.removeEventListener("volumechange",I),f.removeEventListener("error",W),f.pause(),f.removeAttribute("src"),f.load()}},[e]);let S=()=>{let f=u.current;if(!f)return;if(f.paused)f.play().catch(()=>{});else f.pause()},_=()=>{let f=u.current;if(!f)return;f.muted=!f.muted,l(f.muted)},R=()=>{if(pa()){Ma();return}let f=s.current&&s.current.closest(".cam-playback")||s.current;if(f)Ea(f)},P=()=>{y.current=!0},F=(f)=>{let C=u.current,I=Number(f.currentTarget.value);if(b((G)=>({text:G.text,seek:I})),C&&Number.isFinite(C.duration)&&C.duration>0)C.currentTime=I/1000*C.duration},x=()=>{y.current=!1},M=_t`<input
-    ref=${d}
+    ${m>1&&He`<${yr} page=${d} pages=${m} onPage=${(f)=>s({hour:u,page:f})} />`}
+  <//>`}var vi=V.bind(W);function Yt(e,t){let[a,i]=b(null);return A(()=>{let o=!0;return ur(e).then((r)=>o&&i(r.days||[])).catch(()=>o&&i(null)),()=>{o=!1}},[e,t]),a}var wr=(e)=>{let[t,a,i]=e.split("-").map(Number);return new Date(t,a-1,i).toLocaleDateString(Et(),{day:"numeric",month:"short",year:"numeric"})};function Xt({days:e}){if(!e||!e.length)return null;let t=wr(e[0]),a=wr(e[e.length-1]);return vi`<p class="rec-days">
+    ${e.length===1?n("Ada rekaman: {day}",{day:t}):n("Ada rekaman: {from} – {to} ({count} hari)",{from:t,to:a,count:e.length})}
+  </p>`}var Ca=V.bind(W),Qt="PointerEvent"in window;function _r(e){if(!Number.isFinite(e))return"0:00";let t=Math.floor(e/60),a=Math.floor(e%60);return`${t}:${String(a).padStart(2,"0")}`}function ea({src:e,label:t,variant:a,onBackLive:i,onClose:o,toast:r}){let s=K(null),l=K(null),u=K(null),h=K(!1),[c,_]=b(!1),[m,d]=b(!1),[p,f]=b({text:"0:00 / 0:00",seek:0}),g=K(r);g.current=r,A(()=>{let k=l.current;if(!k||!e)return;k.muted=!1,d(!1),k.src=e,h.current=!1,f({text:"0:00 / 0:00",seek:0}),k.play().catch(()=>{});let T=()=>_(!k.paused),M=()=>d(k.muted),U=()=>{let q=`${_r(k.currentTime)} / ${_r(k.duration)}`;if(!h.current&&Number.isFinite(k.duration)&&k.duration>0){let D=Math.round(k.currentTime/k.duration*1000);f({text:q,seek:D})}else f((D)=>({text:q,seek:D.seek}))},N=()=>{let q=k.error&&k.error.code;if(q&&g.current)g.current(n("Rekaman tidak dapat diputar di browser ini (kode {code}).",{code:q}))};return k.addEventListener("play",T),k.addEventListener("pause",T),k.addEventListener("timeupdate",U),k.addEventListener("loadedmetadata",U),k.addEventListener("durationchange",U),k.addEventListener("volumechange",M),k.addEventListener("error",N),T(),M(),U(),()=>{k.removeEventListener("play",T),k.removeEventListener("pause",T),k.removeEventListener("timeupdate",U),k.removeEventListener("loadedmetadata",U),k.removeEventListener("durationchange",U),k.removeEventListener("volumechange",M),k.removeEventListener("error",N),k.pause(),k.removeAttribute("src"),k.load()}},[e]);let S=()=>{let k=l.current;if(!k)return;if(k.paused)k.play().catch(()=>{});else k.pause()},w=()=>{let k=l.current;if(!k)return;k.muted=!k.muted,d(k.muted)},R=()=>{if(ht()){Bt();return}let k=s.current&&s.current.closest(".cam-playback")||s.current;if(k)Rt(k)},P=()=>{h.current=!0},O=(k)=>{let T=l.current,M=Number(k.currentTarget.value);if(f((U)=>({text:U.text,seek:M})),T&&Number.isFinite(T.duration)&&T.duration>0)T.currentTime=M/1000*T.duration},C=()=>{h.current=!1},B=Ca`<input
+    ref=${u}
     type="range"
     class="pseek"
     min="0"
@@ -647,65 +647,65 @@
     value=${String(p.seek)}
     aria-label=${n("Posisi video")}
     onPointerDown=${P}
-    onInput=${F}
-    onPointerUp=${x}
-    onPointerCancel=${x}
-    onTouchStart=${Ja?null:P}
-    onTouchEnd=${Ja?null:x}
-    onTouchCancel=${Ja?null:x}
-    onMouseDown=${Ja?null:()=>{P();let f=()=>{window.removeEventListener("mouseup",f),x()};window.addEventListener("mouseup",f)}}
-    onBlur=${x}
-  />`;if(t==="cam")return _t`<div class="cam-playback player" ref=${s}>
+    onInput=${O}
+    onPointerUp=${C}
+    onPointerCancel=${C}
+    onTouchStart=${Qt?null:P}
+    onTouchEnd=${Qt?null:C}
+    onTouchCancel=${Qt?null:C}
+    onMouseDown=${Qt?null:()=>{P();let k=()=>{window.removeEventListener("mouseup",k),C()};window.addEventListener("mouseup",k)}}
+    onBlur=${C}
+  />`;if(a==="cam")return Ca`<div class="cam-playback player" ref=${s}>
       <div class="pb-stage">
-        <video ref=${u} playsinline aria-label=${a||n("Rekaman")}></video>
+        <video ref=${l} playsinline aria-label=${t||n("Rekaman")}></video>
         <div class="overlay">
-          <div class="ident"><span class="name">${a||""}</span></div>
+          <div class="ident"><span class="name">${t||""}</span></div>
           <div class="group">
             <button
               type="button"
               class="iconbtn pmute"
               aria-label=${m?n("Nyalakan suara"):n("Bisukan")}
-              onClick=${_}
+              onClick=${w}
             >
-              <${J} name=${m?"mute":"vol"} />
+              <${Z} name=${m?"mute":"vol"} />
             </button>
             <button type="button" class="iconbtn pfull" aria-label=${n("Layar penuh")} onClick=${R}>
-              <${J} name="full" />
+              <${Z} name="full" />
             </button>
           </div>
         </div>
       </div>
       <div class="cam-bar pb-bar">
         <button type="button" class="btn pplay" aria-label=${c?n("Jeda"):n("Putar")} onClick=${S}>
-          <${J} name=${c?"pause":"play"} />
+          <${Z} name=${c?"pause":"play"} />
         </button>
         <span class="ptime">${p.text}</span>
-        ${M}
+        ${B}
         <button type="button" class="btn pb-live" onClick=${i}>
           ${n("Kembali ke kamera")}
         </button>
       </div>
-    </div>`;return _t`<div class="player" ref=${s}>
-    <video ref=${u} playsinline aria-label=${a||n("Rekaman")}></video>
+    </div>`;return Ca`<div class="player" ref=${s}>
+    <video ref=${l} playsinline aria-label=${t||n("Rekaman")}></video>
     <div class="pctl">
       <button type="button" class="pbtn pplay" aria-label=${c?n("Jeda"):n("Putar")} onClick=${S}>
-        <${J} name=${c?"pause":"play"} />
+        <${Z} name=${c?"pause":"play"} />
       </button>
       <span class="ptime">${p.text}</span>
-      ${M}
+      ${B}
       <button
         type="button"
         class="pbtn pmute"
         aria-label=${m?n("Nyalakan suara"):n("Bisukan")}
-        onClick=${_}
+        onClick=${w}
       >
-        <${J} name=${m?"mute":"vol"} />
+        <${Z} name=${m?"mute":"vol"} />
       </button>
       <button type="button" class="pbtn pfull" aria-label=${n("Layar penuh")} onClick=${R}>
-        <${J} name="full" />
+        <${Z} name="full" />
       </button>
     </div>
-  </div>`}var wt=z.bind(V);function cr({camera:e,hasPtz:a,hasDiag:t,paused:i,streams:o,initialDate:r="",initialPosition:s=Ze,recStatus:u,refreshStatus:d,recVersion:y,onBack:c,onEdit:w,onDelete:m}){let{toast:l}=he(me),[p,b]=h(r||Se()),[g,S]=h(s),[_,R]=h([]),[P,F]=h(!0),[x,M]=h(""),[f,C]=h(null),[I,G]=h(null),W=Wa(e.name,`${y}/${p}/${_.length>0}`),Z=U(null);B(()=>{b(r||Se()),S(s)},[s]),B(()=>{let O=new URLSearchParams({date:p||Se()});za(O,g);let Y=`#/cam/${e.name}?${O.toString()}`;if(location.hash!==Y)history.replaceState(null,"",Y)},[e.name,p,g]);let D=u&&u.cameras?u.cameras[e.name]:void 0,L=!!D&&D.state==="recording",le=!u||!u.settings?!0:u.settings.cameras===null||u.settings.cameras.indexOf(e.name)>=0,[ne,pe]=h(le);B(()=>{pe(le)},[le,e.name]);let oe=!!(u&&u.cameras),ke=!1,X="",ve="rec-note";if(oe)if(D&&D.state==="recording")ke=!1;else if(D&&D.state==="connecting")ke=!0,X=n("Menghubungkan perekam…");else if(D&&D.state==="error")ke=!0,X=n("Rekaman gagal: {reason}",{reason:n(D.error||v("tidak ada keterangan"))}),ve="rec-note error";else ke=!0,X=n("Rekaman mati untuk kamera ini. Aktifkan di Setelan rekaman.");B(()=>{let O=!0,Y=async(ue=!1)=>{if(!ue)F(!0),M("");try{let se=await Na(e.name,p||Se());if(!O)return;R(se.segments||[])}catch(se){if(!O||ue)return;R([]),M(se.message||v("tidak ada keterangan"))}finally{if(O&&!ue)F(!1)}};Y();let ae=aa(()=>{Y(!0)});return()=>{O=!1,ae()}},[e.name,p,y]),B(()=>{if(D&&D.state==="connecting"){let O=setTimeout(()=>d(),1000);return()=>clearTimeout(O)}},[u,e.name]),B(()=>{if(I&&Z.current){let O=Z.current.getBoundingClientRect(),Y=window.innerHeight||document.documentElement.clientHeight,ae=0;if(O.top<0)ae=O.top;else if(O.bottom>Y)ae=Math.min(O.bottom-Y,O.top);if(ae)window.scrollBy(0,ae)}},[I]);let Le=(O)=>{G(null),C(null),b(O),S(Ze)},_e=(O)=>{C(O.id),G(O)},re=()=>{G(null),C(null),d()},q=async(O)=>{let Y=O.currentTarget.checked;pe(Y);try{await ja(o,e.name,Y),l(n(Y?v("Rekaman {name} diaktifkan"):v("Rekaman {name} dimatikan"),{name:e.name})),d(),setTimeout(()=>d(),1500)}catch(ae){pe(!Y),l(n("Gagal mengubah pengaturan rekaman: {reason}",{reason:n(ae.message||v("tidak ada keterangan"))}))}};return wt`<section id="cameraPage" class="camera-page">
+  </div>`}var Ea=V.bind(W);function Tr({camera:e,hasPtz:t,hasDiag:a,paused:i,streams:o,initialDate:r="",initialPosition:s=Xe,recStatus:l,refreshStatus:u,recVersion:h,onBack:c,onEdit:_,onDelete:m}){let{toast:d}=he(me),[p,f]=b(r||Se()),[g,S]=b(s),[w,R]=b([]),[P,O]=b(!0),[C,B]=b(""),[k,T]=b(null),[M,U]=b(null),N=Yt(e.name,`${h}/${p}/${w.length>0}`),q=K(null);A(()=>{f(r||Se()),S(s)},[s]),A(()=>{let H=new URLSearchParams({date:p||Se()});Jt(H,g);let Y=`#/cam/${e.name}?${H.toString()}`;if(location.hash!==Y)history.replaceState(null,"",Y)},[e.name,p,g]);let D=l&&l.cameras?l.cameras[e.name]:void 0,L=!!D&&D.state==="recording",le=!l||!l.settings?!0:l.settings.cameras===null||l.settings.cameras.indexOf(e.name)>=0,[ne,pe]=b(le);A(()=>{pe(le)},[le,e.name]);let oe=!!(l&&l.cameras),ke=!1,X="",ve="rec-note";if(oe)if(D&&D.state==="recording")ke=!1;else if(D&&D.state==="connecting")ke=!0,X=n("Menghubungkan perekam…");else if(D&&D.state==="error")ke=!0,X=n("Rekaman gagal: {reason}",{reason:n(D.error||y("tidak ada keterangan"))}),ve="rec-note error";else ke=!0,X=n("Rekaman mati untuk kamera ini. Aktifkan di Setelan rekaman.");A(()=>{let H=!0,Y=async(ue=!1)=>{if(!ue)O(!0),B("");try{let se=await Ht(e.name,p||Se());if(!H)return;R(se.segments||[])}catch(se){if(!H||ue)return;R([]),B(se.message||y("tidak ada keterangan"))}finally{if(H&&!ue)O(!1)}};Y();let te=nt(()=>{Y(!0)});return()=>{H=!1,te()}},[e.name,p,h]),A(()=>{if(D&&D.state==="connecting"){let H=setTimeout(()=>u(),1000);return()=>clearTimeout(H)}},[l,e.name]),A(()=>{if(M&&q.current){let H=q.current.getBoundingClientRect(),Y=window.innerHeight||document.documentElement.clientHeight,te=0;if(H.top<0)te=H.top;else if(H.bottom>Y)te=Math.min(H.bottom-Y,H.top);if(te)window.scrollBy(0,te)}},[M]);let Be=(H)=>{U(null),T(null),f(H),S(Xe)},we=(H)=>{T(H.id),U(H)},re=()=>{U(null),T(null),u()},J=async(H)=>{let Y=H.currentTarget.checked;pe(Y);try{await Gt(o,e.name,Y),d(n(Y?y("Rekaman {name} diaktifkan"):y("Rekaman {name} dimatikan"),{name:e.name})),u(),setTimeout(()=>u(),1500)}catch(te){pe(!Y),d(n("Gagal mengubah pengaturan rekaman: {reason}",{reason:n(te.message||y("tidak ada keterangan"))}))}};return Ea`<section id="cameraPage" class="camera-page">
     <div class="page-head">
       <button id="camBack" type="button" class="btn" onClick=${c}>${n("← Semua kamera")}</button>
       <div class="page-title">
@@ -716,27 +716,27 @@
     </div>
     <div class="cam-layout">
       <div class="cam-tile">
-        <div id="camPageTile" hidden=${!!I}>
-          ${!I&&wt`<${Fa}
+        <div id="camPageTile" hidden=${!!M}>
+          ${!M&&Ea`<${Vt}
             key=${e.id}
             camera=${e}
-            hasPtz=${a}
-            hasDiag=${t}
+            hasPtz=${t}
+            hasDiag=${a}
             recording=${L}
             paused=${i}
             onOpen=${()=>{}}
-            onEdit=${w}
+            onEdit=${_}
             onDelete=${m}
           />`}
         </div>
-        ${I&&wt`<div ref=${Z}>
-          <${Za}
-            key=${I.id}
-            src=${Oa(I.id,!1)}
+        ${M&&Ea`<div ref=${q}>
+          <${ea}
+            key=${M.id}
+            src=${Ft(M.id,!1)}
             variant="cam"
-            label=${n("Memutar {from}–{to}",{from:De(I.startedAt),to:De(I.endedAt)})}
+            label=${n("Memutar {from}–{to}",{from:Ae(M.startedAt),to:Ae(M.endedAt)})}
             onBackLive=${re}
-            toast=${l}
+            toast=${d}
           />
         </div>`}
       </div>
@@ -749,35 +749,35 @@
                 type="checkbox"
                 id="camRecEnabled"
                 checked=${ne}
-                onChange=${q}
+                onChange=${J}
               />
               <span>${n("Rekam kamera ini")}</span>
             </label>
-            <${La} value=${p} ariaLabel=${n("Pilih tanggal")} days=${W} onChange=${Le} />
+            <${At} value=${p} ariaLabel=${n("Pilih tanggal")} days=${N} onChange=${Be} />
           </div>
         </div>
-        <${qa} days=${W} />
+        <${Xt} days=${N} />
         <p id="camRecNote" class=${ve} hidden=${!ke}>${X}</p>
-        <${Va}
-          segments=${_}
+        <${Zt}
+          segments=${w}
           loading=${P}
-          error=${x}
-          activeId=${f}
+          error=${C}
+          activeId=${k}
           showCamera=${!1}
           position=${g}
           onPosition=${S}
-          onPick=${_e}
+          onPick=${we}
         />
       </div>
     </div>
-  </section>`}var Tt=z.bind(V);function mr({streams:e,streamsReady:a=!0,initialCamera:t="",initialDate:i="",initialPosition:o=Ze,recVersion:r,onBack:s,onOpenSettings:u}){let{toast:d}=he(me),[y,c]=h(t),[w,m]=h(i||Se()),[l,p]=h(o),[b,g]=h([]),[S,_]=h(!0),[R,P]=h(""),[F,x]=h(null),[M,f]=h(null),C=Wa(y,`${r}/${w}/${b.length>0}`),I=[{value:"",label:n("Semua kamera")}].concat(e.map((L)=>({value:L,label:L}))),G=e.join("|");B(()=>{c(t),m(i||Se()),p(o)},[o]),B(()=>{if(!a||!y)return;if(e.indexOf(y)<0)c("")},[a,G,y]),B(()=>{let L=new URLSearchParams;if(y)L.set("camera",y);L.set("date",w||Se()),za(L,l);let le=`#/rekaman?${L.toString()}`;if(location.hash!==le)history.replaceState(null,"",le)},[y,w,l]),B(()=>{f(null),x(null);let L=!0,le=async(pe=!1)=>{if(!pe)_(!0),P("");try{let oe=await Na(y,w||Se());if(!L)return;g(oe.segments||[])}catch(oe){if(!L||pe)return;g([]),P(oe.message||v("tidak ada keterangan"))}finally{if(L&&!pe)_(!1)}};le();let ne=aa(()=>{le(!0)});return()=>{L=!1,ne()}},[y,w,r]);let W=(L)=>{c(L),p(Ze)},Z=(L)=>{m(L),p(Ze)},D=(L)=>{x(L.id),f(L)};return Tt`<section id="recordingsPage" class="camera-page recordings-page">
+  </section>`}var Ma=V.bind(W);function Sr({streams:e,streamsReady:t=!0,initialCamera:a="",initialDate:i="",initialPosition:o=Xe,recVersion:r,onBack:s,onOpenSettings:l}){let{toast:u}=he(me),[h,c]=b(a),[_,m]=b(i||Se()),[d,p]=b(o),[f,g]=b([]),[S,w]=b(!0),[R,P]=b(""),[O,C]=b(null),[B,k]=b(null),T=Yt(h,`${r}/${_}/${f.length>0}`),M=[{value:"",label:n("Semua kamera")}].concat(e.map((L)=>({value:L,label:L}))),U=e.join("|");A(()=>{c(a),m(i||Se()),p(o)},[o]),A(()=>{if(!t||!h)return;if(e.indexOf(h)<0)c("")},[t,U,h]),A(()=>{let L=new URLSearchParams;if(h)L.set("camera",h);L.set("date",_||Se()),Jt(L,d);let le=`#/rekaman?${L.toString()}`;if(location.hash!==le)history.replaceState(null,"",le)},[h,_,d]),A(()=>{k(null),C(null);let L=!0,le=async(pe=!1)=>{if(!pe)w(!0),P("");try{let oe=await Ht(h,_||Se());if(!L)return;g(oe.segments||[])}catch(oe){if(!L||pe)return;g([]),P(oe.message||y("tidak ada keterangan"))}finally{if(L&&!pe)w(!1)}};le();let ne=nt(()=>{le(!0)});return()=>{L=!1,ne()}},[h,_,r]);let N=(L)=>{c(L),p(Xe)},q=(L)=>{m(L),p(Xe)},D=(L)=>{C(L.id),k(L)};return Ma`<section id="recordingsPage" class="camera-page recordings-page">
     <div class="page-head">
       <button id="recBack" type="button" class="btn" onClick=${s}>${n("← Semua kamera")}</button>
       <div class="page-title">
         <h2>${n("Rekaman")}</h2>
         <span class="page-sub">${n("Putar dan unduh hasil rekaman")}</span>
       </div>
-      <button id="recOpenSettings" type="button" class="btn rec-settings" onClick=${u}>
+      <button id="recOpenSettings" type="button" class="btn rec-settings" onClick=${l}>
         ${n("Setelan rekaman")}
       </button>
     </div>
@@ -786,93 +786,93 @@
         <div class="rec-filter">
           <div class="field">
             <span class="field-label">${n("Kamera")}</span>
-            <${ea} value=${y} options=${I} ariaLabel=${n("Kamera")} onChange=${W} />
+            <${at} value=${h} options=${M} ariaLabel=${n("Kamera")} onChange=${N} />
           </div>
           <div class="date-field-wrap">
             <span class="field-label">${n("Tanggal")}</span>
-            <${La} value=${w} ariaLabel=${n("Pilih tanggal")} days=${C} onChange=${Z} />
+            <${At} value=${_} ariaLabel=${n("Pilih tanggal")} days=${T} onChange=${q} />
           </div>
         </div>
-        <${qa} days=${C} />
-        <${Va}
-          segments=${b}
+        <${Xt} days=${T} />
+        <${Zt}
+          segments=${f}
           loading=${S}
           error=${R}
-          activeId=${F}
-          showCamera=${!y}
-          position=${l}
+          activeId=${O}
+          showCamera=${!h}
+          position=${d}
           onPosition=${p}
           onPick=${D}
         />
       </div>
-      <div class=${"rec-right"+(M?" has-player":"")}>
-        ${M?Tt`<div id="recNowRow" class="rec-now-row">
+      <div class=${"rec-right"+(B?" has-player":"")}>
+        ${B?Ma`<div id="recNowRow" class="rec-now-row">
                 <p id="recNow" class="rec-now">
-                  ${n("Memutar {from}–{to}",{from:De(M.startedAt),to:De(M.endedAt)})}
+                  ${n("Memutar {from}–{to}",{from:Ae(B.startedAt),to:Ae(B.endedAt)})}
                 </p>
                 <button
                   id="recClosePlay"
                   type="button"
                   class="btn"
-                  onClick=${()=>{f(null),x(null)}}
+                  onClick=${()=>{k(null),C(null)}}
                 >
                   ${n("Tutup pemutaran")}
                 </button>
               </div>
-              <${Za}
-                key=${M.id}
-                src=${Oa(M.id,!1)}
+              <${ea}
+                key=${B.id}
+                src=${Ft(B.id,!1)}
                 variant="page"
-                toast=${d}
-              />`:Tt`<div id="recPreviewEmpty" class="rec-preview-empty">${n("Pilih rekaman untuk memutar.")}</div>`}
+                toast=${u}
+              />`:Ma`<div id="recPreviewEmpty" class="rec-preview-empty">${n("Pilih rekaman untuk memutar.")}</div>`}
       </div>
     </div>
-  </section>`}var Ya=z.bind(V),pr={status:v("Memindai jaringan…"),statusError:!1,devices:[],scanning:!1};function gr({scan:e,onScan:a,onClose:t,onAdd:i}){let{status:o,statusError:r,devices:s,scanning:u}=e;return Ya`<${Je} onClose=${t} labelledBy="scanTitle">
+  </section>`}var ta=V.bind(W),Pr={status:y("Memindai jaringan…"),statusError:!1,devices:[],scanning:!1};function xr({scan:e,onScan:t,onClose:a,onAdd:i}){let{status:o,statusError:r,devices:s,scanning:l}=e;return ta`<${Ye} onClose=${a} labelledBy="scanTitle">
     <div class="dialog-head">
       <h2 id="scanTitle">${n("Pindai jaringan")}</h2>
-      <button type="button" class="iconbtn" aria-label=${n("Tutup")} onClick=${t}>×</button>
+      <button type="button" class="iconbtn" aria-label=${n("Tutup")} onClick=${a}>×</button>
     </div>
     <p class=${"scan-status"+(r?" error":"")} role="status" aria-live="polite">${n(o)}</p>
     <ul class="device-list">
-      ${s.map((d)=>{let y=[d.onvif||d.ports&&d.ports.indexOf(8899)>=0?"ONVIF":"RTSP",d.ports&&d.ports.length?`port ${d.ports.join(", ")}`:""].filter(Boolean).join(", ");return Ya`<li class="device" key=${d.ip}>
+      ${s.map((u)=>{let h=[u.onvif||u.ports&&u.ports.indexOf(8899)>=0?"ONVIF":"RTSP",u.ports&&u.ports.length?`port ${u.ports.join(", ")}`:""].filter(Boolean).join(", ");return ta`<li class="device" key=${u.ip}>
           <div class="device-info">
-            <span class="device-ip">${d.ip}</span>
-            <span class="device-meta">${y}</span>
+            <span class="device-ip">${u.ip}</span>
+            <span class="device-meta">${h}</span>
           </div>
-          ${d.existing?Ya`<span class="badge">${n("Sudah ditambahkan ({name})",{name:d.existing})}</span>`:Ya`<button
+          ${u.existing?ta`<span class="badge">${n("Sudah ditambahkan ({name})",{name:u.existing})}</span>`:ta`<button
                 type="button"
                 class="btn"
-                onClick=${()=>i({ip:d.ip,xaddr:d.onvif?d.xaddr:""})}
+                onClick=${()=>i({ip:u.ip,xaddr:u.onvif?u.xaddr:""})}
               >
                 ${n("Tambah")}
               </button>`}
         </li>`})}
     </ul>
     <div class="dialog-actions">
-      <button type="button" class="btn" disabled=${u} onClick=${a}>${n("Pindai ulang")}</button>
-      <button type="button" class="btn primary" onClick=${t}>${n("Tutup")}</button>
+      <button type="button" class="btn" disabled=${l} onClick=${t}>${n("Pindai ulang")}</button>
+      <button type="button" class="btn primary" onClick=${a}>${n("Tutup")}</button>
     </div>
-  <//>`}var St=z.bind(V);function hr(){let[e,a]=h(null),[t,i]=h(!1),[o,r]=h("");B(()=>{Ha().then(a).catch(()=>a({}))},[]);let s=async()=>{i(!0),r("");try{await tr(),a({supported:!0,open:!0})}catch(u){r(u.message||v("ADB tidak terbuka. Coba lagi, atau buka lewat menu Pengaturan di TV."))}finally{i(!1)}};if(!e)return null;if(!e.supported)return St`<p class="settings-panel hint">${n("ADB hanya bisa dibuka dari WiFi rumah, di STB yang mendukungnya.")}</p>`;return St`<div id="adbPanel" class="settings-panel">
+  <//>`}var Ra=V.bind(W);function Cr(){let[e,t]=b(null),[a,i]=b(!1),[o,r]=b("");A(()=>{Kt().then(t).catch(()=>t({}))},[]);let s=async()=>{i(!0),r("");try{await hr(),t({supported:!0,open:!0})}catch(l){r(l.message||y("ADB tidak terbuka. Coba lagi, atau buka lewat menu Pengaturan di TV."))}finally{i(!1)}};if(!e)return null;if(!e.supported)return Ra`<p class="settings-panel hint">${n("ADB hanya bisa dibuka dari WiFi rumah, di STB yang mendukungnya.")}</p>`;return Ra`<div id="adbPanel" class="settings-panel">
     <div class="upd-row">
       <div class="upd-info">
         <span class="upd-title">${n("Akses ADB")}</span>
         <span class="upd-state" role="status">
-          ${t?n("Layar TV akan menampilkan menu Pengaturan selama beberapa detik."):e.open?n("Terbuka di {address}",{address:`${location.hostname}:5555`}):n("Tertutup")}
+          ${a?n("Layar TV akan menampilkan menu Pengaturan selama beberapa detik."):e.open?n("Terbuka di {address}",{address:`${location.hostname}:5555`}):n("Tertutup")}
         </span>
         <span class="upd-checked">${n("Untuk perbaikan STB dari komputer. Tertutup lagi setiap STB dinyalakan ulang.")}</span>
       </div>
       <div class="upd-actions">
-        <button type="button" class="btn primary" disabled=${t||e.open} onClick=${s}>
-          ${t?n("Membuka…"):e.open?n("ADB sudah terbuka"):n("Buka ADB")}
+        <button type="button" class="btn primary" disabled=${a||e.open} onClick=${s}>
+          ${a?n("Membuka…"):e.open?n("ADB sudah terbuka"):n("Buka ADB")}
         </button>
       </div>
     </div>
-    ${o&&St`<p class="settings-msg error" role="alert">${n(o)}</p>`}
-  </div>`}var Ie=z.bind(V),ri=[{label:v("Kertas"),value:""},{label:v("Hangat"),value:"#F5F0E6"},{label:v("Sejuk"),value:"#EDF3F8"},{label:v("Mawar"),value:"#F7EEF1"},{label:v("Gelap"),value:"#1F2933"}],Pt=/^#[0-9A-Fa-f]{6}$/;function fr({branding:e,contentOnly:a}){let t=Ce(e);return Ie`<div
-    class=${"brand-bg"+(t.hasImage?" has-image":"")+(a?" content-only":"")}
-    style=${_n(t)}
+    ${o&&Ra`<p class="settings-msg error" role="alert">${n(o)}</p>`}
+  </div>`}var Ie=V.bind(W),yi=[{label:y("Kertas"),value:""},{label:y("Hangat"),value:"#F5F0E6"},{label:y("Sejuk"),value:"#EDF3F8"},{label:y("Mawar"),value:"#F7EEF1"},{label:y("Gelap"),value:"#1F2933"}],Ba=/^#[0-9A-Fa-f]{6}$/;function Er({branding:e,contentOnly:t}){let a=xe(e);return Ie`<div
+    class=${"brand-bg"+(a.hasImage?" has-image":"")+(t?" content-only":"")}
+    style=${Cn(a)}
     aria-hidden="true"
-  ></div>`}function br({branding:e,onSaved:a}){let{toast:t,askConfirm:i}=he(me),o=Ce(e),[r,s]=h(o.name),[u,d]=h(o.label),[y,c]=h(o.backgroundColor),[w,m]=h({}),[l,p]=h(""),[b,g]=h(!1),[S,_]=h(!1),[R,P]=h(null),[F,x]=h(""),[M,f]=h(""),[C,I]=h(!1),G=U(null),W=U("");B(()=>{if(s(o.name),d(o.label),c(o.backgroundColor),m({}),p(""),g(!1),P(null),x(""),f(""),I(!1),W.current)URL.revokeObjectURL(W.current),W.current=""},[o.name,o.label,o.backgroundColor,o.hasImage,o.imageVersion]),B(()=>()=>{if(W.current)URL.revokeObjectURL(W.current)},[]);let Z=o.hasImage&&!C,D=M||(Z?pt(o):""),L=Pt.test(y.trim())?y.trim().toUpperCase():ga,le=`--brand-preview-color:${L};${D?`--brand-preview-image:url("${D}")`:""}`,ne=(q)=>m((O)=>O[q]?Object.assign({},O,{[q]:""}):O),pe=()=>{let q={},O=r.trim(),Y=u.trim(),ae=y.trim().toUpperCase();if(!O)q.name=v("Nama aplikasi wajib diisi.");else if(Array.from(O).length>ct)q.name=v("Nama aplikasi maksimal 24 karakter.");if(Array.from(Y).length>mt)q.label=v("Label lokasi maksimal 40 karakter.");if(ae&&!Pt.test(ae))q.color=v("Warna latar harus format #RRGGBB.");return q},oe=()=>{if(W.current)URL.revokeObjectURL(W.current),W.current=""},ke=async(q)=>{let O=q.currentTarget,Y=O.files&&O.files[0];if(O.value="",!Y)return;ne("image");try{let ae=await Tn(Y,Pt.test(y.trim())?y.trim():ga);oe();let ue=URL.createObjectURL(ae);W.current=ue,P(ae),x(Y.name),f(ue),I(!1)}catch(ae){m((ue)=>Object.assign({},ue,{image:ae.message||v("Gambar gagal diproses.")}))}},X=()=>{if(oe(),P(null),x(""),f(""),o.hasImage)I(!0);ne("image")},ve=async()=>{let q=pe();if(m(q),Object.keys(q).some((O)=>q[O]))return;_(!0),p(""),g(!1);try{if(R)await Vn(R,R.type||"image/jpeg");else if(C&&o.hasImage)await zn();let O=await Gn({name:r.trim(),label:u.trim(),backgroundColor:y.trim().toUpperCase()});oe(),P(null),x(""),f(""),I(!1),a(O),t(n("Tampilan disimpan"))}catch(O){p(O.message||v("Gagal menyimpan tampilan.")),g(!0)}finally{_(!1)}},Le=async()=>{if(!await i({title:n("Kembalikan tampilan ke default?"),body:n("Nama aplikasi, label lokasi, warna, dan gambar latar akan dikembalikan ke tampilan awal."),ok:n("Kembalikan")}))return;_(!0),p(""),g(!1);try{let O=await Kn();oe(),P(null),x(""),f(""),I(!1),a(O),t(n("Tampilan dikembalikan ke default"))}catch(O){p(O.message||v("Gagal mengembalikan tampilan.")),g(!0)}finally{_(!1)}},_e=r.trim()||"Sawang",re=u.trim();return Ie`<div id="brandingPage">
+  ></div>`}function Mr({branding:e,onSaved:t}){let{toast:a,askConfirm:i}=he(me),o=xe(e),[r,s]=b(o.name),[l,u]=b(o.label),[h,c]=b(o.backgroundColor),[_,m]=b({}),[d,p]=b(""),[f,g]=b(!1),[S,w]=b(!1),[R,P]=b(null),[O,C]=b(""),[B,k]=b(""),[T,M]=b(!1),U=K(null),N=K("");A(()=>{if(s(o.name),u(o.label),c(o.backgroundColor),m({}),p(""),g(!1),P(null),C(""),k(""),M(!1),N.current)URL.revokeObjectURL(N.current),N.current=""},[o.name,o.label,o.backgroundColor,o.hasImage,o.imageVersion]),A(()=>()=>{if(N.current)URL.revokeObjectURL(N.current)},[]);let q=o.hasImage&&!T,D=B||(q?ba(o):""),L=Ba.test(h.trim())?h.trim().toUpperCase():ft,le=`--brand-preview-color:${L};${D?`--brand-preview-image:url("${D}")`:""}`,ne=(J)=>m((H)=>H[J]?Object.assign({},H,{[J]:""}):H),pe=()=>{let J={},H=r.trim(),Y=l.trim(),te=h.trim().toUpperCase();if(!H)J.name=y("Nama aplikasi wajib diisi.");else if(Array.from(H).length>ha)J.name=y("Nama aplikasi maksimal 24 karakter.");if(Array.from(Y).length>fa)J.label=y("Label lokasi maksimal 40 karakter.");if(te&&!Ba.test(te))J.color=y("Warna latar harus format #RRGGBB.");return J},oe=()=>{if(N.current)URL.revokeObjectURL(N.current),N.current=""},ke=async(J)=>{let H=J.currentTarget,Y=H.files&&H.files[0];if(H.value="",!Y)return;ne("image");try{let te=await Mn(Y,Ba.test(h.trim())?h.trim():ft);oe();let ue=URL.createObjectURL(te);N.current=ue,P(te),C(Y.name),k(ue),M(!1)}catch(te){m((ue)=>Object.assign({},ue,{image:te.message||y("Gambar gagal diproses.")}))}},X=()=>{if(oe(),P(null),C(""),k(""),o.hasImage)M(!0);ne("image")},ve=async()=>{let J=pe();if(m(J),Object.keys(J).some((H)=>J[H]))return;w(!0),p(""),g(!1);try{if(R)await ir(R,R.type||"image/jpeg");else if(T&&o.hasImage)await rr();let H=await ar({name:r.trim(),label:l.trim(),backgroundColor:h.trim().toUpperCase()});oe(),P(null),C(""),k(""),M(!1),t(H),a(n("Tampilan disimpan"))}catch(H){p(H.message||y("Gagal menyimpan tampilan.")),g(!0)}finally{w(!1)}},Be=async()=>{if(!await i({title:n("Kembalikan tampilan ke default?"),body:n("Nama aplikasi, label lokasi, warna, dan gambar latar akan dikembalikan ke tampilan awal."),ok:n("Kembalikan")}))return;w(!0),p(""),g(!1);try{let H=await nr();oe(),P(null),C(""),k(""),M(!1),t(H),a(n("Tampilan dikembalikan ke default"))}catch(H){p(H.message||y("Gagal mengembalikan tampilan.")),g(!0)}finally{w(!1)}},we=r.trim()||"Sawang",re=l.trim();return Ie`<div id="brandingPage">
     <div class="brand-layout">
       <div class="brand-panel brand-form">
         <div class="brand-field">
@@ -881,13 +881,13 @@
             id="brandName"
             name="brandName"
             type="text"
-            maxlength=${ct}
+            maxlength=${ha}
             autocomplete="off"
-            class=${w.name?"invalid":""}
+            class=${_.name?"invalid":""}
             value=${r}
-            onInput=${(q)=>{s(q.currentTarget.value),ne("name")}}
+            onInput=${(J)=>{s(J.currentTarget.value),ne("name")}}
           />
-          ${w.name&&Ie`<span class="field-error" role="alert">${n(w.name)}</span>`}
+          ${_.name&&Ie`<span class="field-error" role="alert">${n(_.name)}</span>`}
         </div>
         <div class="brand-field">
           <label for="brandLabel">${n("Label lokasi")}</label>
@@ -895,27 +895,27 @@
             id="brandLabel"
             name="brandLabel"
             type="text"
-            maxlength=${mt}
+            maxlength=${fa}
             autocomplete="off"
             placeholder=${n("Contoh: Restoran A")}
-            class=${w.label?"invalid":""}
-            value=${u}
-            onInput=${(q)=>{d(q.currentTarget.value),ne("label")}}
+            class=${_.label?"invalid":""}
+            value=${l}
+            onInput=${(J)=>{u(J.currentTarget.value),ne("label")}}
           />
-          ${w.label&&Ie`<span class="field-error" role="alert">${n(w.label)}</span>`}
+          ${_.label&&Ie`<span class="field-error" role="alert">${n(_.label)}</span>`}
         </div>
         <div class="brand-field">
           <label for="brandColor">${n("Warna latar")}</label>
           <div class="brand-swatches" role="group" aria-label=${n("Pilihan warna latar")}>
-            ${ri.map((q)=>Ie`<button
-                key=${q.value||"default"}
+            ${yi.map((J)=>Ie`<button
+                key=${J.value||"default"}
                 type="button"
-                class=${"brand-swatch"+(y.trim().toUpperCase()===q.value?" active":"")}
-                style=${`background:${q.value||ga};color:${q.value==="#1F2933"?"#FFFFFF":"#202A28"}`}
-                aria-pressed=${String(y.trim().toUpperCase()===q.value)}
-                title=${n(q.label)}
-                onClick=${()=>{c(q.value),ne("color")}}
-              ><span>${n(q.label)}</span></button>`)}
+                class=${"brand-swatch"+(h.trim().toUpperCase()===J.value?" active":"")}
+                style=${`background:${J.value||ft};color:${J.value==="#1F2933"?"#FFFFFF":"#202A28"}`}
+                aria-pressed=${String(h.trim().toUpperCase()===J.value)}
+                title=${n(J.label)}
+                onClick=${()=>{c(J.value),ne("color")}}
+              ><span>${n(J.label)}</span></button>`)}
           </div>
           <input
             id="brandColor"
@@ -925,17 +925,17 @@
             autocomplete="off"
             spellcheck="false"
             placeholder="#EFF1EE"
-            class=${w.color?"invalid":""}
-            value=${y}
-            onInput=${(q)=>{c(q.currentTarget.value),ne("color")}}
+            class=${_.color?"invalid":""}
+            value=${h}
+            onInput=${(J)=>{c(J.currentTarget.value),ne("color")}}
           />
-          ${w.color&&Ie`<span class="field-error" role="alert">${n(w.color)}</span>`}
+          ${_.color&&Ie`<span class="field-error" role="alert">${n(_.color)}</span>`}
           <span class="field-hint">${n("Dipakai jika gambar latar kosong.")}</span>
         </div>
         <div class="brand-field">
           <span class="brand-label-text">${n("Gambar latar")}</span>
           <input
-            ref=${G}
+            ref=${U}
             class="brand-file-input"
             type="file"
             accept="image/jpeg,image/png,image/webp"
@@ -943,20 +943,20 @@
             onChange=${ke}
           />
           <div class="brand-image-row">
-            <button type="button" class="btn" disabled=${S} onClick=${()=>G.current&&G.current.click()}>
+            <button type="button" class="btn" disabled=${S} onClick=${()=>U.current&&U.current.click()}>
               ${D?n("Ganti gambar"):n("Pilih gambar")}
             </button>
             ${D&&Ie`<button type="button" class="btn del" disabled=${S} onClick=${X}>${n("Hapus gambar")}</button>`}
             <span class="brand-image-state">
-              ${F||(Z?n("Gambar aktif"):n("Belum ada gambar"))}
+              ${O||(q?n("Gambar aktif"):n("Belum ada gambar"))}
             </span>
           </div>
-          ${w.image&&Ie`<span class="field-error" role="alert">${n(w.image)}</span>`}
+          ${_.image&&Ie`<span class="field-error" role="alert">${n(_.image)}</span>`}
           <span class="field-hint">${n("JPG, PNG, atau WebP · maks. 2 MB")}</span>
         </div>
-        <p class=${"brand-msg"+(b?" error":"")} role="status" aria-live="polite">${n(l)}</p>
+        <p class=${"brand-msg"+(f?" error":"")} role="status" aria-live="polite">${n(d)}</p>
         <div class="brand-actions">
-          <button type="button" class="btn" disabled=${S} onClick=${Le}>${n("Kembalikan default")}</button>
+          <button type="button" class="btn" disabled=${S} onClick=${Be}>${n("Kembalikan default")}</button>
           <button type="button" class="btn primary" disabled=${S} onClick=${ve}>
             ${S?n("Menyimpan…"):n("Simpan perubahan")}
           </button>
@@ -968,9 +968,9 @@
           <div class="brand-preview-mock">
             <div class="brand-preview-top">
               <span class="brand-preview-brand">
-                <${J} name="brand" />
+                <${Z} name="brand" />
                 <span class="brand-text">
-                  <strong>${_e}</strong>
+                  <strong>${we}</strong>
                   ${re&&Ie`<small>${re}</small>`}
                 </span>
               </span>
@@ -987,24 +987,24 @@
         <p class="brand-preview-note">${n("Berlaku di halaman utama, halaman masuk, judul tab, dan nama aplikasi terpasang.")}</p>
       </div>
     </div>
-  </div>`}var ii=z.bind(V);function kr({hasPassword:e,onSaved:a}){let{toast:t}=he(me),[i,o]=h(""),[r,s]=h(""),[u,d]=h(""),[y,c]=h(""),[w,m]=h(!0),[l,p]=h(!1),[b,g]=h(!1);return ii`<form id="passForm" class="settings-panel" novalidate onSubmit=${async(_)=>{if(_.preventDefault(),c(""),e&&!b&&!i){c(v("Kata sandi saat ini belum diisi.")),m(!1);return}if(r.length<6){c(v("Kata sandi minimal 6 karakter.")),m(!1);return}if(r!==u){c(v("Kata sandi baru tidak sama.")),m(!1);return}p(!0);try{await Dn(b?"":i,r,b),o(""),s(""),d(""),g(!1),t(n("Kata sandi diperbarui")),a()}catch(R){c(R.message||v("Gagal menyimpan.")),m(!1)}finally{p(!1)}}}>
+  </div>`}var $i=V.bind(W);function Rr({hasPassword:e,onSaved:t}){let{toast:a}=he(me),[i,o]=b(""),[r,s]=b(""),[l,u]=b(""),[h,c]=b(""),[_,m]=b(!0),[d,p]=b(!1),[f,g]=b(!1);return $i`<form id="passForm" class="settings-panel" novalidate onSubmit=${async(w)=>{if(w.preventDefault(),c(""),e&&!f&&!i){c(y("Kata sandi saat ini belum diisi.")),m(!1);return}if(r.length<6){c(y("Kata sandi minimal 6 karakter.")),m(!1);return}if(r!==l){c(y("Kata sandi baru tidak sama.")),m(!1);return}p(!0);try{await Wn(f?"":i,r,f),o(""),s(""),u(""),g(!1),a(n("Kata sandi diperbarui")),t()}catch(R){c(R.message||y("Gagal menyimpan.")),m(!1)}finally{p(!1)}}}>
       <p class="hint settings-hint">${n("Dipakai saat membuka Sawang dari tunnel.")}</p>
       <div class="form-grid settings-grid pass-grid">
-        <label class="wide" hidden=${!e||b}>
+        <label class="wide" hidden=${!e||f}>
           ${n("Kata sandi saat ini")}
           <input
             name="current"
             type="password"
             autocomplete="current-password"
             value=${i}
-            onInput=${(_)=>o(_.currentTarget.value)}
+            onInput=${(w)=>o(w.currentTarget.value)}
           />
         </label>
         <div class="wide pass-reset-row" hidden=${!e}>
-          <button type="button" class="pass-reset-link" onClick=${()=>{g(!b),c("")}}>
-            ${b?n("Pakai kata sandi lama"):n("Lupa kata sandi lama?")}
+          <button type="button" class="pass-reset-link" onClick=${()=>{g(!f),c("")}}>
+            ${f?n("Pakai kata sandi lama"):n("Lupa kata sandi lama?")}
           </button>
-          <span class="pass-reset-note" hidden=${!b}>${n("Mode reset — kata sandi lama tidak perlu diisi.")}</span>
+          <span class="pass-reset-note" hidden=${!f}>${n("Mode reset — kata sandi lama tidak perlu diisi.")}</span>
         </div>
         <label class="wide">
           ${n("Kata sandi baru")}
@@ -1014,7 +1014,7 @@
             autocomplete="new-password"
             required
             value=${r}
-            onInput=${(_)=>s(_.currentTarget.value)}
+            onInput=${(w)=>s(w.currentTarget.value)}
           />
         </label>
         <label class="wide">
@@ -1024,113 +1024,113 @@
             type="password"
             autocomplete="new-password"
             required
-            value=${u}
-            onInput=${(_)=>d(_.currentTarget.value)}
+            value=${l}
+            onInput=${(w)=>u(w.currentTarget.value)}
           />
         </label>
       </div>
-      <p id="passMsg" class=${"result "+(w?"ok":"error")} role="status" hidden=${!y}>${n(y)}</p>
+      <p id="passMsg" class=${"result "+(_?"ok":"error")} role="status" hidden=${!h}>${n(h)}</p>
       <div class="settings-actions">
-        <button type="submit" class="btn primary" disabled=${l}>
-          ${l?n("Menyimpan…"):n("Simpan kata sandi")}
+        <button type="submit" class="btn primary" disabled=${d}>
+          ${d?n("Menyimpan…"):n("Simpan kata sandi")}
         </button>
       </div>
-    </form>`}var Ye=z.bind(V);function vr({initialPath:e,onClose:a,onChoose:t}){let[i,o]=h(""),[r,s]=h(null),[u,d]=h([]),[y,c]=h([]),[w,m]=h(""),[l,p]=h(""),[b,g]=h(""),[S,_]=h(!1),[R,P]=h(!0),F=async(f)=>{g(""),_(!1),P(!0);try{let C=await er(f||"");o(C.path),s(C.parent),m(C.path),c(C.shortcuts||[]),d(C.dirs||[]),p("")}catch(C){d([]),g(C.message||v("Gagal membuka folder.")),_(!0)}finally{P(!1)}};B(()=>{F(e||"")},[]);let x=async()=>{let f=l.trim();if(!f){g(v("Nama folder belum diisi.")),_(!0);return}try{let C=await ar(i,f);await F(C.path)}catch(C){g(C.message||v("Gagal membuat folder.")),_(!0)}},M=(f,C,I)=>Ye`<li key=${f}>
-      <button type="button" onClick=${C}>
-        <span>${f}</span>
-        ${I&&Ye`<span class="ro">${n("tidak bisa ditulis")}</span>`}
+    </form>`}var Qe=V.bind(W);function Br({initialPath:e,onClose:t,onChoose:a}){let[i,o]=b(""),[r,s]=b(null),[l,u]=b([]),[h,c]=b([]),[_,m]=b(""),[d,p]=b(""),[f,g]=b(""),[S,w]=b(!1),[R,P]=b(!0),O=async(k)=>{g(""),w(!1),P(!0);try{let T=await pr(k||"");o(T.path),s(T.parent),m(T.path),c(T.shortcuts||[]),u(T.dirs||[]),p("")}catch(T){u([]),g(T.message||y("Gagal membuka folder.")),w(!0)}finally{P(!1)}};A(()=>{O(e||"")},[]);let C=async()=>{let k=d.trim();if(!k){g(y("Nama folder belum diisi.")),w(!0);return}try{let T=await gr(i,k);await O(T.path)}catch(T){g(T.message||y("Gagal membuat folder.")),w(!0)}},B=(k,T,M)=>Qe`<li key=${k}>
+      <button type="button" onClick=${T}>
+        <span>${k}</span>
+        ${M&&Qe`<span class="ro">${n("tidak bisa ditulis")}</span>`}
         <span class="dir-arrow">→</span>
       </button>
-    </li>`;return Ye`<${Je} onClose=${a} className="dir-dialog" labelledBy="dirTitle">
+    </li>`;return Qe`<${Ye} onClose=${t} className="dir-dialog" labelledBy="dirTitle">
     <div class="dialog-head">
       <h2 id="dirTitle">${n("Pilih folder")}</h2>
-      <button type="button" class="iconbtn" aria-label=${n("Tutup")} onClick=${a}>×</button>
+      <button type="button" class="iconbtn" aria-label=${n("Tutup")} onClick=${t}>×</button>
     </div>
     <form
       class="dir-path-row"
-      onSubmit=${(f)=>{f.preventDefault(),F(w.trim())}}
+      onSubmit=${(k)=>{k.preventDefault(),O(_.trim())}}
     >
       <input
-        value=${w}
+        value=${_}
         placeholder="/recordings"
         autocomplete="off"
         spellcheck=${!1}
         aria-label=${n("Path folder")}
-        onInput=${(f)=>m(f.currentTarget.value)}
+        onInput=${(k)=>m(k.currentTarget.value)}
       />
       <button type="submit" class="btn">${n("Buka")}</button>
     </form>
     <div class="dir-shortcuts">
-      ${y.map((f)=>Ye`<button key=${f.path} type="button" class="btn" onClick=${()=>F(f.path)}>${f.name}</button>`)}
+      ${h.map((k)=>Qe`<button key=${k.path} type="button" class="btn" onClick=${()=>O(k.path)}>${k.name}</button>`)}
     </div>
     <ul class="dir-list">
-      ${R?Ye`<li class="dir-empty">${n("Memuat daftar folder…")}</li>`:Ye`
-            ${r?M("..",()=>F(r)):null}
-            ${u.map((f)=>M(f.name,()=>F(f.path),!f.writable))}
-            ${!r&&!u.length?Ye`<li class="dir-empty">${n("Tidak ada subfolder.")}</li>`:null}
+      ${R?Qe`<li class="dir-empty">${n("Memuat daftar folder…")}</li>`:Qe`
+            ${r?B("..",()=>O(r)):null}
+            ${l.map((k)=>B(k.name,()=>O(k.path),!k.writable))}
+            ${!r&&!l.length?Qe`<li class="dir-empty">${n("Tidak ada subfolder.")}</li>`:null}
           `}
     </ul>
     <div class="dir-new">
       <input
-        value=${l}
+        value=${d}
         placeholder=${n("Nama folder baru")}
         autocomplete="off"
         aria-label=${n("Nama folder baru")}
-        onInput=${(f)=>p(f.currentTarget.value)}
+        onInput=${(k)=>p(k.currentTarget.value)}
       />
-      <button type="button" class="btn" onClick=${x}>${n("Buat folder")}</button>
+      <button type="button" class="btn" onClick=${C}>${n("Buat folder")}</button>
     </div>
-    <p class=${"rec-msg dir-msg"+(S?" error":"")} role="status" aria-live="polite">${n(b)}</p>
+    <p class=${"rec-msg dir-msg"+(S?" error":"")} role="status" aria-live="polite">${n(f)}</p>
     <div class="dialog-actions">
-      <button type="button" class="btn" onClick=${a}>${n("Batal")}</button>
+      <button type="button" class="btn" onClick=${t}>${n("Batal")}</button>
       <button
         type="button"
         class="btn primary"
-        onClick=${()=>{if(i)t(i);a()}}
+        onClick=${()=>{if(i)a(i);t()}}
       >
         ${n("Pilih folder ini")}
       </button>
     </div>
-  <//>`}var Re=z.bind(V),oi=536870912,si=6;function yr({streams:e,version:a}){let{toast:t,askConfirm:i}=he(me),[o,r]=h(""),[s,u]=h(0),[d,y]=h(null),[c,w]=h("");B(()=>{let x=!0,M=()=>qn().then((C)=>{if(!x)return;y(C),w("")}).catch((C)=>{if(x)w(C.message||v("Gagal memuat pemakaian penyimpanan."))});M();let f=aa(M);return()=>{x=!1,f()}},[a,s]);let m=async(x,M)=>{if(!await i({title:n("Hapus semua rekaman {name}?",{name:x}),body:n("{size} rekaman dari kamera yang sudah dihapus ini akan dihapus permanen.",{size:Pe(M)}),ok:n("Hapus rekaman")}))return;r(x);try{await Jn(x),t(n("Rekaman {name} dihapus",{name:x}))}catch(C){t(n("Gagal menghapus rekaman: {reason}",{reason:n(C.message||v("tidak ada keterangan"))}))}finally{r(""),u((C)=>C+1)}};if(!d&&!c)return null;let l=d?d.totalBytes:0,p=d?d.limitBytes:0,b=`${Math.round(p/1e9)} GB`,g=Math.max(0,p-l),S=d&&d.disk?Math.max(0,d.disk.free-oi):g,_=Math.min(g,S),R=p>0?l/p*100:0,P=l>0&&R<1?"<1%":`${Math.min(100,Math.round(R))}%`,F=(x)=>`usage-c${x%si}`;return Re`<div id="storageUsage" class="settings-panel usage-panel">
+  <//>`}var Re=V.bind(W),wi=536870912,_i=6;function Lr({streams:e,version:t}){let{toast:a,askConfirm:i}=he(me),[o,r]=b(""),[s,l]=b(0),[u,h]=b(null),[c,_]=b("");A(()=>{let C=!0,B=()=>sr().then((T)=>{if(!C)return;h(T),_("")}).catch((T)=>{if(C)_(T.message||y("Gagal memuat pemakaian penyimpanan."))});B();let k=nt(B);return()=>{C=!1,k()}},[t,s]);let m=async(C,B)=>{if(!await i({title:n("Hapus semua rekaman {name}?",{name:C}),body:n("{size} rekaman dari kamera yang sudah dihapus ini akan dihapus permanen.",{size:Pe(B)}),ok:n("Hapus rekaman")}))return;r(C);try{await lr(C),a(n("Rekaman {name} dihapus",{name:C}))}catch(T){a(n("Gagal menghapus rekaman: {reason}",{reason:n(T.message||y("tidak ada keterangan"))}))}finally{r(""),l((T)=>T+1)}};if(!u&&!c)return null;let d=u?u.totalBytes:0,p=u?u.limitBytes:0,f=`${Math.round(p/1e9)} GB`,g=Math.max(0,p-d),S=u&&u.disk?Math.max(0,u.disk.free-wi):g,w=Math.min(g,S),R=p>0?d/p*100:0,P=d>0&&R<1?"<1%":`${Math.min(100,Math.round(R))}%`,O=(C)=>`usage-c${C%_i}`;return Re`<div id="storageUsage" class="settings-panel usage-panel">
     <span class="field-label">${n("Pemakaian penyimpanan")}</span>
     ${c&&Re`<p class="usage-note error" role="alert">${n(c)}</p>`}
-    ${d&&Re`<div class="usage-body">
+    ${u&&Re`<div class="usage-body">
       <p class="usage-total">
-        <strong>${Pe(l)}</strong> ${n("terpakai dari batas {limit} ({percent})",{limit:b,percent:P})}
+        <strong>${Pe(d)}</strong> ${n("terpakai dari batas {limit} ({percent})",{limit:f,percent:P})}
       </p>
       <div class="usage-bar" aria-hidden="true">
-        ${d.cameras.map((x,M)=>Re`<span
-            key=${x.name}
-            class=${F(M)}
-            style=${`width:${p>0?Math.min(100,x.bytes/p*100):0}%`}
+        ${u.cameras.map((C,B)=>Re`<span
+            key=${C.name}
+            class=${O(B)}
+            style=${`width:${p>0?Math.min(100,C.bytes/p*100):0}%`}
           ></span>`)}
       </div>
       <ul class="usage-list">
-        ${d.cameras.map((x,M)=>Re`<li key=${x.name}>
-            <i class=${"usage-dot "+F(M)}></i>
+        ${u.cameras.map((C,B)=>Re`<li key=${C.name}>
+            <i class=${"usage-dot "+O(B)}></i>
             <span class="usage-name">
-              ${e.indexOf(x.name)>=0?n("Rekaman {name}",{name:x.name}):n("Rekaman {name} (kamera sudah dihapus)",{name:x.name})}
+              ${e.indexOf(C.name)>=0?n("Rekaman {name}",{name:C.name}):n("Rekaman {name} (kamera sudah dihapus)",{name:C.name})}
             </span>
-            ${e.indexOf(x.name)<0&&Re`<button type="button" class="usage-clean" disabled=${!!o} onClick=${()=>m(x.name,x.bytes)}>
-              ${o===x.name?n("Menghapus…"):n("Hapus rekaman")}
+            ${e.indexOf(C.name)<0&&Re`<button type="button" class="usage-clean" disabled=${!!o} onClick=${()=>m(C.name,C.bytes)}>
+              ${o===C.name?n("Menghapus…"):n("Hapus rekaman")}
             </button>`}
-            <span class="usage-size">${Pe(x.bytes)}</span>
+            <span class="usage-size">${Pe(C.bytes)}</span>
           </li>`)}
-        ${d.folderOk&&Re`<li key="left">
+        ${u.folderOk&&Re`<li key="left">
           <i class="usage-dot"></i>
           <span class="usage-name">${n("Ruang tersisa untuk rekaman")}</span>
-          <span class="usage-size">${Pe(_)}</span>
+          <span class="usage-size">${Pe(w)}</span>
         </li>`}
       </ul>
-      ${d.folderOk&&Re`<p class="usage-note">${n("Rekaman terlama otomatis dihapus saat penyimpanan penuh.")}</p>`}
-      ${d.disk&&Re`<p class="usage-note">
-        ${n("Disk tempat rekaman: {free} kosong dari kapasitas {total}.",{free:Pe(d.disk.free),total:Pe(d.disk.total)})}
-        ${S<g&&Re` ${n("Batas {limit} lebih besar dari ruang kosong di disk ini.",{limit:b})}`}
+      ${u.folderOk&&Re`<p class="usage-note">${n("Rekaman terlama otomatis dihapus saat penyimpanan penuh.")}</p>`}
+      ${u.disk&&Re`<p class="usage-note">
+        ${n("Disk tempat rekaman: {free} kosong dari kapasitas {total}.",{free:Pe(u.disk.free),total:Pe(u.disk.total)})}
+        ${S<g&&Re` ${n("Batas {limit} lebih besar dari ruang kosong di disk ini.",{limit:f})}`}
       </p>`}
-      ${!d.folderOk&&Re`<p class="usage-note error" role="alert">${n("Folder rekaman tidak ditemukan. Periksa apakah USB terpasang.")}</p>`}
+      ${!u.folderOk&&Re`<p class="usage-note error" role="alert">${n("Folder rekaman tidak ditemukan. Periksa apakah USB terpasang.")}</p>`}
     </div>`}
-  </div>`}var Xa=z.bind(V);function $r({streams:e,onSaved:a}){let{toast:t}=he(me),[i,o]=h(""),[r,s]=h("7"),[u,d]=h("30"),[y,c]=h("1"),[w,m]=h(new Set(e)),[l,p]=h(!0),[b,g]=h(!0),[S,_]=h(""),[R,P]=h(!1),[F,x]=h(!1),[M,f]=h(!1),[C,I]=h(0),G=e.join("|");B(()=>{let D=!0;return vt().then((L)=>{if(!D)return;o(L.dir||""),s(String(L.maxDays||7)),d(String(L.maxGB||30)),c(String(L.segmentMinutes||1)),p(L.cameras===null),m(new Set(L.cameras===null?e:L.cameras||[]))}).catch((L)=>{if(!D)return;_(L.message||v("Gagal memuat setelan rekaman.")),P(!0)}).finally(()=>{if(D)g(!1)}),()=>{D=!1}},[]),B(()=>{if(!l)return;m(new Set(G?G.split("|"):[]))},[G,l]);let W=(D,L)=>{p(!1),m((le)=>{let ne=new Set(le);if(L)ne.add(D);else ne.delete(D);return ne})},Z=async()=>{_(""),P(!1);let D=e.every((L)=>w.has(L))?null:Array.from(w);x(!0);try{await yt({dir:i.trim(),maxDays:Number(r),maxGB:Number(u),segmentMinutes:Number(y),cameras:D}),t(n("Setelan rekaman disimpan")),I((L)=>L+1),a()}catch(L){_(L.message||v("Gagal menyimpan setelan rekaman.")),P(!0)}finally{x(!1)}};return Xa`<div id="recSettingsPage">
-    <${yr} streams=${e} version=${C} />
+  </div>`}var aa=V.bind(W);function Ar({streams:e,onSaved:t}){let{toast:a}=he(me),[i,o]=b(""),[r,s]=b("7"),[l,u]=b("30"),[h,c]=b("1"),[_,m]=b(new Set(e)),[d,p]=b(!0),[f,g]=b(!0),[S,w]=b(""),[R,P]=b(!1),[O,C]=b(!1),[B,k]=b(!1),[T,M]=b(0),U=e.join("|");A(()=>{let D=!0;return Sa().then((L)=>{if(!D)return;o(L.dir||""),s(String(L.maxDays||7)),u(String(L.maxGB||30)),c(String(L.segmentMinutes||1)),p(L.cameras===null),m(new Set(L.cameras===null?e:L.cameras||[]))}).catch((L)=>{if(!D)return;w(L.message||y("Gagal memuat setelan rekaman.")),P(!0)}).finally(()=>{if(D)g(!1)}),()=>{D=!1}},[]),A(()=>{if(!d)return;m(new Set(U?U.split("|"):[]))},[U,d]);let N=(D,L)=>{p(!1),m((le)=>{let ne=new Set(le);if(L)ne.add(D);else ne.delete(D);return ne})},q=async()=>{w(""),P(!1);let D=e.every((L)=>_.has(L))?null:Array.from(_);C(!0);try{await Pa({dir:i.trim(),maxDays:Number(r),maxGB:Number(l),segmentMinutes:Number(h),cameras:D}),a(n("Setelan rekaman disimpan")),M((L)=>L+1),t()}catch(L){w(L.message||y("Gagal menyimpan setelan rekaman.")),P(!0)}finally{C(!1)}};return aa`<div id="recSettingsPage">
+    <${Lr} streams=${e} version=${T} />
     <div class="settings-panel">
       <p class="hint settings-hint">${n("Berlaku untuk semua kamera.")}</p>
       <div class="form-grid settings-grid">
@@ -1138,7 +1138,7 @@
           <span class="field-label">${n("Folder rekaman")}</span>
           <div class="rec-dir-row">
             <input name="recDir" readonly aria-label=${n("Folder rekaman")} value=${i} />
-            <button type="button" class="btn" disabled=${b||F} onClick=${()=>f(!0)}>
+            <button type="button" class="btn" disabled=${f||O} onClick=${()=>k(!0)}>
               ${n("Ganti folder")}
             </button>
           </div>
@@ -1163,8 +1163,8 @@
             min="1"
             max="10000"
             inputmode="numeric"
-            value=${u}
-            onInput=${(D)=>d(D.currentTarget.value)}
+            value=${l}
+            onInput=${(D)=>u(D.currentTarget.value)}
           />
         </label>
         <label>
@@ -1175,7 +1175,7 @@
             min="1"
             max="15"
             inputmode="numeric"
-            value=${y}
+            value=${h}
             onInput=${(D)=>c(D.currentTarget.value)}
           />
         </label>
@@ -1183,16 +1183,16 @@
       <div class="rec-cams-field">
         <span class="field-label">${n("Kamera yang direkam")}</span>
         <div class="rec-cams">
-          ${e.map((D)=>Xa`<label key=${D}>
+          ${e.map((D)=>aa`<label key=${D}>
               <input
                 type="checkbox"
                 value=${D}
-                checked=${w.has(D)}
-                onChange=${(L)=>W(D,L.currentTarget.checked)}
+                checked=${_.has(D)}
+                onChange=${(L)=>N(D,L.currentTarget.checked)}
               />
               ${D}
             </label>`)}
-          ${!e.length&&Xa`<span class="rec-empty">${n("Belum ada kamera.")}</span>`}
+          ${!e.length&&aa`<span class="rec-empty">${n("Belum ada kamera.")}</span>`}
         </div>
         <p class="hint rec-hint">
           ${n("Kamera yang dipilih direkam terus-menerus. Tiap video rekaman berisi 1–15 menit sesuai durasi yang dipilih.")}
@@ -1200,94 +1200,94 @@
       </div>
       <p class=${"rec-msg settings-msg"+(R?" error":"")} role="status" aria-live="polite">${n(S)}</p>
       <div class="settings-actions">
-        <button type="button" class="btn primary" disabled=${b||F} onClick=${Z}>
-          ${F?n("Menyimpan…"):n("Simpan pengaturan")}
+        <button type="button" class="btn primary" disabled=${f||O} onClick=${q}>
+          ${O?n("Menyimpan…"):n("Simpan pengaturan")}
         </button>
       </div>
     </div>
-    ${M&&Xa`<${vr}
+    ${B&&aa`<${Br}
       initialPath=${i}
-      onClose=${()=>f(!1)}
+      onClose=${()=>k(!1)}
       onChoose=${(D)=>o(D)}
     />`}
-  </div>`}var Ct=z.bind(V),li=[v("Unduh pembaruan"),v("Periksa berkas"),v("Pasang")],ui=60000;function _r({status:e,done:a}){let t=a?3:e.state==="restarting"?2:e.state==="verifying"?1:0,i=e.total&&e.total>0?e.total:0,o=e.progress||0,r=i?Math.min(100,Math.round(o/i*100)):0,[s,u]=h(!1);B(()=>{if(u(!1),t!==2)return;let w=window.setTimeout(()=>u(!0),ui);return()=>window.clearTimeout(w)},[t]);let d=e.latest,y=[n("Mengunduh {version}",{version:d}),n("Memeriksa {version}",{version:d}),n("Memasang {version}",{version:d}),n("{version} terpasang",{version:d})][t],c=[i?n("{done} dari {total}",{done:Pe(o),total:Pe(i)}):n("Menghubungi GitHub…"),n("Memastikan berkas utuh dan asli."),s?n("Lebih lama dari biasanya. Kalau aplikasi tidak kembali dalam beberapa menit, cabut lalu sambungkan kembali daya perangkat."):n("Aplikasi dimulai ulang. Halaman ini memuat ulang sendiri."),n("Memuat ulang halaman…")][t];return Ct`<div class="upd-live">
+  </div>`}var La=V.bind(W),Ti=[y("Unduh pembaruan"),y("Periksa berkas"),y("Pasang")],Si=60000;function Dr({status:e,done:t}){let a=t?3:e.state==="restarting"?2:e.state==="verifying"?1:0,i=e.total&&e.total>0?e.total:0,o=e.progress||0,r=i?Math.min(100,Math.round(o/i*100)):0,[s,l]=b(!1);A(()=>{if(l(!1),a!==2)return;let _=window.setTimeout(()=>l(!0),Si);return()=>window.clearTimeout(_)},[a]);let u=e.latest,h=[n("Mengunduh {version}",{version:u}),n("Memeriksa {version}",{version:u}),n("Memasang {version}",{version:u}),n("{version} terpasang",{version:u})][a],c=[i?n("{done} dari {total}",{done:Pe(o),total:Pe(i)}):n("Menghubungi GitHub…"),n("Memastikan berkas utuh dan asli."),s?n("Lebih lama dari biasanya. Kalau aplikasi tidak kembali dalam beberapa menit, cabut lalu sambungkan kembali daya perangkat."):n("Aplikasi dimulai ulang. Halaman ini memuat ulang sendiri."),n("Memuat ulang halaman…")][a];return La`<div class="upd-live">
     <div class="upd-live-head">
-      <span class="upd-title" role="status">${y}</span>
-      ${t===0&&i?Ct`<span class="upd-percent">${r}%</span>`:null}
+      <span class="upd-title" role="status">${h}</span>
+      ${a===0&&i?La`<span class="upd-percent">${r}%</span>`:null}
     </div>
     <p class="upd-state">${c}</p>
     <ol class="upd-steps" aria-label=${n("Kemajuan pembaruan")}>
-      ${li.map((w,m)=>{let l=m<t?"done":m===t?"active":"",p=m===0&&t===0&&i>0;return Ct`<li key=${w} class=${l} aria-current=${l==="active"?"step":null}>
+      ${Ti.map((_,m)=>{let d=m<a?"done":m===a?"active":"",p=m===0&&a===0&&i>0;return La`<li key=${_} class=${d} aria-current=${d==="active"?"step":null}>
           <span
-            class=${"upd-track"+(l==="active"&&!p?" busy":"")}
+            class=${"upd-track"+(d==="active"&&!p?" busy":"")}
             role=${p?"progressbar":null}
             aria-valuemin=${p?0:null}
             aria-valuemax=${p?100:null}
             aria-valuenow=${p?r:null}
-            aria-label=${p?n(w):null}
+            aria-label=${p?n(_):null}
           ><span style=${p?`width:${r}%`:null}></span></span>
-          <span class="upd-step">${l==="done"?"✓ ":""}${n(w)}</span>
+          <span class="upd-step">${d==="done"?"✓ ":""}${n(_)}</span>
         </li>`})}
     </ol>
-  </div>`}var ta=z.bind(V),di=(e)=>new Date(e*1000).toLocaleString(Ca(),{dateStyle:"long",timeStyle:"short"}),ci=500;function wr(){let{askConfirm:e}=he(me),[a,t]=h(null),[i,o]=h(!1),[r,s]=h(""),[u,d]=h(""),[y,c]=h(!1);B(()=>{fa().then((p)=>{if(t(p),["downloading","verifying","restarting"].indexOf(p.state)>=0)d(p.current)}).catch(()=>{})},[]),B(()=>{if(!u)return;let p=0,b=!0,g=async()=>{try{let{version:S}=await(await fetch("/api/version",{cache:"no-store"})).json();if(!b)return;if(S!==u){c(!0),p=window.setTimeout(()=>location.reload(),1200);return}let _=await fa();if(!b)return;if(_.state==="error"){t(_),s(_.error||v("Pembaruan gagal. Coba lagi.")),d("");return}if(_.state!=="idle")t(_)}catch(S){if(!b)return;t((_)=>_&&(_.state==="verifying"||!!_.total&&_.progress===_.total)?Object.assign({},_,{state:"restarting"}):_)}p=window.setTimeout(g,ci)};return g(),()=>{b=!1,window.clearTimeout(p)}},[u]);let w=async()=>{o(!0),s("");try{t(await Xn())}catch(p){s(p.message||v("Tidak dapat memeriksa pembaruan."))}finally{o(!1)}},m=async()=>{if(!a)return;if(!await e({title:n("Perbarui ke {version}?",{version:a.latest}),body:n("Aplikasi akan dimulai ulang. Perekaman berhenti selama proses tersebut."),ok:n("Perbarui")}))return;s("");try{t(await Qn()),d(a.current)}catch(b){s(b.message||v("Pembaruan gagal. Coba lagi."))}};if(!a)return null;if(!a.supported)return ta`<p class="settings-panel hint">
+  </div>`}var rt=V.bind(W),Pi=(e)=>new Date(e*1000).toLocaleString(Et(),{dateStyle:"long",timeStyle:"short"}),xi=500;function Ir(){let{askConfirm:e}=he(me),[t,a]=b(null),[i,o]=b(!1),[r,s]=b(""),[l,u]=b(""),[h,c]=b(!1);A(()=>{kt().then((p)=>{if(a(p),["downloading","verifying","restarting"].indexOf(p.state)>=0)u(p.current)}).catch(()=>{})},[]),A(()=>{if(!l)return;let p=0,f=!0,g=async()=>{try{let{version:S}=await(await fetch("/api/version",{cache:"no-store"})).json();if(!f)return;if(S!==l){c(!0),p=window.setTimeout(()=>location.reload(),1200);return}let w=await kt();if(!f)return;if(w.state==="error"){a(w),s(w.error||y("Pembaruan gagal. Coba lagi.")),u("");return}if(w.state!=="idle")a(w)}catch(S){if(!f)return;a((w)=>w&&(w.state==="verifying"||!!w.total&&w.progress===w.total)?Object.assign({},w,{state:"restarting"}):w)}p=window.setTimeout(g,xi)};return g(),()=>{f=!1,window.clearTimeout(p)}},[l]);let _=async()=>{o(!0),s("");try{a(await cr())}catch(p){s(p.message||y("Tidak dapat memeriksa pembaruan."))}finally{o(!1)}},m=async()=>{if(!t)return;if(!await e({title:n("Perbarui ke {version}?",{version:t.latest}),body:n("Aplikasi akan dimulai ulang. Perekaman berhenti selama proses tersebut."),ok:n("Perbarui")}))return;s("");try{a(await mr()),u(t.current)}catch(f){s(f.message||y("Pembaruan gagal. Coba lagi."))}};if(!t)return null;if(!t.supported)return rt`<p class="settings-panel hint">
       ${n("Perangkat ini tidak mendukung pembaruan dari aplikasi. Jalankan git pull lalu docker compose up -d --build di server.")}
-    </p>`;return ta`<div class="settings-panel">
-      ${!!u?ta`<${_r} status=${a} done=${y} />`:ta`<div class="upd-row">
+    </p>`;return rt`<div class="settings-panel">
+      ${!!l?rt`<${Dr} status=${t} done=${h} />`:rt`<div class="upd-row">
             <div class="upd-info">
               <span class="upd-title">
-                ${a.updateAvailable?n("Sawang {version} tersedia",{version:a.latest}):`Sawang ${a.current}`}
+                ${t.updateAvailable?n("Sawang {version} tersedia",{version:t.latest}):`Sawang ${t.current}`}
               </span>
               <span class="upd-state">
-                ${a.updateAvailable?n("Versi terpasang: {version}",{version:a.current}):a.checkedAt?n("Anda menggunakan versi terbaru."):n("Pembaruan belum pernah diperiksa.")}
+                ${t.updateAvailable?n("Versi terpasang: {version}",{version:t.current}):t.checkedAt?n("Anda menggunakan versi terbaru."):n("Pembaruan belum pernah diperiksa.")}
               </span>
-              ${a.checkedAt?ta`<span class="upd-checked">${n("Terakhir diperiksa {time}",{time:di(a.checkedAt)})}</span>`:null}
+              ${t.checkedAt?rt`<span class="upd-checked">${n("Terakhir diperiksa {time}",{time:Pi(t.checkedAt)})}</span>`:null}
             </div>
             <div class="upd-actions">
-              <button type="button" class="btn" disabled=${i} onClick=${w}>
+              <button type="button" class="btn" disabled=${i} onClick=${_}>
                 ${i?n("Memeriksa…"):n("Periksa pembaruan")}
               </button>
-              ${a.updateAvailable&&ta`<button type="button" class="btn primary" disabled=${i} onClick=${m}>
-                ${n("Perbarui ke {version}",{version:a.latest})}
+              ${t.updateAvailable&&rt`<button type="button" class="btn primary" disabled=${i} onClick=${m}>
+                ${n("Perbarui ke {version}",{version:t.latest})}
               </button>`}
             </div>
           </div>`}
       <p class=${"settings-msg"+(r?" error":"")} role="status" aria-live="polite">${n(r)}</p>
-    </div>`}var we=z.bind(V),xt=[{id:"recording",path:"rekaman",icon:"recordings",label:v("Rekaman"),note:v("Folder, retensi, durasi segmen, dan kamera yang direkam")},{id:"appearance",path:"tampilan",icon:"appearance",label:v("Tampilan"),note:v("Tema, nama, label lokasi, dan latar aplikasi")},{id:"language",path:"bahasa",icon:"language",label:v("Bahasa"),note:""},{id:"password",path:"kata-sandi",icon:"key",label:v("Kata sandi"),note:""},{id:"update",path:"pembaruan",icon:"update",label:v("Pembaruan"),note:""},{id:"adb",path:"adb",icon:"adb",label:v("ADB"),note:""}];function Sr(e){if(e==="/pengaturan-rekaman")return{tab:"recording"};if(e==="/tampilan")return{tab:"appearance"};if(e==="/pembaruan")return{tab:"update"};let a=e.match(/^\/setelan(?:\/([a-z-]+))?$/);return a&&{tab:xt.find((t)=>t.path===a[1])?.id}}function Tr({name:e,legend:a,options:t,value:i,onChange:o}){return we`<div class="settings-panel choice" role="radiogroup" aria-label=${a}>
-    <span class="field-label">${a}</span>
-    ${t.map((r)=>we`<label key=${r.value} lang=${e==="lang"?r.value:void 0}>
+    </div>`}var _e=V.bind(W),Aa=[{id:"recording",path:"rekaman",icon:"recordings",label:y("Rekaman"),note:y("Folder, retensi, durasi segmen, dan kamera yang direkam")},{id:"appearance",path:"tampilan",icon:"appearance",label:y("Tampilan"),note:y("Tema, nama, label lokasi, dan latar aplikasi")},{id:"language",path:"bahasa",icon:"language",label:y("Bahasa"),note:""},{id:"password",path:"kata-sandi",icon:"key",label:y("Kata sandi"),note:""},{id:"update",path:"pembaruan",icon:"update",label:y("Pembaruan"),note:""},{id:"adb",path:"adb",icon:"adb",label:y("ADB"),note:""}];function Nr(e){if(e==="/pengaturan-rekaman")return{tab:"recording"};if(e==="/tampilan")return{tab:"appearance"};if(e==="/pembaruan")return{tab:"update"};let t=e.match(/^\/setelan(?:\/([a-z-]+))?$/);return t&&{tab:Aa.find((a)=>a.path===t[1])?.id}}function Ur({name:e,legend:t,options:a,value:i,onChange:o}){return _e`<div class="settings-panel choice" role="radiogroup" aria-label=${t}>
+    <span class="field-label">${t}</span>
+    ${a.map((r)=>_e`<label key=${r.value} lang=${e==="lang"?r.value:void 0}>
         <input type="radio" name=${e} value=${r.value} checked=${i===r.value} onChange=${()=>o(r.value)} />
         <span>${r.label}</span>
       </label>`)}
     <p class="hint">${n("Berlaku di perangkat ini saja.")}</p>
-  </div>`}function Pr({tab:e,streams:a,branding:t,theme:i,auth:o,updateSupported:r,updateBadge:s,onRecordingSaved:u,onBrandingSaved:d,onTheme:y,onLang:c,onPasswordSaved:w}){let[m,l]=h(!1);B(()=>{Ha().then((S)=>l(!!S.supported)).catch(()=>{})},[]),B(()=>window.scrollTo(0,0),[e]);let p={password:!o.canChangePassword,update:!r,adb:!m},b=xt.find((S)=>S.id===(e||"recording")),g;if(b.id==="recording")g=we`<${$r} streams=${a} onSaved=${u} />`;else if(b.id==="appearance")g=we`<${Tr}
+  </div>`}function Or({tab:e,streams:t,branding:a,theme:i,auth:o,updateSupported:r,updateBadge:s,onRecordingSaved:l,onBrandingSaved:u,onTheme:h,onLang:c,onPasswordSaved:_}){let[m,d]=b(!1);A(()=>{Kt().then((S)=>d(!!S.supported)).catch(()=>{})},[]),A(()=>window.scrollTo(0,0),[e]);let p={password:!o.canChangePassword,update:!r,adb:!m},f=Aa.find((S)=>S.id===(e||"recording")),g;if(f.id==="recording")g=_e`<${Ar} streams=${t} onSaved=${l} />`;else if(f.id==="appearance")g=_e`<${Ur}
         name="theme"
         legend=${n("Tema")}
         options=${[{value:"light",label:n("Terang")},{value:"dark",label:n("Gelap")}]}
         value=${i}
-        onChange=${y}
+        onChange=${h}
       />
-      <${br} branding=${t} onSaved=${d} />`;else if(b.id==="language")g=we`<${Tr}
+      <${Mr} branding=${a} onSaved=${u} />`;else if(f.id==="language")g=_e`<${Ur}
       name="lang"
       legend=${n("Bahasa aplikasi")}
       options=${[{value:"id",label:"Bahasa Indonesia"},{value:"en",label:"English"}]}
-      value=${We()}
+      value=${Je()}
       onChange=${c}
-    />`;else if(b.id==="password")g=o.canChangePassword?we`<${kr} hasPassword=${!!o.hasPassword} onSaved=${w} />`:we`<p class="settings-panel hint">${n("Kata sandi hanya bisa diubah dari jaringan lokal.")}</p>`;else if(b.id==="update")g=we`<${wr} />`;else g=we`<${hr} />`;return we`<section id="settingsPage" class=${"camera-page settings-page"+(e?" has-tab":"")}>
+    />`;else if(f.id==="password")g=o.canChangePassword?_e`<${Rr} hasPassword=${!!o.hasPassword} onSaved=${_} />`:_e`<p class="settings-panel hint">${n("Kata sandi hanya bisa diubah dari jaringan lokal.")}</p>`;else if(f.id==="update")g=_e`<${Ir} />`;else g=_e`<${Cr} />`;return _e`<section id="settingsPage" class=${"camera-page settings-page"+(e?" has-tab":"")}>
     <div class="settings-layout">
       <div class="settings-side">
         <div class="page-head">
           <h2>${n("Setelan")}</h2>
         </div>
         <nav class="settings-nav" aria-label=${n("Bagian setelan")}>
-          ${xt.filter((S)=>!p[S.id]).map((S)=>we`<a
+          ${Aa.filter((S)=>!p[S.id]).map((S)=>_e`<a
               key=${S.id}
               href=${"#/setelan/"+S.path}
-              class=${"settings-link"+(S.id===b.id?" active":"")}
-              aria-current=${S.id===b.id?"page":void 0}
+              class=${"settings-link"+(S.id===f.id?" active":"")}
+              aria-current=${S.id===f.id?"page":void 0}
             >
-              <${J} name=${S.icon} />
+              <${Z} name=${S.icon} />
               <span>${n(S.label)}</span>
-              ${S.id==="update"&&s&&we`<span class="upd-dot" role="img" aria-label=${n("Ada pembaruan")}></span>`}
+              ${S.id==="update"&&s&&_e`<span class="upd-dot" role="img" aria-label=${n("Ada pembaruan")}></span>`}
             </a>`)}
         </nav>
       </div>
@@ -1295,73 +1295,73 @@
         <div class="page-head">
           <a class="btn settings-back" href="#/setelan" aria-label=${n("Kembali ke daftar setelan")}>← ${n("Setelan")}</a>
           <div class="page-title">
-            <h3>${n(b.label)}</h3>
-            ${b.note&&we`<span class="page-sub">${n(b.note)}</span>`}
+            <h3>${n(f.label)}</h3>
+            ${f.note&&_e`<span class="page-sub">${n(f.note)}</span>`}
           </div>
         </div>
         ${g}
       </div>
     </div>
-  </section>`}var Te=z.bind(V);if(typeof window.queueMicrotask!=="function")window.queueMicrotask=(e)=>{Promise.resolve().then(e)};function mi(e){if(!e||!/^\d{4}-\d{2}-\d{2}$/.test(e))return;let[a,t,i]=e.split("-").map(Number),o=new Date(a,t-1,i);return o.getFullYear()===a&&o.getMonth()===t-1&&o.getDate()===i?e:void 0}function Et(){let e=location.hash.replace(/^#/,""),a=e.indexOf("?"),t=a>=0?e.slice(0,a):e,i=new URLSearchParams(a>=0?e.slice(a+1):""),o=mi(i.get("date")),r=lr(i),s=t.match(/^\/cam\/([a-z0-9_-]{1,32})$/);if(s)return{type:"cam",name:s[1],date:o,position:r};if(t==="/rekaman"){let d=i.get("camera");return{type:"rec",camera:d&&/^[a-z0-9_-]{1,32}$/.test(d)?d:void 0,date:o,position:r}}let u=Sr(t);if(u)return{type:"settings",tab:u.tab};return{type:"live"}}function pi(){let[e,a]=h(null),[t,i]=h(!1),[o,r]=h("login"),[s,u]=h(!1),[d,y]=h([]),[c,w]=h({ptz:new Set,diag:new Set,vendor:{},serial:{}}),[m,l]=h({}),[p,b]=h(""),[g,S]=h(Et()),[_,R]=h(!1),[P,F]=h(null),[x,M]=h(pr),f=U(0),[C,I]=h(null),[G,W]=h(""),[Z,D]=h(!1),[L,le]=h(0),[ne,pe]=h(!1),[oe,ke]=h(!1),[X,ve]=h(document.documentElement.dataset.theme==="dark"?"dark":"light"),[Le,_e]=h(We()),[re,q]=h(()=>Ce(Da)),O=U(0),Y=U(new Map),ae=U(g);ae.current=g;let ue=U(d);ue.current=d;let se=U(P);se.current=P;let xe=U(0),He=U(null),Ue=U(!1),Ne=da((T)=>{W(T),window.clearTimeout(xe.current),xe.current=window.setTimeout(()=>W(""),3000)},[]),Fe=da((T)=>new Promise((N)=>{He.current=N,I(T)}),[]),ye=(T)=>{I(null);let N=He.current;if(He.current=null,N)N(T)},j=(T)=>{let N=Y.current,de=[],ge=new Set;for(let ce of Object.keys(T)){ge.add(ce);let Ee=N.get(ce);if(Ee===void 0)Ee=++O.current,N.set(ce,Ee);de.push({id:Ee,name:ce})}for(let ce of Array.from(N.keys()))if(!ge.has(ce))N.delete(ce);y(de)},k=da(async()=>{try{let T=await Wn();l(T||{})}catch(T){}},[]),E=da(async()=>{b("");try{let T=await An(),N=await In().catch(()=>null);j(T||{}),w({ptz:new Set(Array.isArray(N&&N.ptz)?N.ptz:[]),diag:new Set(Array.isArray(N&&N.ptzDiag)?N.ptzDiag:[]),vendor:N&&N.vendor?N.vendor:{},serial:N&&N.serial?N.serial:{}}),R(!0),k()}catch(T){b(v("Gagal memuat daftar kamera. Pastikan layanan go2rtc berjalan."))}},[k]);B(()=>(ht(()=>{i(!1),r("login")}),()=>ht(null)),[]),B(()=>{if(!t)return;fa().then((T)=>{pe(!!T.supported),ke(!!T.supported&&!!T.updateAvailable)}).catch(()=>{})},[t]),B(()=>{let T=!0;return bt().then((N)=>{if(!T)return;if(a(N),i(!!N.authed),r(N.setup?"setup":"login"),u(!0),N.authed)E()}).catch(()=>{if(!T)return;a({authed:!1,setup:!1,hasPassword:!0,protected:!1,canChangePassword:!1}),i(!1),r("login"),u(!0)}),()=>{T=!1}},[]),B(()=>{let T=()=>S(Et());return window.addEventListener("hashchange",T),()=>window.removeEventListener("hashchange",T)},[]),B(()=>{if(!_||g.type!=="cam")return;if(!d.some((T)=>T.name===g.name))history.replaceState(null,"",location.pathname+location.search),S({type:"live"})},[g,d,_]),B(()=>{if(!t)return;k();let T=window.setInterval(k,3000);return()=>window.clearInterval(T)},[t,k]),B(()=>{let T=()=>{if(document.hidden){if(ae.current.type!=="rec"&&ue.current.length)D(!0),Ue.current=!0;return}if(Ue.current){if(Ue.current=!1,D(!1),se.current)return;E()}};return document.addEventListener("visibilitychange",T),()=>document.removeEventListener("visibilitychange",T)},[E]),B(()=>{document.documentElement.dataset.theme=X;let T=document.querySelector('meta[name="theme-color"]');if(T)T.setAttribute("content",X==="dark"?"#1A1F27":"#EFF1EE")},[X]),B(()=>{let T=!0;return Fn().then((N)=>{if(T)q(Ce(N))}).catch(()=>{}),()=>{T=!1}},[]),B(()=>{wn(re)},[re,Le]),B(()=>{if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});return()=>window.clearTimeout(xe.current)},[]);let K=async(T,N)=>{try{if(T==="setup")await Ln(N);else await Rn(N);let de=await bt().catch(()=>null);if(de)a(de),r(de.setup?"setup":"login");return i(!0),await E(),null}catch(de){return de.message||v("Gagal masuk.")}},A=async()=>{await Bn(),location.reload()},Q=(T)=>{mn(T),_e(T)},ie=(T)=>{ve(T);try{localStorage.setItem("sawang-theme",T)}catch(N){}},fe=(T)=>F({type:"add",prefill:T}),Be=(T)=>F({type:"edit",name:T}),Ge=async()=>{let T=++f.current;M({status:v("Memindai jaringan…"),statusError:!1,devices:[],scanning:!0});try{let N=await Nn();if(T!==f.current)return;let de=N.devices||[],ge=N.subnet||n("jaringan lokal");M({devices:de,scanning:!1,statusError:!1,status:de.length?n("{count} perangkat ditemukan di {subnet}.",{count:de.length,subnet:ge}):n("Tidak ada kamera ditemukan di {subnet}. Kamera yang tidak merespons ONVIF bisa ditambah lewat URL RTSP.",{subnet:ge})})}catch(N){if(T!==f.current)return;M({devices:[],scanning:!1,statusError:!0,status:n("Gagal memindai: {reason}",{reason:n(N.message||v("tidak ada keterangan"))})})}},Mt=()=>{F({type:"scan"}),Ge()},xr=()=>{if(P&&P.type==="add"&&P.fromScan){F({type:"scan"});return}F(null)},Er=(T,N)=>{let de=Y.current.get(T);if(Y.current.delete(T),de!==void 0)Y.current.set(N,de);if(y((ge)=>ge.map((ce)=>ce.name===T?{id:ce.id,name:N}:ce)),w((ge)=>{let ce=new Set(ge.ptz),Ee=new Set(ge.diag),ia=Object.assign({},ge.vendor),oa=Object.assign({},ge.serial);if(ce.delete(T))ce.add(N);if(Ee.delete(T))Ee.add(N);if(T in ia)ia[N]=ia[T],delete ia[T];if(T in oa)oa[N]=oa[T],delete oa[T];return{ptz:ce,diag:Ee,vendor:ia,serial:oa}}),E(),ae.current.type==="cam"&&ae.current.name===T){let ge=location.hash.indexOf("?"),ce=ge>=0?location.hash.slice(ge):"";history.replaceState(null,"",`${location.pathname}${location.search}#/cam/${N}${ce}`),S(Et())}},Mr=async()=>{if(ae.current.type==="cam")history.replaceState(null,"",location.pathname+location.search),S({type:"live"});await E(),k()},Rt=async(T)=>{try{if(await Un(T),Ne(n("Kamera {name} dihapus",{name:T})),Y.current.delete(T),y((N)=>N.filter((de)=>de.name!==T)),w((N)=>{let de=new Set(N.ptz),ge=new Set(N.diag),ce=Object.assign({},N.vendor),Ee=Object.assign({},N.serial);return de.delete(T),ge.delete(T),delete ce[T],delete Ee[T],{ptz:de,diag:ge,vendor:ce,serial:Ee}}),ae.current.type==="cam"&&ae.current.name===T)history.replaceState(null,"",location.pathname+location.search),S({type:"live"});k()}catch(N){Ne(n("Gagal menghapus kamera: {reason}",{reason:n(N.message||v("tidak ada keterangan"))}))}},Rr=Qe(()=>({toast:Ne,askConfirm:Fe}),[Ne,Fe]),Lt=e||{authed:!0,setup:!1,hasPassword:!1,protected:!1,canChangePassword:!1};if(!s)return null;let Bt=Te`<${fr} branding=${re} contentOnly=${t} />`;if(!t)return Te`<${Me}>
-      ${Bt}
-      <${Pn} mode=${o} onAuth=${K} branding=${re} onToggleLang=${()=>Q(We()==="en"?"id":"en")} />
-    <//>`;let na=g.type==="cam"?d.find((T)=>T.name===g.name):void 0,ba=d.map((T)=>T.name),Dt={};for(let T of ba)Dt[T]=!0;let ra=null;if(g.type==="settings")ra=Te`<${Pr}
+  </section>`}var Te=V.bind(W);if(typeof window.queueMicrotask!=="function")window.queueMicrotask=(e)=>{Promise.resolve().then(e)};function Ci(e){if(!e||!/^\d{4}-\d{2}-\d{2}$/.test(e))return;let[t,a,i]=e.split("-").map(Number),o=new Date(t,a-1,i);return o.getFullYear()===t&&o.getMonth()===a-1&&o.getDate()===i?e:void 0}function Da(){let e=location.hash.replace(/^#/,""),t=e.indexOf("?"),a=t>=0?e.slice(0,t):e,i=new URLSearchParams(t>=0?e.slice(t+1):""),o=Ci(i.get("date")),r=$r(i),s=a.match(/^\/cam\/([a-z0-9_-]{1,32})$/);if(s)return{type:"cam",name:s[1],date:o,position:r};if(a==="/rekaman"){let u=i.get("camera");return{type:"rec",camera:u&&/^[a-z0-9_-]{1,32}$/.test(u)?u:void 0,date:o,position:r}}let l=Nr(a);if(l)return{type:"settings",tab:l.tab};return{type:"live"}}function Ei(){let[e,t]=b(null),[a,i]=b(!1),[o,r]=b("login"),[s,l]=b(!1),[u,h]=b([]),[c,_]=b({ptz:new Set,diag:new Set,vendor:{},serial:{}}),[m,d]=b({}),[p,f]=b(""),[g,S]=b(Da()),[w,R]=b(!1),[P,O]=b(null),[C,B]=b(Pr),k=K(0),[T,M]=b(null),[U,N]=b(""),[q,D]=b(!1),[L,le]=b(0),[ne,pe]=b(!1),[oe,ke]=b(!1),[X,ve]=b(document.documentElement.dataset.theme==="dark"?"dark":"light"),[Be,we]=b(Je()),[re,J]=b(()=>xe(It)),H=K(0),Y=K(new Map),te=K(g);te.current=g;let ue=K(u);ue.current=u;let se=K(P);se.current=P;let Ce=K(0),Fe=K(null),Ge=K(!1),Ue=mt((x)=>{N(x),window.clearTimeout(Ce.current),Ce.current=window.setTimeout(()=>N(""),3000)},[]),Ke=mt((x)=>new Promise((j)=>{Fe.current=j,M(x)}),[]),ye=(x)=>{M(null);let j=Fe.current;if(Fe.current=null,j)j(x)},F=(x)=>{let j=Y.current,de=[],ge=new Set;for(let ce of Object.keys(x)){ge.add(ce);let Ee=j.get(ce);if(Ee===void 0)Ee=++H.current,j.set(ce,Ee);de.push({id:Ee,name:ce})}for(let ce of Array.from(j.keys()))if(!ge.has(ce))j.delete(ce);h(de)},v=mt(async()=>{try{let x=await or();d(x||{})}catch(x){}},[]),E=mt(async()=>{f("");try{let x=await qn(),j=await Jn().catch(()=>null);F(x||{}),_({ptz:new Set(Array.isArray(j&&j.ptz)?j.ptz:[]),diag:new Set(Array.isArray(j&&j.ptzDiag)?j.ptzDiag:[]),vendor:j&&j.vendor?j.vendor:{},serial:j&&j.serial?j.serial:{}}),R(!0),v()}catch(x){f(y("Gagal memuat daftar kamera. Pastikan layanan go2rtc berjalan."))}},[v]);A(()=>($a(()=>{i(!1),r("login")}),()=>$a(null)),[]),A(()=>{if(!a)return;kt().then((x)=>{pe(!!x.supported),ke(!!x.supported&&!!x.updateAvailable)}).catch(()=>{})},[a]),A(()=>{let x=!0;return _a().then((j)=>{if(!x)return;if(t(j),i(!!j.authed),r(j.setup?"setup":"login"),l(!0),j.authed)E()}).catch(()=>{if(!x)return;t({authed:!1,setup:!1,hasPassword:!0,protected:!1,canChangePassword:!1}),i(!1),r("login"),l(!0)}),()=>{x=!1}},[]),A(()=>{let x=()=>S(Da());return window.addEventListener("hashchange",x),()=>window.removeEventListener("hashchange",x)},[]),A(()=>{if(!w||g.type!=="cam")return;if(!u.some((x)=>x.name===g.name))history.replaceState(null,"",location.pathname+location.search),S({type:"live"})},[g,u,w]),A(()=>{if(!a)return;v();let x=window.setInterval(v,3000);return()=>window.clearInterval(x)},[a,v]),A(()=>{let x=()=>{if(document.hidden){if(te.current.type!=="rec"&&ue.current.length)D(!0),Ge.current=!0;return}if(Ge.current){if(Ge.current=!1,D(!1),se.current)return;E()}};return document.addEventListener("visibilitychange",x),()=>document.removeEventListener("visibilitychange",x)},[E]),A(()=>{document.documentElement.dataset.theme=X;let x=document.querySelector('meta[name="theme-color"]');if(x)x.setAttribute("content",X==="dark"?"#1A1F27":"#EFF1EE")},[X]),A(()=>{let x=!0;return tr().then((j)=>{if(x)J(xe(j))}).catch(()=>{}),()=>{x=!1}},[]),A(()=>{En(re)},[re,Be]),A(()=>{if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});return()=>window.clearTimeout(Ce.current)},[]);let z=async(x,j)=>{try{if(x==="setup")await zn(j);else await Kn(j);let de=await _a().catch(()=>null);if(de)t(de),r(de.setup?"setup":"login");return i(!0),await E(),null}catch(de){return de.message||y("Gagal masuk.")}},I=async()=>{await Vn(),location.reload()},Q=(x)=>{kn(x),we(x)},ie=(x)=>{ve(x);try{localStorage.setItem("sawang-theme",x)}catch(j){}},fe=(x)=>O({type:"add",prefill:x}),Le=(x)=>O({type:"edit",name:x}),ze=async()=>{let x=++k.current;B({status:y("Memindai jaringan…"),statusError:!1,devices:[],scanning:!0});try{let j=await Zn();if(x!==k.current)return;let de=j.devices||[],ge=j.subnet||n("jaringan lokal");B({devices:de,scanning:!1,statusError:!1,status:de.length?n("{count} perangkat ditemukan di {subnet}.",{count:de.length,subnet:ge}):n("Tidak ada kamera ditemukan di {subnet}. Kamera yang tidak merespons ONVIF bisa ditambah lewat URL RTSP.",{subnet:ge})})}catch(j){if(x!==k.current)return;B({devices:[],scanning:!1,statusError:!0,status:n("Gagal memindai: {reason}",{reason:n(j.message||y("tidak ada keterangan"))})})}},Ia=()=>{O({type:"scan"}),ze()},Hr=()=>{if(P&&P.type==="add"&&P.fromScan){O({type:"scan"});return}O(null)},Fr=(x,j)=>{let de=Y.current.get(x);if(Y.current.delete(x),de!==void 0)Y.current.set(j,de);if(h((ge)=>ge.map((ce)=>ce.name===x?{id:ce.id,name:j}:ce)),_((ge)=>{let ce=new Set(ge.ptz),Ee=new Set(ge.diag),st=Object.assign({},ge.vendor),lt=Object.assign({},ge.serial);if(ce.delete(x))ce.add(j);if(Ee.delete(x))Ee.add(j);if(x in st)st[j]=st[x],delete st[x];if(x in lt)lt[j]=lt[x],delete lt[x];return{ptz:ce,diag:Ee,vendor:st,serial:lt}}),E(),te.current.type==="cam"&&te.current.name===x){let ge=location.hash.indexOf("?"),ce=ge>=0?location.hash.slice(ge):"";history.replaceState(null,"",`${location.pathname}${location.search}#/cam/${j}${ce}`),S(Da())}},Gr=async()=>{if(te.current.type==="cam")history.replaceState(null,"",location.pathname+location.search),S({type:"live"});await E(),v()},Ua=async(x)=>{try{if(await er(x),Ue(n("Kamera {name} dihapus",{name:x})),Y.current.delete(x),h((j)=>j.filter((de)=>de.name!==x)),_((j)=>{let de=new Set(j.ptz),ge=new Set(j.diag),ce=Object.assign({},j.vendor),Ee=Object.assign({},j.serial);return de.delete(x),ge.delete(x),delete ce[x],delete Ee[x],{ptz:de,diag:ge,vendor:ce,serial:Ee}}),te.current.type==="cam"&&te.current.name===x)history.replaceState(null,"",location.pathname+location.search),S({type:"live"});v()}catch(j){Ue(n("Gagal menghapus kamera: {reason}",{reason:n(j.message||y("tidak ada keterangan"))}))}},Kr=tt(()=>({toast:Ue,askConfirm:Ke}),[Ue,Ke]),Na=e||{authed:!0,setup:!1,hasPassword:!1,protected:!1,canChangePassword:!1};if(!s)return null;let Oa=Te`<${Er} branding=${re} contentOnly=${a} />`;if(!a)return Te`<${Me}>
+      ${Oa}
+      <${Bn} mode=${o} onAuth=${z} branding=${re} onToggleLang=${()=>Q(Je()==="en"?"id":"en")} />
+    <//>`;let it=g.type==="cam"?u.find((x)=>x.name===g.name):void 0,vt=u.map((x)=>x.name),ja={};for(let x of vt)ja[x]=!0;let ot=null;if(g.type==="settings")ot=Te`<${Or}
       tab=${g.tab}
-      streams=${ba}
+      streams=${vt}
       branding=${re}
       theme=${X}
-      auth=${Lt}
+      auth=${Na}
       updateSupported=${ne}
       updateBadge=${oe}
-      onRecordingSaved=${()=>{k(),le((T)=>T+1)}}
-      onBrandingSaved=${(T)=>q(Ce(T))}
+      onRecordingSaved=${()=>{v(),le((x)=>x+1)}}
+      onBrandingSaved=${(x)=>J(xe(x))}
       onTheme=${ie}
       onLang=${Q}
-      onPasswordSaved=${()=>a((T)=>T?Object.assign({},T,{hasPassword:!0}):T)}
-    />`;else if(g.type==="rec")ra=Te`<${mr}
-      streams=${ba}
-      streamsReady=${_}
+      onPasswordSaved=${()=>t((x)=>x?Object.assign({},x,{hasPassword:!0}):x)}
+    />`;else if(g.type==="rec")ot=Te`<${Sr}
+      streams=${vt}
+      streamsReady=${w}
       initialCamera=${g.camera||""}
       initialDate=${g.date||""}
       initialPosition=${g.position}
       recVersion=${L}
       onBack=${()=>{location.hash=""}}
       onOpenSettings=${()=>{location.hash="#/setelan/rekaman"}}
-    />`;else if(g.type==="cam"){if(na)ra=Te`<${cr}
-        key=${na.id}
-        camera=${na}
-        hasPtz=${c.ptz.has(na.name)}
-        hasDiag=${c.diag.has(na.name)}
-        paused=${Z}
-        streams=${ba}
+    />`;else if(g.type==="cam"){if(it)ot=Te`<${Tr}
+        key=${it.id}
+        camera=${it}
+        hasPtz=${c.ptz.has(it.name)}
+        hasDiag=${c.diag.has(it.name)}
+        paused=${q}
+        streams=${vt}
         initialDate=${g.date||""}
       initialPosition=${g.position}
         recStatus=${m}
-        refreshStatus=${k}
+        refreshStatus=${v}
         recVersion=${L}
         onBack=${()=>{location.hash=""}}
-        onEdit=${Be}
-        onDelete=${Rt}
-      />`}else ra=Te`<${Me}>
-      ${re.label&&Te`<h2 class="live-label"><${J} name="location" /><span>${re.label}</span></h2>`}
-      <main id="grid" class="grid" aria-label=${n("Daftar kamera")} hidden=${d.length===0}>
-        ${d.map((T)=>Te`<${Fa}
-            key=${T.id}
-            camera=${T}
-            hasPtz=${c.ptz.has(T.name)}
-            hasDiag=${c.diag.has(T.name)}
-            recording=${!!(m.cameras&&m.cameras[T.name]&&m.cameras[T.name].state==="recording")}
-            paused=${Z}
-            onOpen=${(N)=>{location.hash=`#/cam/${N}`}}
-            onEdit=${Be}
-            onDelete=${Rt}
+        onEdit=${Le}
+        onDelete=${Ua}
+      />`}else ot=Te`<${Me}>
+      ${re.label&&Te`<h2 class="live-label"><${Z} name="location" /><span>${re.label}</span></h2>`}
+      <main id="grid" class="grid" aria-label=${n("Daftar kamera")} hidden=${u.length===0}>
+        ${u.map((x)=>Te`<${Vt}
+            key=${x.id}
+            camera=${x}
+            hasPtz=${c.ptz.has(x.name)}
+            hasDiag=${c.diag.has(x.name)}
+            recording=${!!(m.cameras&&m.cameras[x.name]&&m.cameras[x.name].state==="recording")}
+            paused=${q}
+            onOpen=${(j)=>{location.hash=`#/cam/${j}`}}
+            onEdit=${Le}
+            onDelete=${Ua}
           />`)}
       </main>
-      <section id="empty" class="empty" hidden=${!_||d.length>0}>
+      <section id="empty" class="empty" hidden=${!w||u.length>0}>
         <h2>${n("Belum ada kamera")}</h2>
         <p>${n("Cari kamera di jaringan rumah, atau tambah manual pakai URL RTSP.")}</p>
         <div class="empty-actions">
-          <button id="emptyScan" type="button" class="btn primary" onClick=${Mt}>
+          <button id="emptyScan" type="button" class="btn primary" onClick=${Ia}>
             ${n("Pindai jaringan")}
           </button>
           <button id="emptyAdd" type="button" class="btn" onClick=${()=>fe()}>
@@ -1369,50 +1369,50 @@
           </button>
         </div>
       </section>
-    <//>`;return Te`<${me.Provider} value=${Rr}>
-    ${Bt}
+    <//>`;return Te`<${me.Provider} value=${Kr}>
+    ${Oa}
     <div class="app-shell">
-      <${Cn}
-        empty=${_&&d.length===0}
+      <${Ln}
+        empty=${w&&u.length===0}
         routeType=${g.type}
         brandName=${re.name}
         brandLabel=${re.label}
         onHome=${()=>{location.hash=""}}
-        onScan=${Mt}
+        onScan=${Ia}
         onAdd=${()=>fe()}
         onRecordings=${()=>{if(!location.hash.startsWith("#/rekaman"))location.hash="#/rekaman"}}
         onSettings=${()=>{location.hash="#/setelan"}}
         updateBadge=${oe}
-        canLogout=${Lt.protected}
-        onLogout=${A}
+        canLogout=${Na.protected}
+        onLogout=${I}
       />
       <div class="app-main">
         <div id="banner" class="banner" role="alert" hidden=${!p}>${n(p)}</div>
-        ${ra}
+        ${ot}
       </div>
-    ${P&&P.type==="scan"&&Te`<${gr}
-      scan=${x}
-      onScan=${Ge}
-      onClose=${()=>F(null)}
-      onAdd=${(T)=>F({type:"add",prefill:T,fromScan:!0})}
+    ${P&&P.type==="scan"&&Te`<${xr}
+      scan=${C}
+      onScan=${ze}
+      onClose=${()=>O(null)}
+      onAdd=${(x)=>O({type:"add",prefill:x,fromScan:!0})}
     />`}
-    ${P&&(P.type==="add"||P.type==="edit")&&Te`<${ir}
+    ${P&&(P.type==="add"||P.type==="edit")&&Te`<${kr}
       key=${P.type==="edit"?`edit:${P.name}`:"add"}
       mode=${P.type==="edit"?"edit":"add"}
       editName=${P.type==="edit"?P.name:void 0}
       editMeta=${P.type==="edit"?{vendor:c.vendor[P.name]||"",serial:c.serial[P.name]||""}:void 0}
       prefill=${P.type==="add"?P.prefill:void 0}
-      streams=${Dt}
-      onClose=${xr}
-      onSaved=${async(T)=>{F(null),await Mr(T)}}
-      onRenamed=${Er}
+      streams=${ja}
+      onClose=${Hr}
+      onSaved=${async(x)=>{O(null),await Gr(x)}}
+      onRenamed=${Fr}
     />`}
-    ${C&&Te`<${$n}
-      title=${C.title}
-      body=${C.body}
-      okText=${C.ok}
+    ${T&&Te`<${xn}
+      title=${T.title}
+      body=${T.body}
+      okText=${T.ok}
       onClose=${ye}
     />`}
-    <div id="toast" role="status" aria-live="polite" hidden=${!G}>${G}</div>
+    <div id="toast" role="status" aria-live="polite" hidden=${!U}>${U}</div>
     </div>
-  <//>`}function gi(){if(!document.body)return;let e=document.createElement("div");e.style.display="flex",e.style.flexDirection="column",e.style.rowGap="1px",e.style.position="absolute",e.style.visibility="hidden",e.style.pointerEvents="none",e.appendChild(document.createElement("div")),e.appendChild(document.createElement("div")),document.body.appendChild(e);let a=e.scrollHeight===1;if(document.body.removeChild(e),!a)document.documentElement.classList.add("no-flexgap")}gi();var Cr=document.getElementById("root");if(Cr)Vt(Te`<${pi} />`,Cr);})();
+  <//>`}function Mi(){if(!document.body)return;let e=document.createElement("div");e.style.display="flex",e.style.flexDirection="column",e.style.rowGap="1px",e.style.position="absolute",e.style.visibility="hidden",e.style.pointerEvents="none",e.appendChild(document.createElement("div")),e.appendChild(document.createElement("div")),document.body.appendChild(e);let t=e.scrollHeight===1;if(document.body.removeChild(e),!t)document.documentElement.classList.add("no-flexgap")}Mi();var jr=document.getElementById("root");if(jr)Xa(Te`<${Ei} />`,jr);})();
