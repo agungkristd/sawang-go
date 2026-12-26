@@ -131,10 +131,13 @@
   .app-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   @media (min-width: 900px) { .app-main { min-height: 100vh; min-height: 100dvh; } }
   .mobile-bar { display: none; }
-  .pull-refresh { position: fixed; top: -44px; left: 50%; z-index: 150; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--glass-border); border-radius: 50%; background: var(--surface); box-shadow: var(--glass-shadow); color: var(--muted); pointer-events: none; transition: none; }
-  /* Slides out from behind the 59px header and stops below it. */
-  @media (max-width: 760px) { .pull-refresh { top: 15px; z-index: 44; } }
-  .pull-refresh.ready { background: var(--accent); color: var(--on-accent); }
+  .own-pull { overscroll-behavior-y: none; }
+  .pulling .app-main { transform: translate3d(0, var(--pull), 0); transition: none; }
+  /* Fills the gap between the header and the content that moved down. */
+  .pull-refresh { position: fixed; top: 0; left: 84px; right: 0; z-index: 2; display: flex; align-items: center; justify-content: center; height: var(--pull); overflow: hidden; pointer-events: none; transition: none; }
+  @media (max-width: 760px) { .pull-refresh { top: 59px; left: 0; } }
+  .pull-refresh span { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--glass-border); border-radius: 50%; background: var(--surface); color: var(--muted); transition: none; }
+  .pull-refresh.ready span { border-color: transparent; background: var(--accent); color: var(--on-accent); }
   .pull-refresh.loading svg { animation: pull-spin .8s linear infinite; }
   @keyframes pull-spin { to { transform: rotate(360deg); } }
   .nav-backdrop { display: none; }
