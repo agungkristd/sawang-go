@@ -20,6 +20,17 @@ Configuration is controlled with environment variables:
 
 The data directory contains `go2rtc.yaml`, recordings, snapshots, and the local database. Camera stream sources are stored in the `streams:` section of `go2rtc.yaml` and can also be edited through the web UI.
 
+## Restore the STB
+
+After a factory reset, connect the STB to Wi-Fi, open ADB from its settings menu, then run:
+
+```sh
+./scripts/build-release.sh
+./scripts/stb/restore.sh 192.168.110.155
+```
+
+The script installs everything, reboots the STB, and checks that Sawang and the tunnel come back by themselves. It needs three files that are not in git: `tmp/cf/cloudflared-stb-arm`, `tmp/tunnel-token` and `tmp/boot-apk/SawangBoot.apk`.
+
 ## Release binaries
 
 Build all release artifacts into `dist/` without Docker:
