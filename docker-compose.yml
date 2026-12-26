@@ -8,6 +8,8 @@ services:
     environment:
       PORT: "8080"
       SAWANG_DATA_DIR: /data
+      # Used in recording folder and file names. Containers use UTC without it.
+      TZ: "${TZ:-Asia/Jakarta}"
     volumes:
       - sawang-data:/data
 

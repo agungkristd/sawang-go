@@ -16,6 +16,7 @@ The server listens on port `8080` by default. Open `http://localhost:8080`.
 Configuration is controlled with environment variables:
 
 - `PORT`: HTTP port, default `8080`.
+- `TZ`: timezone for recording folder and file names. The default is the system timezone; on Android, the timezone set on the device.
 - `SAWANG_DATA_DIR`: data directory. By default Sawang uses `sawang-data` next to the executable.
 
 The data directory contains `go2rtc.yaml`, recordings, snapshots, and the local database. Camera stream sources are stored in the `streams:` section of `go2rtc.yaml` and can also be edited through the web UI.
@@ -31,13 +32,13 @@ After a factory reset, connect the STB to Wi-Fi, open ADB from its settings menu
 
 The script installs everything, reboots the STB, and checks that Sawang and the tunnel come back by themselves. It needs three files that are not in git: `tmp/cf/cloudflared-stb-arm`, `tmp/tunnel-token` and `tmp/boot-apk/SawangBoot.apk`.
 
-To record to a USB drive, open **Setelan rekaman** afterwards, choose **Ganti folder**, and pick the drive's shortcut.
+To record to a USB drive, open **Setelan > Rekaman** afterwards, choose **Ganti folder**, and pick the drive's shortcut.
 
 ### Open ADB again
 
-The STB closes ADB every time it restarts. On the home network, open **Pembaruan** in Sawang and select **Buka ADB**. The TV shows the settings menu for a few seconds while the Sawang Boot app enters the code. The button does not work through the tunnel.
+The STB closes ADB every time it restarts. On the home network, open **Setelan > ADB** in Sawang and select **Buka ADB**. The TV shows the settings menu for a few seconds while the Sawang Boot app enters the code. The button does not work through the tunnel.
 
-After a factory reset the app is gone, so enter the code by hand: **Pengaturan > Tambah**, open the advanced settings at the end of the list, enter `80038828`, and select OK four times.
+After a factory reset the app is gone, so enter the code by hand: **Pengaturan > Tambah > Pengaturan Lanjutan**, enter `80038828`, and select OK four times.
 
 The app's source is in `scripts/stb/apk`. `scripts/stb/build-apk.sh` builds it with the JDK and Android build tools in `.toolchain/`. Keep `tmp/boot-apk/sawang.keystore`: Android accepts an update only if it has the same signature.
 
@@ -58,6 +59,17 @@ The script uses the project-local Go toolchain, disables CGO, embeds the web ass
 - `sawang-windows-amd64.exe`
 
 Copy the appropriate binary to the target host. No runtime Go installation is required.
+
+### Publish a release
+
+Versions use `MAJOR.MINOR.PATCH`: raise PATCH for fixes, MINOR for new features, and MAJOR for incompatible changes. Push the tag, and GitHub Actions builds the ARMv7 binary that the STB installs from **Setelan > Pembaruan**:
+
+```sh
+git tag v0.8.0
+git push origin v0.8.0
+```
+
+If the frontend changed, first run `scripts/build-web.sh` in the `cctv` repository, then `scripts/sync-web.sh` here.
 
 ## Docker
 
