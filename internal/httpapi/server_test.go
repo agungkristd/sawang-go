@@ -579,3 +579,26 @@ func TestAdbCannotBeOpenedFromOutside(t *testing.T) {
 		t.Fatalf("own page without the app = %d, want 503", res.StatusCode)
 	}
 }
+
+func TestOtherWebsitesAreRefused(t *testing.T) {
+	_, ts, _ := newTestServer(t)
+	reset := map[string]any{"password": "jahat123", "reset": true}
+	for _, origin := range []string{"https://evil.example", "null", "http://x" + strings.TrimPrefix(ts.URL, "http://")} {
+		h := map[string]string{"Origin": origin}
+		for _, c := range []struct{ method, path string }{
+			{"GET", "/api/streams"}, {"GET", "/api/ws?src=teras"}, {"GET", "/api/stream.m3u8?src=teras"}, {"POST", "/api/auth/password"},
+		} {
+			if res, _ := doReq(t, c.method, ts.URL+c.path, reset, h); res.StatusCode != 403 {
+				t.Errorf("%s %s from %q = %d, want 403", c.method, c.path, origin, res.StatusCode)
+			}
+		}
+	}
+	if res, _ := doReq(t, "GET", ts.URL+"/api/auth/status", nil, map[string]string{"Origin": "https://evil.example"}); res.StatusCode != 403 {
+		t.Errorf("status = %d, want 403", res.StatusCode)
+	}
+	for _, h := range []map[string]string{nil, {"Origin": ts.URL}, {"Origin": "https://cam.example.com", "X-Forwarded-Host": "cam.example.com"}} {
+		if res, _ := doReq(t, "GET", ts.URL+"/api/streams", nil, h); res.StatusCode != 200 {
+			t.Errorf("own page %v = %d, want 200", h, res.StatusCode)
+		}
+	}
+}

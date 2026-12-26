@@ -154,6 +154,18 @@ func isTunnel(r *http.Request) bool {
 	return r.Header.Get("CF-Connecting-IP") != ""
 }
 
+// fromOtherSite reports whether another website sent this request through the
+// user's browser. Local requests need no login, so such a page could otherwise
+// watch the cameras.
+func fromOtherSite(r *http.Request) bool {
+	origin := r.Header.Get("Origin")
+	if origin == "" {
+		return false
+	}
+	_, host, ok := strings.Cut(origin, "://")
+	return !ok || (host != r.Host && host != r.Header.Get("X-Forwarded-Host"))
+}
+
 func (s *Server) authed(r *http.Request) bool {
 	return s.auth.IsAuthed(r.Header.Get("Cookie"))
 }
@@ -231,6 +243,10 @@ func (s *Server) serveHTTP(w http.ResponseWriter, r *http.Request) {
 	urlPath := r.URL.Path
 	tunnel := isTunnel(r)
 
+	if strings.HasPrefix(urlPath, "/api/") && fromOtherSite(r) {
+		writeError(w, 403, "Permintaan ditolak.")
+		return
+	}
 	if urlPath == "/api/health" && r.Method == http.MethodGet {
 		writeJSON(w, 200, map[string]any{"ok": true})
 		return
@@ -595,11 +611,6 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request, urlPath string
 	case urlPath == "/api/adb/open" && r.Method == http.MethodPost:
 		if tunnel {
 			writeError(w, 403, "ADB hanya bisa dibuka dari jaringan lokal.")
-			return
-		}
-		// Local requests need no login, so refuse those sent by other websites.
-		if o := r.Header.Get("Origin"); o != "" && !strings.HasSuffix(o, "://"+r.Host) {
-			writeError(w, 403, "Permintaan ditolak.")
 			return
 		}
 		if err := s.adb.Open(r.Context()); err != nil {
