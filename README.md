@@ -30,7 +30,7 @@ After a factory reset, connect the STB to Wi-Fi, open ADB from its settings menu
 ./scripts/stb/restore.sh 192.168.110.155
 ```
 
-The script installs everything, reboots the STB, and checks that Sawang and the tunnel come back by themselves. It needs three files that are not in git: `tmp/cf/cloudflared-stb-arm`, `tmp/tunnel-token` and `tmp/boot-apk/SawangBoot.apk`.
+The script installs everything, reboots the STB, and checks that Sawang and the tunnel come back by themselves. It also enables the **Buka ADB** button. It needs three files that are not in git: `tmp/cf/cloudflared-stb-arm`, `tmp/tunnel-token` and `tmp/boot-apk/SawangBoot.apk`. Back up `tmp/boot-apk/` and the token.
 
 To record to a USB drive, open **Setelan > Rekaman** afterwards, choose **Ganti folder**, and pick the drive's shortcut.
 
@@ -40,7 +40,12 @@ The STB closes ADB every time it restarts. On the home network, open **Setelan >
 
 After a factory reset the app is gone, so enter the code by hand: **Pengaturan > Tambah > Pengaturan Lanjutan**, enter `80038828`, and select OK four times.
 
-The app's source is in `scripts/stb/apk`. `scripts/stb/build-apk.sh` builds it with the JDK and Android build tools in `.toolchain/`. Keep `tmp/boot-apk/sawang.keystore`: Android accepts an update only if it has the same signature.
+The app's source is in `scripts/stb/apk`. `scripts/stb/build-apk.sh` builds it with the JDK and Android build tools in `.toolchain/`. Keep `tmp/boot-apk/sawang.keystore` and `tmp/boot-apk/keystore-password.txt`: Android accepts an update only if it has the same signature.
+
+## Access
+
+- The local network needs no login. Requests through a Cloudflare Tunnel need the password. Five attempts per address are allowed in five minutes, and a password change ends all sessions.
+- API requests sent by other websites are refused. A proxy in front of Sawang must keep the `Host` header or send `X-Forwarded-Host`.
 
 ## Release binaries
 
