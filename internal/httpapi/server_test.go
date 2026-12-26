@@ -532,3 +532,33 @@ func TestResolveSrcTunnelSubStream(t *testing.T) {
 		t.Fatalf("unknown camera: %q", got)
 	}
 }
+
+func TestTunnelUserCanManageRecordingFolder(t *testing.T) {
+	_, ts, dir := newTestServer(t)
+	cf := map[string]string{"CF-Connecting-IP": "1.2.3.4"}
+	for _, path := range []string{"/api/fs/dirs", "/api/recordings/usage"} {
+		if res, _ := doReq(t, "GET", ts.URL+path, nil, cf); res.StatusCode != 401 {
+			t.Fatalf("%s without login = %d, want 401", path, res.StatusCode)
+		}
+	}
+	res, _ := doReq(t, "POST", ts.URL+"/api/auth/setup", map[string]any{"password": "rahasia1"}, cf)
+	cf["Cookie"] = strings.SplitN(res.Header.Get("Set-Cookie"), ";", 2)[0]
+	if res, data := doReq(t, "POST", ts.URL+"/api/fs/mkdir", map[string]any{"parent": dir, "name": "usb"}, cf); res.StatusCode != 200 {
+		t.Fatalf("mkdir = %d %s", res.StatusCode, data)
+	}
+	if res, data := doReq(t, "GET", ts.URL+"/api/fs/dirs?path="+dir, nil, cf); res.StatusCode != 200 || !strings.Contains(string(data), `"name":"usb"`) {
+		t.Fatalf("dirs = %d %s", res.StatusCode, data)
+	}
+	next := map[string]any{"dir": filepath.Join(dir, "usb"), "maxDays": 14, "maxGB": 100, "segmentMinutes": 5, "cameras": []any{}}
+	if res, data := doReq(t, "PUT", ts.URL+"/api/recordings/settings", next, cf); res.StatusCode != 200 {
+		t.Fatalf("settings = %d %s", res.StatusCode, data)
+	}
+	_, data := doReq(t, "GET", ts.URL+"/api/recordings/settings", nil, cf)
+	if got := decode(t, data); got["dir"] != next["dir"] || got["maxGB"] != 100.0 || got["maxDays"] != 14.0 {
+		t.Fatalf("saved settings = %v", got)
+	}
+	_, data = doReq(t, "GET", ts.URL+"/api/recordings/usage", nil, cf)
+	if got := decode(t, data); got["limitBytes"] != 100e9 || got["folderOk"] != true {
+		t.Fatalf("usage = %v", got)
+	}
+}

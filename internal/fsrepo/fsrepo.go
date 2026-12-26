@@ -2,11 +2,14 @@
 package fsrepo
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"runtime"
 	"sort"
 	"strings"
+
+	"sawang/internal/disk"
 )
 
 type DirEntry struct {
@@ -36,11 +39,7 @@ type Error struct {
 func (e *Error) Error() string { return e.Message }
 
 func isWritable(p string) bool {
-	st, err := os.Stat(p)
-	if err != nil {
-		return false
-	}
-	return st.Mode().Perm()&0o200 != 0
+	return disk.Writable(p)
 }
 
 func homeDir() string {
@@ -96,7 +95,12 @@ func ListDirs(input string) (Listing, error) {
 	}
 	sort.Slice(dirs, func(i, j int) bool { return dirs[i].Name < dirs[j].Name })
 	shortcuts := make([]Shortcut, 0, 3)
-	for _, s := range []Shortcut{{Name: "Root", Path: "/"}, {Name: "Volumes", Path: "/Volumes"}, {Name: "Home", Path: homeDir()}} {
+	candidates := make([]Shortcut, 0, 4)
+	for _, m := range disk.Drives() {
+		candidates = append(candidates, Shortcut{Name: fmt.Sprintf("USB %d GB", m.Total/1_000_000_000), Path: m.Path})
+	}
+	candidates = append(candidates, Shortcut{Name: "Root", Path: "/"}, Shortcut{Name: "Volumes", Path: "/Volumes"}, Shortcut{Name: "Home", Path: homeDir()})
+	for _, s := range candidates {
 		if st, err := os.Stat(s.Path); err != nil || !st.IsDir() {
 			continue
 		}

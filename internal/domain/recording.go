@@ -169,6 +169,26 @@ type SegmentMeta struct {
 	Bytes     int64
 }
 
+// OldestToFree picks the oldest segments that together free at least need bytes.
+// It returns nothing when all of them would not be enough.
+func OldestToFree(segments []SegmentMeta, need int64) []int64 {
+	sorted := make([]SegmentMeta, len(segments))
+	copy(sorted, segments)
+	sort.SliceStable(sorted, func(i, j int) bool { return sorted[i].StartedAt < sorted[j].StartedAt })
+	var out []int64
+	for _, s := range sorted {
+		if need <= 0 {
+			break
+		}
+		out = append(out, s.ID)
+		need -= s.Bytes
+	}
+	if need > 0 {
+		return nil
+	}
+	return out
+}
+
 func RetentionVictims(segments []SegmentMeta, nowMs int64, maxDays, maxGB int) []int64 {
 	maxAgeMs := int64(maxDays) * 86_400_000
 	maxBytes := int64(maxGB) * 1_000_000_000

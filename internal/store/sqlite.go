@@ -262,6 +262,30 @@ func (s *Store) ListAllSegments() ([]SegmentRow, error) {
 	return out, rows.Err()
 }
 
+type CameraBytes struct {
+	Dir    string
+	Camera string
+	Bytes  int64
+}
+
+// UsageByCamera sums recording sizes per folder and camera.
+func (s *Store) UsageByCamera() ([]CameraBytes, error) {
+	rows, err := s.db.Query("SELECT dir, camera, SUM(bytes) FROM recordings GROUP BY dir, camera")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []CameraBytes
+	for rows.Next() {
+		var u CameraBytes
+		if err := rows.Scan(&u.Dir, &u.Camera, &u.Bytes); err != nil {
+			return nil, err
+		}
+		out = append(out, u)
+	}
+	return out, rows.Err()
+}
+
 func (s *Store) GetSegment(id int64) (*SegmentRow, error) {
 	row, err := scanSegment(s.db.QueryRow("SELECT "+segmentCols+" FROM recordings WHERE id = ?", id))
 	if errors.Is(err, sql.ErrNoRows) {

@@ -498,10 +498,6 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request, urlPath string
 			writeError(w, 405, "Metode tidak didukung.")
 		}
 	case urlPath == "/api/fs/dirs" && r.Method == http.MethodGet:
-		if tunnel {
-			writeError(w, 403, "Fitur ini hanya tersedia dari jaringan lokal.")
-			return
-		}
 		listing, err := fsrepo.ListDirs(r.URL.Query().Get("path"))
 		if err != nil {
 			status, msg := statusError(err)
@@ -510,10 +506,6 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request, urlPath string
 		}
 		writeJSON(w, 200, listing)
 	case urlPath == "/api/fs/mkdir" && r.Method == http.MethodPost:
-		if tunnel {
-			writeError(w, 403, "Fitur ini hanya tersedia dari jaringan lokal.")
-			return
-		}
 		body, err := readJSON(r)
 		if err != nil {
 			writeError(w, 400, err.Error())
@@ -545,24 +537,7 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request, urlPath string
 				writeError(w, 400, err.Error())
 				return
 			}
-			var input any = body
-			if tunnel {
-				m := asObject(body)
-				if m == nil {
-					writeError(w, 400, "Data tidak valid.")
-					return
-				}
-				cur := s.rec.Settings()
-				merged := map[string]any{
-					"dir": cur.Dir, "maxDays": cur.MaxDays, "maxGB": cur.MaxGB,
-					"segmentMinutes": cur.SegmentMinutes, "cameras": cur.Cameras,
-				}
-				if camsValue, ok := m["cameras"]; ok {
-					merged["cameras"] = camsValue
-				}
-				input = merged
-			}
-			next, err := s.rec.UpdateSettings(input)
+			next, err := s.rec.UpdateSettings(body)
 			if err != nil {
 				status, msg := statusError(err)
 				writeError(w, status, msg)
@@ -582,6 +557,13 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request, urlPath string
 		} else {
 			s.handleBrandingWrite(w, r)
 		}
+	case urlPath == "/api/recordings/usage" && r.Method == http.MethodGet:
+		usage, err := s.recd.Usage()
+		if err != nil {
+			writeError(w, 500, "Gagal memuat pemakaian penyimpanan.")
+			return
+		}
+		writeJSON(w, 200, usage)
 	case urlPath == "/api/recordings/status" && r.Method == http.MethodGet:
 		writeJSON(w, 200, map[string]any{"settings": s.rec.Settings(), "cameras": s.recd.Status()})
 	case urlPath == "/api/update/status" && r.Method == http.MethodGet:

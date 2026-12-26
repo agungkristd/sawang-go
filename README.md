@@ -31,6 +31,8 @@ After a factory reset, connect the STB to Wi-Fi, open ADB from its settings menu
 
 The script installs everything, reboots the STB, and checks that Sawang and the tunnel come back by themselves. It needs three files that are not in git: `tmp/cf/cloudflared-stb-arm`, `tmp/tunnel-token` and `tmp/boot-apk/SawangBoot.apk`.
 
+To record to a USB drive, open **Setelan rekaman** afterwards, choose **Ganti folder**, and pick the drive's shortcut.
+
 ## Release binaries
 
 Build all release artifacts into `dist/` without Docker:

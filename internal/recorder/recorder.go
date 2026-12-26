@@ -22,12 +22,6 @@ import (
 	"sawang/internal/stream"
 )
 
-// minFreeBytes is the free disk space required before opening a new segment.
-const minFreeBytes = 512 << 20
-
-// diskFreeBytes is indirected so tests can simulate a full disk.
-var diskFreeBytes = diskFreeBytesImpl
-
 type State struct {
 	State string `json:"state"`
 	Error string `json:"error,omitempty"`
@@ -51,6 +45,8 @@ type Service struct {
 	wg       sync.WaitGroup
 	workerWG sync.WaitGroup
 	once     sync.Once
+
+	spaceMu sync.Mutex
 
 	eventMu sync.Mutex
 	events  map[chan struct{}]struct{}
@@ -140,6 +136,12 @@ func (s *Service) setState(name, state, errMsg string) {
 	s.mu.Unlock()
 }
 
+func (s *Service) hasError(name string) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.states[name].State == "error"
+}
+
 func (s *Service) dropState(name string) {
 	s.mu.Lock()
 	delete(s.states, name)
@@ -197,6 +199,14 @@ func (s *Service) Sync() {
 	s.mu.Unlock()
 }
 
+// prepare readies dir for a new segment.
+func (s *Service) prepare(dir string) error {
+	if err := s.checkFolder(dir); err != nil {
+		return err
+	}
+	return s.makeRoom(dir)
+}
+
 func contains(list []string, v string) bool {
 	for _, x := range list {
 		if x == v {
@@ -221,7 +231,7 @@ func (s *Service) runWorker(ctx context.Context, name string) {
 		}
 		ch := cs.SubscribeSamples()
 		s.setState(name, "connecting", "")
-		writer := &segmentWriter{cam: name, st: s.st, repo: s.repo, onSegment: s.notifySegment}
+		writer := &segmentWriter{cam: name, st: s.st, repo: s.repo, onSegment: s.notifySegment, prepare: s.prepare}
 		for {
 			select {
 			case <-ctx.Done():
@@ -238,10 +248,14 @@ func (s *Service) runWorker(ctx context.Context, name string) {
 				sps, pps := cs.SPS(), cs.PPS()
 				audio := cs.Audio()
 				if err := writer.Write(sample, sps, pps, audio); err != nil {
+					// Drop the broken file; the next keyframe tries a new one, which
+					// works again once the drive is back.
+					_ = writer.finalize()
 					s.setState(name, "error", err.Error())
 				} else if writer.active {
 					s.setState(name, "recording", "")
-				} else {
+				} else if !s.hasError(name) {
+					// Keep an error visible until a segment really opens.
 					s.setState(name, "connecting", "")
 				}
 			}
@@ -264,6 +278,7 @@ type segmentWriter struct {
 	st        *store.Store
 	repo      *configrepo.Repo
 	onSegment func()
+	prepare   func(dir string) error // checks the folder and its free space
 	active    bool
 	dir       string
 	rel       string
@@ -298,12 +313,14 @@ func (w *segmentWriter) open(sps, pps []byte, audio *mp4.AudioConfig) error {
 	dir := recordingsDir(w.repo, settings.Dir)
 	now := time.Now()
 	date, clock := stamp(now)
+	if w.prepare != nil {
+		if err := w.prepare(dir); err != nil {
+			return err
+		}
+	}
 	base := filepath.Join(dir, w.cam, date)
 	if err := os.MkdirAll(base, 0o755); err != nil {
 		return errors.New("Gagal membuat folder rekaman.")
-	}
-	if free, ok := diskFreeBytes(base); ok && free < minFreeBytes {
-		return errors.New("Ruang penyimpanan hampir penuh.")
 	}
 	rel := filepath.Join(w.cam, date, clock+".mp4")
 	abs := filepath.Join(dir, rel)
@@ -480,7 +497,8 @@ func (w *segmentWriter) finalize() error {
 		if err != nil {
 			return err
 		}
-		_, copyErr := io.Copy(out, in)
+		// A failed write can leave extra bytes that the header does not describe.
+		_, copyErr := io.CopyN(out, in, w.totalBytes)
 		_ = in.Close()
 		if copyErr != nil {
 			return copyErr
@@ -490,7 +508,7 @@ func (w *segmentWriter) finalize() error {
 			if err != nil {
 				return err
 			}
-			_, aErr := io.Copy(out, ain)
+			_, aErr := io.CopyN(out, ain, w.audioBytes)
 			_ = ain.Close()
 			return aErr
 		}
@@ -561,7 +579,17 @@ func (s *Service) Sweep() {
 	settings := s.st.GetSettings()
 	metas := make([]domain.SegmentMeta, 0, len(rows))
 	byID := make(map[int64]store.SegmentRow, len(rows))
+	mounted := make(map[string]bool)
 	for _, r := range rows {
+		// Keep the rows of a removed drive: its files are still on it.
+		ok, seen := mounted[r.Dir]
+		if !seen {
+			ok = isDir(r.Dir)
+			mounted[r.Dir] = ok
+		}
+		if !ok {
+			continue
+		}
 		metas = append(metas, domain.SegmentMeta{ID: r.ID, StartedAt: r.StartedAt, Bytes: r.Bytes})
 		byID[r.ID] = r
 	}
@@ -571,14 +599,8 @@ func (s *Service) Sweep() {
 		if !ok {
 			continue
 		}
-		if domain.IsSafeRelPath(row.Path) {
-			root, err := filepath.Abs(row.Dir)
-			if err == nil {
-				abs, err := filepath.Abs(filepath.Join(root, row.Path))
-				if err == nil && strings.HasPrefix(abs, root+string(filepath.Separator)) {
-					_ = os.Remove(abs)
-				}
-			}
+		if path, ok := segmentPath(row); ok {
+			_ = os.Remove(path)
 		}
 		_ = s.st.DeleteSegment(id)
 	}
