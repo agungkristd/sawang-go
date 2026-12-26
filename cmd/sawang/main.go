@@ -18,6 +18,7 @@ import (
 
 func main() {
 	useFallbackDNS()
+	useAndroidTimezone()
 	cfg := config.Load()
 	srv, err := httpapi.New(cfg)
 	if err != nil {
