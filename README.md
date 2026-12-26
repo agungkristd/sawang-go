@@ -18,6 +18,8 @@ Configuration is controlled with environment variables:
 - `PORT`: HTTP port, default `8080`.
 - `TZ`: timezone for recording folder and file names. The default is the system timezone; on Android, the timezone set on the device.
 - `SAWANG_ALLOWED_HOSTS`: own domains, comma separated, that open Sawang on the home network without the tunnel. IP addresses and local names always work.
+- `SAWANG_PASSWORD`: login password for tunnel access. If it is not set, the first visitor through the tunnel creates one.
+- `SAWANG_PTZ_HELPER`: optional PTZ helper program.
 - `SAWANG_DATA_DIR`: data directory. By default Sawang uses `sawang-data` next to the executable.
 
 The data directory contains `go2rtc.yaml`, recordings, snapshots, and the local database. Camera stream sources are stored in the `streams:` section of `go2rtc.yaml` and can also be edited through the web UI.
