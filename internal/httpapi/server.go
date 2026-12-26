@@ -28,12 +28,17 @@ import (
 	"sawang/internal/scan"
 	"sawang/internal/store"
 	"sawang/internal/stream"
+	"sawang/internal/update"
 	"sawang/internal/webapp"
 	"sawang/internal/ws"
 )
 
 // Version is the Go port version reported by GET /api/version.
 const Version = "1.0.0"
+
+// BuildSHA is stamped at release build time via
+// -ldflags "-X sawang/internal/httpapi.BuildSHA=<sha>". Dev builds stay "dev".
+var BuildSHA = "dev"
 
 type Server struct {
 	cfg       config.Config
@@ -49,6 +54,7 @@ type Server struct {
 	recd      *recorder.Service
 	limiter   *loginLimiter
 	previewMu sync.Mutex
+	upd       *update.Service
 }
 
 func New(cfg config.Config) (*Server, error) {
@@ -64,6 +70,8 @@ func New(cfg config.Config) (*Server, error) {
 	streamMgr := stream.NewManager(repo)
 	recSvc := recorder.New(st, repo, streamMgr)
 	recSvc.Sync()
+	upd := update.New(BuildSHA)
+	upd.StartAuto()
 	return &Server{
 		cfg:     cfg,
 		store:   st,
@@ -77,6 +85,7 @@ func New(cfg config.Config) (*Server, error) {
 		streams: streamMgr,
 		recd:    recSvc,
 		limiter: newLoginLimiter(),
+		upd:     upd,
 	}, nil
 }
 
@@ -225,7 +234,7 @@ func (s *Server) serveHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if urlPath == "/api/version" && r.Method == http.MethodGet {
-		writeJSON(w, 200, map[string]any{"version": Version})
+		writeJSON(w, 200, map[string]any{"version": Version, "sha": BuildSHA})
 		return
 	}
 
@@ -577,6 +586,17 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request, urlPath string
 		}
 	case urlPath == "/api/recordings/status" && r.Method == http.MethodGet:
 		writeJSON(w, 200, map[string]any{"settings": s.rec.Settings(), "cameras": s.recd.Status()})
+	case urlPath == "/api/update/status" && r.Method == http.MethodGet:
+		writeJSON(w, 200, s.upd.Status())
+	case urlPath == "/api/update/check" && r.Method == http.MethodPost:
+		if err := s.upd.Check(); err != nil {
+			writeError(w, 500, err.Error())
+			return
+		}
+		writeJSON(w, 200, s.upd.Status())
+	case urlPath == "/api/update/apply" && r.Method == http.MethodPost:
+		s.upd.Apply()
+		writeJSON(w, 200, s.upd.Status())
 	case urlPath == "/api/recordings" && r.Method == http.MethodGet:
 		res, err := s.rec.List(r.URL.Query().Get("camera"), r.URL.Query().Get("date"))
 		if err != nil {

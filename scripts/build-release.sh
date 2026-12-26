@@ -16,16 +16,18 @@ build_target() {
   out="$DIST/$name"
 
   if [ -n "$goarm" ]; then
-    env GOOS="$goos" GOARCH="$goarch" GOARM="$goarm" CGO_ENABLED=0 \
-      "$GO" build -buildvcs=false -trimpath -ldflags="-s -w" -o "$out" ./cmd/sawang
+      env GOOS="$goos" GOARCH="$goarch" GOARM="$goarm" CGO_ENABLED=0 \
+      "$GO" build -buildvcs=false -trimpath -ldflags="$LDFLAGS" -o "$out" ./cmd/sawang
   else
     env GOOS="$goos" GOARCH="$goarch" CGO_ENABLED=0 \
-      "$GO" build -buildvcs=false -trimpath -ldflags="-s -w" -o "$out" ./cmd/sawang
+      "$GO" build -buildvcs=false -trimpath -ldflags="$LDFLAGS" -o "$out" ./cmd/sawang
   fi
   printf '%s %s bytes\n' "$name" "$(wc -c < "$out" | tr -d ' ')"
 }
 
 cd "$ROOT"
+SHA="$(git rev-parse --short HEAD 2>/dev/null || echo dev)"
+export LDFLAGS="-s -w -X sawang/internal/httpapi.BuildSHA=$SHA"
 build_target linux arm 7 sawang-linux-armv7
 build_target linux arm64 "" sawang-linux-arm64
 build_target linux amd64 "" sawang-linux-amd64
