@@ -19,7 +19,7 @@ die() { echo "ERROR: $*" >&2; exit 1; }
 stb() { adb -s "$IP:5555" shell "$@" < /dev/null | tr -d '\r'; }
 
 for f in "$BIN" "$BOOT" "$CLOUDFLARED" "$TOKEN" "$APK"; do
-  [ -s "$f" ] || die "missing $f (build the binary with scripts/build-release.sh)"
+  [ -s "$f" ] || die "missing $f (scripts/build-release.sh builds the binary, scripts/stb/build-apk.sh the APK)"
 done
 
 adb connect "$IP:5555" > /dev/null
@@ -87,4 +87,8 @@ wait_for() {
 }
 wait_for "Sawang on the LAN" "http://$IP:8090/api/health"
 wait_for "public tunnel" "$PUBLIC_URL/api/health"
+case "$(curl -s -m 10 "http://$IP:8090/api/adb" || true)" in
+  *'"supported":true'*) echo "ok: Buka ADB button" ;;
+  *) echo "WARNING: the Buka ADB button is not available; open ADB by hand if you need it" >&2 ;;
+esac
 echo "Restore complete: Sawang and the tunnel start by themselves."
