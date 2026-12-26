@@ -55,6 +55,7 @@ type Server struct {
 	previewMu sync.Mutex
 	upd       *update.Service
 	adb       *adb.Service
+	allowed   map[string]bool // domains that may reach the login-free local API
 }
 
 func New(cfg config.Config) (*Server, error) {
@@ -88,6 +89,7 @@ func New(cfg config.Config) (*Server, error) {
 		limiter: newLoginLimiter(),
 		upd:     upd,
 		adb:     adb.New(cfg.DataDir),
+		allowed: parseAllowedHosts(os.Getenv("SAWANG_ALLOWED_HOSTS")),
 	}, nil
 }
 
@@ -152,18 +154,6 @@ func statusError(err error) (int, string) {
 
 func isTunnel(r *http.Request) bool {
 	return r.Header.Get("CF-Connecting-IP") != ""
-}
-
-// fromOtherSite reports whether another website sent this request through the
-// user's browser. Local requests need no login, so such a page could otherwise
-// watch the cameras.
-func fromOtherSite(r *http.Request) bool {
-	origin := r.Header.Get("Origin")
-	if origin == "" {
-		return false
-	}
-	_, host, ok := strings.Cut(origin, "://")
-	return !ok || (host != r.Host && host != r.Header.Get("X-Forwarded-Host"))
 }
 
 func (s *Server) authed(r *http.Request) bool {
@@ -245,6 +235,11 @@ func (s *Server) serveHTTP(w http.ResponseWriter, r *http.Request) {
 
 	if strings.HasPrefix(urlPath, "/api/") && fromOtherSite(r) {
 		writeError(w, 403, "Permintaan ditolak.")
+		return
+	}
+	// Tunnel requests use a public domain, but need a login.
+	if strings.HasPrefix(urlPath, "/api/") && !tunnel && !isLocalHost(r.Host, s.allowed) {
+		writeError(w, 403, "Alamat ini tidak dikenal. Buka Sawang lewat alamat IP-nya.")
 		return
 	}
 	if urlPath == "/api/health" && r.Method == http.MethodGet {

@@ -17,6 +17,7 @@ Configuration is controlled with environment variables:
 
 - `PORT`: HTTP port, default `8080`.
 - `TZ`: timezone for recording folder and file names. The default is the system timezone; on Android, the timezone set on the device.
+- `SAWANG_ALLOWED_HOSTS`: own domains, comma separated, that open Sawang on the home network without the tunnel. IP addresses and local names always work.
 - `SAWANG_DATA_DIR`: data directory. By default Sawang uses `sawang-data` next to the executable.
 
 The data directory contains `go2rtc.yaml`, recordings, snapshots, and the local database. Camera stream sources are stored in the `streams:` section of `go2rtc.yaml` and can also be edited through the web UI.
@@ -46,6 +47,7 @@ The app's source is in `scripts/stb/apk`. `scripts/stb/build-apk.sh` builds it w
 
 - The local network needs no login. Requests through a Cloudflare Tunnel need the password. Five attempts per address are allowed in five minutes, and a password change ends all sessions.
 - API requests sent by other websites are refused. A proxy in front of Sawang must keep the `Host` header or send `X-Forwarded-Host`.
+- Requests without the tunnel must use an IP address, a local name, or a domain in `SAWANG_ALLOWED_HOSTS`. This stops websites that point their own domain at a local address (DNS rebinding).
 
 ## Release binaries
 
