@@ -71,7 +71,9 @@
   *, *::before, *::after { transition: background-color .16s ease, color .16s ease, border-color .16s ease, box-shadow .18s ease, opacity .14s ease, transform .18s cubic-bezier(.2, .8, .2, 1), border-radius .18s ease; }
   [hidden] { display: none !important; }
   html, body { margin: 0; }
-  html { background: var(--paper); }
+  /* No bounce past the top and bottom: it drags the sidebar and the header along.
+     Sideways stays on, because browsers turn off swipe to go back with it. */
+  html { background: var(--paper); overscroll-behavior-y: none; }
   body { background: var(--paper); color: var(--ink); font: 14px/1.45 var(--sans); min-height: 100vh; }
   h1, h2, p { margin: 0; }
   button, input { font: inherit; color: inherit; }
@@ -131,7 +133,6 @@
   .app-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   @media (min-width: 900px) { .app-main { min-height: 100vh; min-height: 100dvh; } }
   .mobile-bar { display: none; }
-  .own-pull { overscroll-behavior-y: none; }
   .pulling .app-main { transform: translate3d(0, var(--pull), 0); transition: none; }
   /* Fills the gap between the header and the content that moved down. */
   .pull-refresh { position: fixed; top: 0; left: 84px; right: 0; z-index: 2; display: flex; align-items: center; justify-content: center; height: var(--pull); overflow: hidden; pointer-events: none; transition: none; }
@@ -228,32 +229,28 @@
   .live-label svg { flex: none; margin-right: 7px; color: var(--accent); }
   @media (min-width: 761px) { .live-label + .grid { padding-top: 12px; } }
   @media (max-width: 760px) { .live-label { display: none; } }
-  .grid { display: grid; grid-template-columns: 1fr; grid-gap: 14px; gap: 14px; padding: 14px 12px 32px; align-items: start; }
+  .grid { display: grid; grid-template-columns: 1fr; grid-gap: 8px; gap: 8px; padding: 14px 12px 32px; align-items: start; }
    @media (min-width: 900px) {
-     .grid { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); grid-gap: 18px; gap: 18px; padding: 18px 22px 36px; }
+     .grid { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); padding: 18px 22px 36px; }
    }
 
   .cam { background: var(--surface); border: 1px solid var(--glass-border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--glass-shadow); }
   .cam.zoomed { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-  .cam:fullscreen { display: flex; flex-direction: column; background: #000; border: 0; border-radius: 0; box-shadow: none; }
-  .cam:-webkit-full-screen { display: flex; flex-direction: column; background: #000; border: 0; border-radius: 0; box-shadow: none; }
+  .cam.is-full { display: flex; flex-direction: column; background: #000; border: 0; border-radius: 0; box-shadow: none; }
+  .cam.in-page { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 200; }
+  body.cam-full { overflow: hidden; }
   .stage { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; touch-action: pan-y; }
   .cam.zoomed .stage { touch-action: none; }
-  .cam:fullscreen .stage { flex: 1; aspect-ratio: auto; }
-  .cam:-webkit-full-screen .stage { flex: 1; aspect-ratio: auto; }
-  .cam.mse:fullscreen { justify-content: center; align-items: center; }
-  .cam.mse:-webkit-full-screen { justify-content: center; align-items: center; }
-  .cam.mse:fullscreen .stage { flex: none; width: 100vw; max-width: 177.7778vh; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; height: auto; margin: auto; }
-  .cam.mse:-webkit-full-screen .stage { flex: none; width: 100vw; max-width: 177.7778vh; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; height: auto; margin: auto; }
+  .cam.is-full .stage { flex: 1; aspect-ratio: auto; }
+  .cam.mse.is-full { justify-content: center; align-items: center; }
+  .cam.mse.is-full .stage { flex: none; width: 100vw; max-width: 177.7778vh; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; height: auto; margin: auto; }
   .cam.zoomed .stage { cursor: grab; }
   .cam.dragging .stage { cursor: grabbing; }
   .stage video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; transform-origin: center center; transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
   .cam.dragging .stage video { transition: none; }
   .cam.mse .stage video { object-fit: fill; }
-  .cam:fullscreen .stage video { object-fit: contain; }
-  .cam:-webkit-full-screen .stage video { object-fit: contain; }
-  .cam.mse:fullscreen .stage video { object-fit: fill; }
-  .cam.mse:-webkit-full-screen .stage video { object-fit: fill; }
+  .cam.is-full .stage video { object-fit: contain; }
+  .cam.mse.is-full .stage video { object-fit: fill; }
 
   .overlay { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; background: linear-gradient(rgba(0, 0, 0, .34), rgba(0, 0, 0, 0) 64%); pointer-events: none; }
   .overlay > * { pointer-events: auto; }
@@ -324,6 +321,19 @@
   .ptz [data-dir="down-left"] { grid-area: 3 / 1; }
   .ptz [data-dir="down"] { grid-area: 3 / 2; }
   .ptz [data-dir="down-right"] { grid-area: 3 / 3; }
+  /* Full screen: the video fills the screen, so the controls float over it.
+     Bottom right, because cameras print the time at the bottom left. */
+  .cam.is-full .cam-bar { position: absolute; right: 0; right: env(safe-area-inset-right, 0px); bottom: 0; bottom: env(safe-area-inset-bottom, 0px); z-index: 3; flex-direction: row; flex-wrap: nowrap; align-items: center; padding: 16px; border: 0; background: transparent; }
+  .cam.is-full .detail, .cam.is-full .edit, .cam.is-full .del { display: none; }
+  .cam.is-full .bar-right { width: auto; margin-left: 0; }
+  .cam.is-full .zoomctl { position: static; overflow: hidden; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; }
+  .cam.is-full .zoomctl button { height: 40px; border-color: rgba(255, 255, 255, .16); color: #fff; }
+  .cam.is-full .bar-right .btn { height: 42px; min-height: 42px; }
+  .cam.is-full .ptz { position: absolute; right: 16px; bottom: 70px; padding: 8px; border-radius: 22px; }
+  .cam.is-full .zoomctl, .cam.is-full .ptz, .cam.is-full .ptz-toggle[aria-expanded="false"] { background: rgba(15, 20, 22, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
+  .cam.is-full .ptz-toggle[aria-expanded="false"], .cam.is-full .ptz button:not(.active) { border-color: rgba(255, 255, 255, .22); color: #fff; }
+  .cam.is-full .ptz button:not(.active) { background: rgba(255, 255, 255, .12); box-shadow: none; }
+  .cam.is-full .zoomctl button:hover, .cam.is-full .ptz button:not(.active):hover, .cam.is-full .ptz-toggle[aria-expanded="false"]:hover { background: rgba(255, 255, 255, .22); }
 
   .empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 64px 20px; text-align: center; max-width: 400px; margin: 0 auto; }
   .empty h2 { font-size: 18px; }
@@ -672,12 +682,13 @@
   @supports not (aspect-ratio: 16 / 9) {
     .stage, .preview-cam, .pb-stage { padding-top: 56.25%; }
     .stage > video, .preview-cam > video, .pb-stage > video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-    .cam:fullscreen .stage, .cam-playback:fullscreen .pb-stage { padding-top: 0; }
-    .cam:fullscreen .stage > video, .cam-playback:fullscreen .pb-stage > video { position: static; }
-    .cam:-webkit-full-screen .stage, .cam-playback:-webkit-full-screen .pb-stage { padding-top: 0; }
-    .cam:-webkit-full-screen .stage > video, .cam-playback:-webkit-full-screen .pb-stage > video { position: static; }
-    .cam.mse:fullscreen .stage { height: 56.25vw; max-height: 100vh; }
-    .cam.mse:-webkit-full-screen .stage { height: 56.25vw; max-height: 100vh; }
+    .cam.is-full .stage { padding-top: 0; }
+    .cam.is-full .stage > video { position: static; }
+    .cam-playback:fullscreen .pb-stage { padding-top: 0; }
+    .cam-playback:fullscreen .pb-stage > video { position: static; }
+    .cam-playback:-webkit-full-screen .pb-stage { padding-top: 0; }
+    .cam-playback:-webkit-full-screen .pb-stage > video { position: static; }
+    .cam.mse.is-full .stage { height: 56.25vw; max-height: 100vh; }
     .player:not(.cam-playback) { position: relative; padding-top: 56.25%; }
     .player:not(.cam-playback) > video { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - 48px); }
     .player:not(.cam-playback):fullscreen { padding-top: 0; }
