@@ -121,6 +121,10 @@ Adjust the binary name for the target architecture. Edit `/etc/systemd/system/sa
 journalctl -u sawang -f
 ```
 
+## V380 cameras
+
+V380 cameras without RTSP or ONVIF are read directly on port 8800, with live video, recording, and PTZ. The scan finds them and fills in the camera ID, which is also the username. Audio, H.265, and encrypted (newer) models are not supported. Let only one server read a V380 camera: two at the same time slow it down.
+
 ## EZVIZ PTZ helper
 
 `scripts/adapters/ezviz.py` is included as an optional EZVIZ PTZ adapter. Python dependencies are intentionally not vendored. To use it, copy the adapter beside the deployed binary and install its dependencies in `/opt/sawang/.venv`, or set `SAWANG_PYTHON` to the Python executable:

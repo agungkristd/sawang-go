@@ -178,7 +178,7 @@ func RtspURL(c CameraForm, path string) string {
 	return fmt.Sprintf("rtsp://%s%s:%d%s", auth, c.IP, c.Port, path)
 }
 
-var urlCredsRE = regexp.MustCompile(`(?i)^(rtsps?://)[^@/]+@`)
+var urlCredsRE = regexp.MustCompile(`(?i)^((?:rtsps?|http)://)[^@/]+@`)
 var urlAuthorityRE = regexp.MustCompile(`(?i)^(rtsps?://)([^/]*)`)
 
 func MaskURL(raw string) string {

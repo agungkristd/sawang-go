@@ -60,6 +60,9 @@ func TestRtspURLAndCreds(t *testing.T) {
 	if got := MaskURL("rtsp://admin:secret@192.168.110.170:554/x"); got != "rtsp://***@192.168.110.170:554/x" {
 		t.Fatalf("maskUrl = %q", got)
 	}
+	if got := MaskURL("http://12345678:secret@127.0.0.1:1986/v380/192.168.110.121"); got != "http://***@127.0.0.1:1986/v380/192.168.110.121" {
+		t.Fatalf("maskUrl v380 = %q", got)
+	}
 	if got := MaskURL("rtsp://192.168.110.170:554/x"); got != "rtsp://192.168.110.170:554/x" {
 		t.Fatalf("maskUrl plain = %q", got)
 	}

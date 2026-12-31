@@ -1,4 +1,4 @@
-// Package stream runs one RTSP consumer per camera and fans out fMP4/HLS/sample data.
+// Package stream runs one connection per camera and fans out fMP4/HLS/sample data.
 package stream
 
 import (
@@ -9,6 +9,7 @@ import (
 	"sawang/internal/configrepo"
 	"sawang/internal/mp4"
 	"sawang/internal/rtsp"
+	"sawang/internal/v380"
 )
 
 const (
@@ -198,6 +199,22 @@ func validName(name string) bool {
 	return true
 }
 
+// source is an open camera connection.
+type source interface {
+	SPS() []byte
+	PPS() []byte
+	Audio() *rtsp.AudioInfo
+	ReadSamples(ctx context.Context, emit func(rtsp.Sample)) error
+	Close() error
+}
+
+func dial(rawURL string, timeout time.Duration) (source, error) {
+	if cam, ok := v380.ParseURL(rawURL); ok {
+		return v380.Dial(cam, timeout)
+	}
+	return rtsp.Dial(rawURL, timeout)
+}
+
 func (s *CameraStream) run(ctx context.Context) {
 	for {
 		select {
@@ -215,7 +232,7 @@ func (s *CameraStream) run(ctx context.Context) {
 			}
 			rawURL = sources[0]
 		}
-		client, err := rtsp.Dial(rawURL, 8*time.Second)
+		client, err := dial(rawURL, 8*time.Second)
 		if err != nil {
 			time.Sleep(2 * time.Second)
 			continue

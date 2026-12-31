@@ -20,6 +20,7 @@ import (
 	"sawang/internal/domain"
 	"sawang/internal/onvif"
 	"sawang/internal/store"
+	"sawang/internal/v380"
 )
 
 type Result struct {
@@ -470,6 +471,18 @@ func onvifSupported(meta domain.CameraMeta) bool {
 func (s *Service) Command(name, dir, action string, speed int) Result {
 	if !domain.IsValidPtz(dir, action) {
 		return Result{OK: false, Error: "Perintah tidak valid."}
+	}
+	if sources := s.cfg.Sources(name); len(sources) > 0 {
+		if cam, ok := v380.ParseURL(sources[0]); ok {
+			var x, y float64
+			if action == "start" {
+				x, y = domain.VelocityFor(dir)
+			}
+			if err := v380.Move(cam.IP, x, y); err != nil {
+				return Result{OK: false, Error: domain.StreamError(err.Error())}
+			}
+			return Result{OK: true}
+		}
 	}
 	spd := 4
 	if speed >= 1 && speed <= 7 {

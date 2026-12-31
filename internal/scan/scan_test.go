@@ -3,6 +3,7 @@ package scan
 import (
 	"slices"
 	"testing"
+	"time"
 )
 
 func TestParseDiscoveryResponse(t *testing.T) {
@@ -13,6 +14,14 @@ func TestParseDiscoveryResponse(t *testing.T) {
 	}
 	if ParseDiscoveryResponse("<xml/>", "1.2.3.4") != nil {
 		t.Fatal("missing XAddrs should return nil")
+	}
+}
+
+func TestLiveHostsKeepsDevicesThatRefuseTheConnection(t *testing.T) {
+	// 192.0.2.1 is reserved for documentation: nothing answers there.
+	live := LiveHosts([]string{"127.0.0.1", "192.0.2.1"}, 400*time.Millisecond)
+	if !slices.Equal(live, []string{"127.0.0.1"}) {
+		t.Fatalf("live = %v", live)
 	}
 }
 

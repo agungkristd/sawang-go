@@ -31,6 +31,7 @@ import (
 	"sawang/internal/store"
 	"sawang/internal/stream"
 	"sawang/internal/update"
+	"sawang/internal/v380"
 	"sawang/internal/webapp"
 	"sawang/internal/ws"
 )
@@ -398,18 +399,14 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request, urlPath string
 	case urlPath == "/api/meta":
 		writeJSON(w, 200, s.cams.Meta())
 	case urlPath == "/api/scan":
-		res, err := scan.ScanNetwork(r.Context())
-		if err != nil {
-			writeError(w, 500, "Gagal memindai jaringan.")
-			return
-		}
+		res := scan.ScanNetwork()
 		hostToName := map[string]string{}
 		if streams, _, err := s.repo.Streams(); err == nil {
 			for name, sources := range streams {
 				if !domain.IsCameraStream(name) || len(sources) == 0 {
 					continue
 				}
-				if host := hostFromRTSP(sources[0]); host != "" {
+				if host := cameraHost(sources[0]); host != "" {
 					hostToName[host] = name
 				}
 			}
@@ -698,7 +695,10 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request, urlPath string
 	}
 }
 
-func hostFromRTSP(raw string) string {
+func cameraHost(raw string) string {
+	if cam, ok := v380.ParseURL(raw); ok {
+		return cam.IP
+	}
 	idx := strings.Index(raw, "://")
 	if idx < 0 {
 		return ""

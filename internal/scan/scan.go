@@ -2,25 +2,31 @@
 package scan
 
 import (
-	"context"
 	"crypto/rand"
+	"errors"
 	"fmt"
 	"net"
 	"net/url"
 	"regexp"
+	"slices"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
+
+	"sawang/internal/v380"
 )
 
-var Ports = []int{554, 80, 443, 8000, 2020, 8080, 8554, 8899}
+var Ports = []int{554, 80, 443, 8000, 2020, 8080, 8554, 8899, v380.Port}
 
 type Device struct {
 	IP      string `json:"ip"`
 	Ports   []int  `json:"ports"`
 	Onvif   bool   `json:"onvif"`
 	Xaddr   string `json:"xaddr,omitempty"`
+	V380    uint32 `json:"v380,omitempty"` // camera ID
 	Existing string `json:"existing,omitempty"`
 }
 
@@ -177,10 +183,7 @@ func WSDiscovery(timeout time.Duration) []Device {
 }
 
 func TCPOpen(ip string, port int, timeout time.Duration) bool {
-	if timeout <= 0 {
-		timeout = 300 * time.Millisecond
-	}
-	conn, err := net.DialTimeout("tcp", net.JoinHostPort(ip, fmt.Sprintf("%d", port)), timeout)
+	conn, err := net.DialTimeout("tcp", net.JoinHostPort(ip, strconv.Itoa(port)), timeout)
 	if err != nil {
 		return false
 	}
@@ -188,90 +191,79 @@ func TCPOpen(ip string, port int, timeout time.Duration) bool {
 	return true
 }
 
-func TCPScan(hosts []string, ports []int, timeout time.Duration, concurrency int) map[string][]int {
-	if len(ports) == 0 {
-		ports = Ports
-	}
-	if concurrency <= 0 {
-		concurrency = 128
-	}
-	type task struct {
-		ip   string
-		port int
-	}
-	tasks := make(chan task)
-	var mu sync.Mutex
-	out := map[string][]int{}
+// Slow Wi-Fi needs time to find a device and to repeat a lost packet.
+const scanWait = 2500 * time.Millisecond
+
+// inPool runs fn for every index below n, with at most size at the same time.
+func inPool(n, size int, fn func(i int)) {
 	var wg sync.WaitGroup
-	workers := concurrency
-	if workers > len(hosts)*len(ports) {
-		workers = len(hosts) * len(ports)
+	slots := make(chan struct{}, size)
+	for i := range n {
+		slots <- struct{}{}
+		wg.Go(func() {
+			fn(i)
+			<-slots
+		})
 	}
-	if workers < 1 {
-		return out
-	}
-	for range workers {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			for t := range tasks {
-				// Wi-Fi cameras drop packets: give RTSP time for one SYN retransmit.
-				wait := timeout
-				if t.port == 554 {
-					wait = max(wait, 1500*time.Millisecond)
-				}
-				if TCPOpen(t.ip, t.port, wait) {
-					mu.Lock()
-					out[t.ip] = append(out[t.ip], t.port)
-					mu.Unlock()
-				}
-			}
-		}()
-	}
-	for _, ip := range hosts {
-		for _, port := range ports {
-			tasks <- task{ip: ip, port: port}
-		}
-	}
-	close(tasks)
 	wg.Wait()
+}
+
+// LiveHosts returns the addresses that answer, also when they refuse the connection.
+func LiveHosts(hosts []string, wait time.Duration) []string {
+	var mu sync.Mutex
+	var live []string
+	inPool(len(hosts), 256, func(i int) {
+		conn, err := net.DialTimeout("tcp", net.JoinHostPort(hosts[i], "554"), wait)
+		if err == nil {
+			_ = conn.Close()
+		} else if !errors.Is(err, syscall.ECONNREFUSED) {
+			return
+		}
+		mu.Lock()
+		live = append(live, hosts[i])
+		mu.Unlock()
+	})
+	return live
+}
+
+func openPorts(hosts []string) map[string][]int {
+	var mu sync.Mutex
+	out := make(map[string][]int, len(hosts))
+	inPool(len(hosts)*len(Ports), 32, func(i int) {
+		ip, port := hosts[i/len(Ports)], Ports[i%len(Ports)]
+		if TCPOpen(ip, port, scanWait) {
+			mu.Lock()
+			out[ip] = append(out[ip], port)
+			mu.Unlock()
+		}
+	})
 	for _, list := range out {
 		sort.Ints(list)
 	}
 	return out
 }
 
-func ScanNetwork(ctx context.Context) (Result, error) {
+func ScanNetwork() Result {
 	base, own, ok := PrivateSubnet()
 	if !ok {
-		return Result{Subnet: "", Devices: []Device{}}, nil
+		return Result{Subnet: "", Devices: []Device{}}
 	}
-	hosts := SubnetHosts(base, own)
+	// Only live devices get the full port check: thousands of connections at once
+	// choke slow Wi-Fi, and then no device answers in time.
 	var discovered []Device
-	var open map[string][]int
+	var hosts []string
 	var wg sync.WaitGroup
-	wg.Add(2)
-	go func() {
-		defer wg.Done()
-		discovered = WSDiscovery(3 * time.Second)
-	}()
-	go func() {
-		defer wg.Done()
-		open = TCPScan(hosts, Ports, 300*time.Millisecond, 256)
-	}()
-	done := make(chan struct{})
-	go func() {
-		wg.Wait()
-		close(done)
-	}()
-	select {
-	case <-done:
-	case <-ctx.Done():
-	}
+	wg.Go(func() { discovered = WSDiscovery(3 * time.Second) })
+	wg.Go(func() { hosts = LiveHosts(SubnetHosts(base, own), scanWait) })
+	wg.Wait()
 	byIP := map[string]Device{}
 	for _, d := range discovered {
 		byIP[d.IP] = d
+		if !slices.Contains(hosts, d.IP) {
+			hosts = append(hosts, d.IP)
+		}
 	}
+	open := openPorts(hosts)
 	for ip, ports := range open {
 		if d, exists := byIP[ip]; exists {
 			d.Ports = ports
@@ -280,6 +272,17 @@ func ScanNetwork(ctx context.Context) (Result, error) {
 			byIP[ip] = Device{IP: ip, Ports: ports}
 		}
 	}
+	// A V380 camera with RTSP or ONVIF works like any other camera. The rest must
+	// answer with an ID: other programs use this port too.
+	var maybeV380 []string
+	for ip, ports := range open {
+		if _, exists := byIP[ip]; !exists && slices.Contains(ports, v380.Port) {
+			maybeV380 = append(maybeV380, ip)
+		}
+	}
+	for ip, id := range v380.FindIDs(maybeV380, 3*time.Second) {
+		byIP[ip] = Device{IP: ip, Ports: open[ip], V380: id}
+	}
 	devices := make([]Device, 0, len(byIP))
 	for _, d := range byIP {
 		devices = append(devices, d)
@@ -287,7 +290,7 @@ func ScanNetwork(ctx context.Context) (Result, error) {
 	sort.Slice(devices, func(i, j int) bool {
 		return compareIP(devices[i].IP, devices[j].IP) < 0
 	})
-	return Result{Subnet: base + ".0/24", Devices: devices}, nil
+	return Result{Subnet: base + ".0/24", Devices: devices}
 }
 
 func compareIP(a, b string) int {

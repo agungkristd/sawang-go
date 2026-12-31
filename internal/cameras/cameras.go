@@ -19,6 +19,7 @@ import (
 	"sawang/internal/rtsp"
 	"sawang/internal/scan"
 	"sawang/internal/store"
+	"sawang/internal/v380"
 )
 
 type Error struct {
@@ -117,6 +118,21 @@ func (s *Service) detectOnvifMeta(target, user, pass string) *Resolved {
 	return nil
 }
 
+func resolveV380(v domain.CameraForm) (Resolved, error) {
+	id, ok := v380.ParseID(strings.TrimSpace(v.User))
+	if !ok {
+		if id, ok = v380.FindIDs([]string{v.IP}, 3*time.Second)[v.IP]; !ok {
+			return Resolved{}, errors.New("Isi nama pengguna dengan ID kamera V380.")
+		}
+	}
+	cam := v380.Camera{IP: v.IP, ID: id, Pass: v.Pass}
+	if err := v380.Probe(cam, 8*time.Second); err != nil {
+		return Resolved{}, errors.New(domain.StreamError(err.Error()))
+	}
+	ptz := true
+	return Resolved{URL: v380.URL(cam), Brand: "V380", PTZ: &ptz}, nil
+}
+
 func (s *Service) resolve(v domain.CameraForm) (Resolved, error) {
 	if v.Mode == "url" {
 		target := domain.WithCreds(v.URL, v.User, v.Pass)
@@ -144,6 +160,10 @@ func (s *Service) resolve(v domain.CameraForm) (Resolved, error) {
 		}
 		ptz := info.PTZ
 		return Resolved{URL: target, Brand: info.Brand, Model: info.Model, Xaddr: xaddr, Profile: info.Token, PTZ: &ptz}, nil
+	}
+	if v.Path == "" && (v.Vendor == "" || v.Vendor == "v380") &&
+		!scan.TCPOpen(v.IP, 554, 1500*time.Millisecond) && scan.TCPOpen(v.IP, v380.Port, 1500*time.Millisecond) {
+		return resolveV380(v)
 	}
 	if v.Path != "" {
 		target := domain.RtspURL(v, v.Path)
