@@ -41,21 +41,37 @@ func (s *Server) handleBrandingPublic(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusMethodNotAllowed, "Metode tidak didukung.")
 			return
 		}
-		s.serveBrandingImage(w, r)
+		s.serveBrandingImage(w, r, false)
+	case "/api/branding/logo":
+		if r.Method != http.MethodGet && r.Method != http.MethodHead {
+			writeError(w, http.StatusMethodNotAllowed, "Metode tidak didukung.")
+			return
+		}
+		s.serveBrandingImage(w, r, true)
 	default:
 		writeError(w, http.StatusNotFound, "Tidak ditemukan.")
 	}
 }
 
-func (s *Server) serveBrandingImage(w http.ResponseWriter, r *http.Request) {
-	file, contentType, version, ok := s.store.BrandingImage()
+func (s *Server) serveBrandingImage(w http.ResponseWriter, r *http.Request, logo bool) {
+	var file, contentType, version string
+	var ok bool
+	if logo {
+		file, contentType, version, ok = s.store.BrandingLogo()
+	} else {
+		file, contentType, version, ok = s.store.BrandingImage()
+	}
+	missing := "Belum ada gambar latar."
+	if logo {
+		missing = "Belum ada logo."
+	}
 	if !ok {
-		writeError(w, http.StatusNotFound, "Belum ada gambar latar.")
+		writeError(w, http.StatusNotFound, missing)
 		return
 	}
 	f, err := os.Open(file)
 	if err != nil {
-		writeError(w, http.StatusNotFound, "Belum ada gambar latar.")
+		writeError(w, http.StatusNotFound, missing)
 		return
 	}
 	defer f.Close()
@@ -68,10 +84,10 @@ func (s *Server) serveBrandingImage(w http.ResponseWriter, r *http.Request) {
 	}
 	st, err := f.Stat()
 	if err != nil {
-		writeError(w, http.StatusNotFound, "Belum ada gambar latar.")
+		writeError(w, http.StatusNotFound, missing)
 		return
 	}
-	http.ServeContent(w, r, "background", st.ModTime(), f)
+	http.ServeContent(w, r, "branding", st.ModTime(), f)
 }
 
 func (s *Server) handleBrandingWrite(w http.ResponseWriter, r *http.Request) {
@@ -143,16 +159,28 @@ func (s *Server) handleBrandingImageWrite(w http.ResponseWriter, r *http.Request
 			writeError(w, http.StatusUnsupportedMediaType, "Format gambar harus JPG, PNG, atau WebP.")
 			return
 		}
-		b, err := s.store.SaveBrandingImage(data, contentType)
+		logo := r.URL.Path == "/api/branding/logo"
+		var b domain.Branding
+		if logo {
+			b, err = s.store.SaveBrandingLogo(data, contentType)
+		} else {
+			b, err = s.store.SaveBrandingImage(data, contentType)
+		}
 		if err != nil {
-			writeError(w, http.StatusInternalServerError, "Gagal menyimpan gambar latar.")
+			writeError(w, http.StatusInternalServerError, "Gagal menyimpan gambar.")
 			return
 		}
 		writeJSON(w, http.StatusOK, b)
 	case http.MethodDelete:
-		b, err := s.store.DeleteBrandingImage()
+		var b domain.Branding
+		var err error
+		if r.URL.Path == "/api/branding/logo" {
+			b, err = s.store.DeleteBrandingLogo()
+		} else {
+			b, err = s.store.DeleteBrandingImage()
+		}
 		if err != nil {
-			writeError(w, http.StatusInternalServerError, "Gagal menghapus gambar latar.")
+			writeError(w, http.StatusInternalServerError, "Gagal menghapus gambar.")
 			return
 		}
 		writeJSON(w, http.StatusOK, b)

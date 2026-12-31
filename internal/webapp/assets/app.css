@@ -167,6 +167,7 @@
   .sidebar { width: 84px; flex: none; position: -webkit-sticky; position: sticky; top: 0; z-index: 40; display: flex; flex-direction: column; align-items: stretch; height: 100vh; height: 100dvh; padding: 16px 10px 14px; background: var(--surface); border-right: 1px solid var(--line); }
   .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
   .brand-mark { width: 26px; height: 26px; flex: none; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  img.brand-mark { fill: none; stroke: none; object-fit: contain; }
   .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
   .brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.1; }
   .brand-label { display: block; margin-top: 2px; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 10.5px; font-weight: 600; line-height: 1.15; }
@@ -261,12 +262,18 @@
      .grid > .cam.is-full { max-width: none; }
    }
 
-  .cam { background: var(--surface); border: 1px solid var(--glass-border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--glass-shadow); }
-  .cam.zoomed { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .cam { background: var(--surface); border: 0; border-radius: 28px; corner-shape: squircle; overflow: hidden; box-shadow: var(--glass-shadow); }
+  .cam.zoomed { box-shadow: 0 0 0 2px var(--accent); }
   .cam.is-full { display: flex; flex-direction: column; background: #000; border: 0; border-radius: 0; box-shadow: none; }
   .cam.in-page { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 200; }
   body.cam-full { overflow: hidden; }
-  .stage { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; touch-action: pan-y; }
+  .stage { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; touch-action: pan-y; border-radius: 28px 28px 0 0; corner-shape: squircle; }
+  /* A video often escapes the rounded clipping of a far ancestor because it is
+     drawn on its own layer, so the corner radius is repeated on the elements
+     themselves. corner-shape is a progressive enhancement: old browsers keep
+     the plain round corner. */
+  .stage video { border-radius: 28px 28px 0 0; corner-shape: squircle; }
+  .cam.is-full .stage, .cam.is-full .stage video, .cam.in-page .stage, .cam.in-page .stage video { border-radius: 0; }
   .cam.zoomed .stage { touch-action: none; }
   .cam.is-full .stage { flex: 1; aspect-ratio: auto; }
   .cam.mse.is-full { justify-content: center; align-items: center; }
@@ -315,7 +322,7 @@
   .msg .retry { min-height: 40px; padding: 0 18px; border-radius: 999px; border: 0; background: rgba(255, 255, 255, .92); color: #14161A; font-weight: 600; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, .3); }
   .msg .retry:hover { background: #fff; }
 
-  .cam-bar { position: relative; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--surface); }
+  .cam-bar { position: relative; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-top: 0; background: var(--surface); }
   .bar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
   .zoomctl { display: inline-flex; align-items: center; border: 1px solid var(--glass-border); border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); overflow: hidden; }
   .zoomctl button { width: 36px; height: 36px; border: 0; border-radius: 0; background: transparent; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -799,7 +806,7 @@
   .brand-preview { position: relative; flex: 1; overflow: hidden; min-height: 280px; border: 1px solid var(--line); border-radius: var(--radius-sm); background-color: var(--brand-preview-color, var(--paper)); background-image: var(--brand-preview-image, none); background-size: cover; background-position: center; background-repeat: no-repeat; }
   .brand-preview::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: var(--brand-scrim-image); pointer-events: none; }
   .brand-preview-mock { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; min-height: 280px; padding: 14px; }
-  .brand-preview-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 10px; }
+  .brand-preview-top { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; gap: 8px 10px; }
   .brand-preview-brand { display: inline-flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; max-width: 100%; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--glass-border); background: var(--glass-strong); box-shadow: var(--glass-shadow); }
   .brand-preview-brand .brand-mark { width: 22px; height: 22px; }
   .brand-preview-brand .brand-text { flex: 1; min-width: 0; }

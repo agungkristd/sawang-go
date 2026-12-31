@@ -13,6 +13,8 @@ type Branding struct {
 	BackgroundColor string `json:"backgroundColor"`
 	HasImage        bool   `json:"hasImage"`
 	ImageVersion    string `json:"imageVersion"`
+	HasLogo         bool   `json:"hasLogo"`
+	LogoVersion     string `json:"logoVersion"`
 }
 
 const (

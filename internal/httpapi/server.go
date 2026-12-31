@@ -350,7 +350,7 @@ func (s *Server) serveHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if (urlPath == "/api/branding" && r.Method == http.MethodGet) ||
-		(urlPath == "/api/branding/background" && (r.Method == http.MethodGet || r.Method == http.MethodHead)) {
+		((urlPath == "/api/branding/background" || urlPath == "/api/branding/logo") && (r.Method == http.MethodGet || r.Method == http.MethodHead)) {
 		s.handleBrandingPublic(w, r)
 		return
 	}
@@ -567,8 +567,8 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request, urlPath string
 		default:
 			writeError(w, 405, "Metode tidak didukung.")
 		}
-	case urlPath == "/api/branding" || urlPath == "/api/branding/background":
-		if urlPath == "/api/branding/background" {
+	case urlPath == "/api/branding" || urlPath == "/api/branding/background" || urlPath == "/api/branding/logo":
+		if urlPath == "/api/branding/background" || urlPath == "/api/branding/logo" {
 			s.handleBrandingImageWrite(w, r)
 		} else {
 			s.handleBrandingWrite(w, r)
