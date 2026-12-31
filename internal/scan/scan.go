@@ -19,7 +19,7 @@ import (
 	"sawang/internal/v380"
 )
 
-var Ports = []int{554, 80, 443, 8000, 2020, 8080, 8554, 8899, v380.Port}
+var Ports = []int{554, 80, 443, 8000, 2020, 8080, 8899, v380.Port}
 
 type Device struct {
 	IP      string `json:"ip"`
@@ -148,6 +148,14 @@ func probeMessage() string {
 <e:Body><d:Probe><d:Types>dn:NetworkVideoTransmitter</d:Types></d:Probe></e:Body></e:Envelope>`
 }
 
+// One probe can be lost on Wi-Fi, so repeat it until a camera answers. Once
+// answers arrive, a short quiet period is enough: waiting the full timeout for
+// every scan only makes the user wait.
+const (
+	discoveryRetry = 500 * time.Millisecond
+	discoveryQuiet = 400 * time.Millisecond
+)
+
 // WSDiscovery sends a multicast probe and collects responses until timeout.
 func WSDiscovery(timeout time.Duration) []Device {
 	if timeout <= 0 {
@@ -159,20 +167,51 @@ func WSDiscovery(timeout time.Duration) []Device {
 	}
 	defer conn.Close()
 	dst := &net.UDPAddr{IP: net.ParseIP("239.255.255.250"), Port: 3702}
-	_, _ = conn.WriteToUDP([]byte(probeMessage()), dst)
-	_ = conn.SetReadDeadline(time.Now().Add(timeout))
+	msg := []byte(probeMessage())
+	write := func() { _, _ = conn.WriteToUDP(msg, dst) }
+	write()
+	now := time.Now()
+	end := now.Add(timeout)
+	next := now.Add(discoveryRetry)
+	var last time.Time
 	byIP := map[string]Device{}
 	buf := make([]byte, 8192)
 	for {
+		now = time.Now()
+		if !now.Before(end) {
+			break
+		}
+		deadline := end
+		if !last.IsZero() {
+			if q := last.Add(discoveryQuiet); q.Before(deadline) {
+				deadline = q
+			}
+		}
+		if next.Before(deadline) {
+			deadline = next
+		}
+		if !deadline.After(now) {
+			if !last.IsZero() && !now.Before(last.Add(discoveryQuiet)) {
+				break
+			}
+			if !now.Before(next) {
+				write()
+				next = now.Add(discoveryRetry)
+				continue
+			}
+			break
+		}
+		_ = conn.SetReadDeadline(deadline)
 		n, addr, err := conn.ReadFromUDP(buf)
 		if err != nil {
-			break
+			continue
 		}
 		d := ParseDiscoveryResponse(string(buf[:n]), addr.IP.String())
 		if d != nil {
 			if _, exists := byIP[d.IP]; !exists {
 				byIP[d.IP] = *d
 			}
+			last = time.Now()
 		}
 	}
 	out := make([]Device, 0, len(byIP))
@@ -191,8 +230,9 @@ func TCPOpen(ip string, port int, timeout time.Duration) bool {
 	return true
 }
 
-// Slow Wi-Fi needs time to find a device and to repeat a lost packet.
-const scanWait = 2500 * time.Millisecond
+// Slow Wi-Fi needs time to find a device and to repeat a lost packet. One TCP
+// retransmit lands after a second, so this covers it without waiting long.
+const scanWait = 1200 * time.Millisecond
 
 // inPool runs fn for every index below n, with at most size at the same time.
 func inPool(n, size int, fn func(i int)) {
@@ -229,7 +269,9 @@ func LiveHosts(hosts []string, wait time.Duration) []string {
 func openPorts(hosts []string) map[string][]int {
 	var mu sync.Mutex
 	out := make(map[string][]int, len(hosts))
-	inPool(len(hosts)*len(Ports), 32, func(i int) {
+	// Only live hosts reach this point, so probing all their ports at once is a
+	// few dozen connections, not thousands.
+	inPool(len(hosts)*len(Ports), 256, func(i int) {
 		ip, port := hosts[i/len(Ports)], Ports[i%len(Ports)]
 		if TCPOpen(ip, port, scanWait) {
 			mu.Lock()
@@ -263,7 +305,14 @@ func ScanNetwork() Result {
 			hosts = append(hosts, d.IP)
 		}
 	}
+	// The V380 probe runs next to the port scan, not after it. It asks every live
+	// host: waiting for the port scan first would add seconds for no reason, and
+	// devices that are not V380 cameras just never answer. Only a host with the
+	// V380 port open is accepted at the end: other programs use this port too.
+	var ids map[string]uint32
+	wg.Go(func() { ids = v380.FindIDs(hosts, 2*time.Second) })
 	open := openPorts(hosts)
+	wg.Wait()
 	for ip, ports := range open {
 		if d, exists := byIP[ip]; exists {
 			d.Ports = ports
@@ -272,16 +321,11 @@ func ScanNetwork() Result {
 			byIP[ip] = Device{IP: ip, Ports: ports}
 		}
 	}
-	// A V380 camera with RTSP or ONVIF works like any other camera. The rest must
-	// answer with an ID: other programs use this port too.
-	var maybeV380 []string
-	for ip, ports := range open {
-		if _, exists := byIP[ip]; !exists && slices.Contains(ports, v380.Port) {
-			maybeV380 = append(maybeV380, ip)
+	// A V380 camera with RTSP or ONVIF works like any other camera.
+	for ip, id := range ids {
+		if _, exists := byIP[ip]; !exists && slices.Contains(open[ip], v380.Port) {
+			byIP[ip] = Device{IP: ip, Ports: open[ip], V380: id}
 		}
-	}
-	for ip, id := range v380.FindIDs(maybeV380, 3*time.Second) {
-		byIP[ip] = Device{IP: ip, Ports: open[ip], V380: id}
 	}
 	devices := make([]Device, 0, len(byIP))
 	for _, d := range byIP {

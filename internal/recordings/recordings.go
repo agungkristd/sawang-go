@@ -34,14 +34,18 @@ func (s *Service) UpdateSettings(raw any) (domain.RecordingSettings, error) {
 	if err != nil {
 		return cur, &Error{400, err.Error()}
 	}
-	if err := os.MkdirAll(next.Dir, 0o755); err != nil {
-		return cur, &Error{400, "Folder tidak bisa ditulis."}
+	// When recording is off the folder may be missing or read-only, so settings
+	// can still be saved (for example after the USB drive was unplugged).
+	if next.Enabled {
+		if err := os.MkdirAll(next.Dir, 0o755); err != nil {
+			return cur, &Error{400, "Folder tidak bisa ditulis."}
+		}
+		probe := filepath.Join(next.Dir, ".sawang-write-test")
+		if err := os.WriteFile(probe, nil, 0o644); err != nil {
+			return cur, &Error{400, "Folder tidak bisa ditulis."}
+		}
+		_ = os.Remove(probe)
 	}
-	probe := filepath.Join(next.Dir, ".sawang-write-test")
-	if err := os.WriteFile(probe, nil, 0o644); err != nil {
-		return cur, &Error{400, "Folder tidak bisa ditulis."}
-	}
-	_ = os.Remove(probe)
 	if err := s.st.SaveSettings(next); err != nil {
 		return cur, &Error{500, "Gagal menyimpan pengaturan."}
 	}

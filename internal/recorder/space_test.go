@@ -32,7 +32,7 @@ func newDrive(t *testing.T, free uint64) (*Service, string) {
 	if err := os.Mkdir(usb, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := st.SaveSettings(domain.RecordingSettings{Dir: usb, MaxDays: 7, MaxGB: 30, SegmentMinutes: 1, Cameras: []string{}}); err != nil {
+	if err := st.SaveSettings(domain.RecordingSettings{Enabled: true, Dir: usb, MaxDays: 7, MaxGB: 30, SegmentMinutes: 1, Cameras: []string{}}); err != nil {
 		t.Fatal(err)
 	}
 	orig := diskSpace

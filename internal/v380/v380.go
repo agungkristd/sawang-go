@@ -426,7 +426,9 @@ func parseSearchReply(text string) (id uint32, ok bool) {
 
 // FindIDs asks the devices at these addresses for their V380 camera ID. It maps
 // IP to ID. Each one is asked directly: broadcasts get lost on Wi-Fi when a
-// camera is busy.
+// camera is busy. Once a camera has answered, the probe stops after a short
+// quiet period instead of waiting for the full timeout. The quiet period is
+// twice the retry interval, so one more retry round always fits inside it.
 func FindIDs(ips []string, timeout time.Duration) map[string]uint32 {
 	found := map[string]uint32{}
 	if len(ips) == 0 {
@@ -438,22 +440,31 @@ func FindIDs(ips []string, timeout time.Duration) map[string]uint32 {
 		return found
 	}
 	defer conn.Close()
+	const retry = 400 * time.Millisecond
+	const quietAfter = 2 * retry
 	end := time.Now().Add(timeout)
+	quietEnd := end
 	buf := make([]byte, 1024)
-	for len(found) < len(ips) && time.Now().Before(end) {
+	now := time.Now
+	for len(found) < len(ips) && now().Before(end) && now().Before(quietEnd) {
 		for _, ip := range ips {
 			if _, ok := found[ip]; !ok {
 				_, _ = conn.WriteToUDP([]byte("NVDEVSEARCH^100"), &net.UDPAddr{IP: net.ParseIP(ip), Port: 10008})
 			}
 		}
-		_ = conn.SetReadDeadline(time.Now().Add(400 * time.Millisecond))
+		_ = conn.SetReadDeadline(time.Now().Add(retry))
 		for len(found) < len(ips) {
 			n, from, err := conn.ReadFromUDP(buf)
 			if err != nil {
 				break
 			}
 			if id, ok := parseSearchReply(string(buf[:n])); ok && slices.Contains(ips, from.IP.String()) {
-				found[from.IP.String()] = id
+				if _, dup := found[from.IP.String()]; !dup {
+					found[from.IP.String()] = id
+					if q := time.Now().Add(quietAfter); q.Before(quietEnd) {
+						quietEnd = q
+					}
+				}
 			}
 		}
 	}

@@ -99,6 +99,29 @@ func TestSettingsListAndFile(t *testing.T) {
 	}
 }
 
+func TestDisabledSettingsSaveWithoutFolder(t *testing.T) {
+	st, dir := testStore(t)
+	svc := New(st)
+	blocked := filepath.Join(dir, "blocked")
+	if err := os.WriteFile(blocked, []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	badDir := filepath.Join(blocked, "recordings")
+	if _, err := svc.UpdateSettings(map[string]any{"enabled": true, "dir": badDir}); err == nil || err.Error() != "Folder tidak bisa ditulis." {
+		t.Fatalf("enabled with bad folder = %v", err)
+	}
+	off, err := svc.UpdateSettings(map[string]any{"enabled": false, "dir": badDir})
+	if err != nil {
+		t.Fatalf("disabled settings should save without the folder: %v", err)
+	}
+	if off.Enabled || off.Dir != badDir {
+		t.Fatalf("disabled settings = %+v", off)
+	}
+	if got := svc.Settings(); got.Enabled || got.Dir != badDir {
+		t.Fatalf("persisted = %+v", got)
+	}
+}
+
 func TestDaysFollowTheViewersClock(t *testing.T) {
 	st, err := store.Open(t.TempDir())
 	if err != nil {

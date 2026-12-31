@@ -40,7 +40,7 @@ func TestSegmentWriterWritesPlayableMP4AndRow(t *testing.T) {
 	repo := configrepo.New(dir)
 	recDir := filepath.Join(dir, "recordings")
 	if err := st.SaveSettings(domain.RecordingSettings{
-		Dir: recDir, MaxDays: 7, MaxGB: 30, SegmentMinutes: 1, Cameras: []string{},
+		Enabled: true, Dir: recDir, MaxDays: 7, MaxGB: 30, SegmentMinutes: 1, Cameras: []string{},
 	}); err != nil {
 		t.Fatal(err)
 	}
@@ -124,7 +124,7 @@ func TestSegmentWriterNotifiesWhenSegmentCommitted(t *testing.T) {
 	defer st.Close()
 	repo := configrepo.New(dir)
 	if err := st.SaveSettings(domain.RecordingSettings{
-		Dir: filepath.Join(dir, "recordings"), MaxDays: 7, MaxGB: 30, SegmentMinutes: 1, Cameras: []string{},
+		Enabled: true, Dir: filepath.Join(dir, "recordings"), MaxDays: 7, MaxGB: 30, SegmentMinutes: 1, Cameras: []string{},
 	}); err != nil {
 		t.Fatal(err)
 	}
@@ -153,7 +153,7 @@ func TestSegmentWriterWritesFLACAudio(t *testing.T) {
 	defer st.Close()
 	repo := configrepo.New(dir)
 	if err := st.SaveSettings(domain.RecordingSettings{
-		Dir: filepath.Join(dir, "recordings"), MaxDays: 7, MaxGB: 30, SegmentMinutes: 1, Cameras: []string{},
+		Enabled: true, Dir: filepath.Join(dir, "recordings"), MaxDays: 7, MaxGB: 30, SegmentMinutes: 1, Cameras: []string{},
 	}); err != nil {
 		t.Fatal(err)
 	}

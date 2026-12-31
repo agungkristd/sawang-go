@@ -25,6 +25,7 @@ func main() {
 		log.Fatalf("sawang: %v", err)
 	}
 	defer srv.Close()
+	go srv.EnsureSubstreams()
 
 	httpSrv := &http.Server{
 		Addr:              fmt.Sprintf(":%d", cfg.Port),

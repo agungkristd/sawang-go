@@ -11,6 +11,7 @@ import (
 )
 
 type RecordingSettings struct {
+	Enabled        bool     `json:"enabled"`
 	Dir            string   `json:"dir"`
 	MaxDays        int      `json:"maxDays"`
 	MaxGB          int      `json:"maxGB"`
@@ -28,6 +29,7 @@ const (
 
 func DefaultSettings(dir string) RecordingSettings {
 	return RecordingSettings{
+		Enabled:        true,
 		Dir:            dir,
 		MaxDays:        DefaultMaxDays,
 		MaxGB:          DefaultMaxGB,
@@ -61,6 +63,14 @@ func ValidateSettings(input any, fallback RecordingSettings) (RecordingSettings,
 	if !ok || o == nil {
 		return RecordingSettings{}, fmt.Errorf("Data tidak valid.")
 	}
+	enabled := fallback.Enabled
+	if raw, ok := o["enabled"]; ok {
+		b, ok := raw.(bool)
+		if !ok {
+			return RecordingSettings{}, fmt.Errorf("Data tidak valid.")
+		}
+		enabled = b
+	}
 	dir := fallback.Dir
 	if s, ok := o["dir"].(string); ok {
 		dir = strings.TrimSpace(s)
@@ -68,32 +78,34 @@ func ValidateSettings(input any, fallback RecordingSettings) (RecordingSettings,
 	if dir == "" || !strings.HasPrefix(dir, "/") || strings.ContainsRune(dir, 0) {
 		return RecordingSettings{}, fmt.Errorf("Folder harus path absolut.")
 	}
+	// Zero turns a limit off: recordings are kept forever or grow past any size
+	// cap. The recorder still deletes the oldest when the disk itself is full.
 	maxDays := float64(fallback.MaxDays)
 	if raw, ok := o["maxDays"]; ok && raw != nil {
 		n, ok := toNumber(raw)
 		if !ok {
-			return RecordingSettings{}, fmt.Errorf("Umur simpan harus 1–365 hari.")
+			return RecordingSettings{}, fmt.Errorf("Umur simpan harus 0–365 hari.")
 		}
 		maxDays = n
 	} else if ok && raw == nil {
-		return RecordingSettings{}, fmt.Errorf("Umur simpan harus 1–365 hari.")
+		return RecordingSettings{}, fmt.Errorf("Umur simpan harus 0–365 hari.")
 	}
-	if math.IsNaN(maxDays) || math.IsInf(maxDays, 0) || maxDays < 1 || maxDays > 365 {
-		return RecordingSettings{}, fmt.Errorf("Umur simpan harus 1–365 hari.")
+	if math.IsNaN(maxDays) || math.IsInf(maxDays, 0) || maxDays < 0 || maxDays > 365 {
+		return RecordingSettings{}, fmt.Errorf("Umur simpan harus 0–365 hari.")
 	}
 	maxGB := float64(fallback.MaxGB)
 	if raw, ok := o["maxGB"]; ok {
 		if raw == nil {
-			return RecordingSettings{}, fmt.Errorf("Batas ukuran harus 1–10000 GB.")
+			return RecordingSettings{}, fmt.Errorf("Batas ukuran harus 0–10000 GB.")
 		}
 		n, ok := toNumber(raw)
 		if !ok {
-			return RecordingSettings{}, fmt.Errorf("Batas ukuran harus 1–10000 GB.")
+			return RecordingSettings{}, fmt.Errorf("Batas ukuran harus 0–10000 GB.")
 		}
 		maxGB = n
 	}
-	if math.IsNaN(maxGB) || math.IsInf(maxGB, 0) || maxGB < 1 || maxGB > 10000 {
-		return RecordingSettings{}, fmt.Errorf("Batas ukuran harus 1–10000 GB.")
+	if math.IsNaN(maxGB) || math.IsInf(maxGB, 0) || maxGB < 0 || maxGB > 10000 {
+		return RecordingSettings{}, fmt.Errorf("Batas ukuran harus 0–10000 GB.")
 	}
 	segmentMinutes := float64(fallback.SegmentMinutes)
 	if raw, ok := o["segmentMinutes"]; ok {
@@ -143,6 +155,7 @@ func ValidateSettings(input any, fallback RecordingSettings) (RecordingSettings,
 		}
 	}
 	return RecordingSettings{
+		Enabled:        enabled,
 		Dir:            dir,
 		MaxDays:        int(math.Round(maxDays)),
 		MaxGB:          int(math.Round(maxGB)),
@@ -199,23 +212,25 @@ func RetentionVictims(segments []SegmentMeta, nowMs int64, maxDays, maxGB int) [
 	out := make([]int64, 0)
 	var total int64
 	for _, s := range sorted {
-		if nowMs-s.StartedAt > maxAgeMs {
+		if maxDays > 0 && nowMs-s.StartedAt > maxAgeMs {
 			victims[s.ID] = true
 			out = append(out, s.ID)
 		} else {
 			total += s.Bytes
 		}
 	}
-	for _, s := range sorted {
-		if total <= maxBytes {
-			break
+	if maxGB > 0 {
+		for _, s := range sorted {
+			if total <= maxBytes {
+				break
+			}
+			if victims[s.ID] {
+				continue
+			}
+			victims[s.ID] = true
+			out = append(out, s.ID)
+			total -= s.Bytes
 		}
-		if victims[s.ID] {
-			continue
-		}
-		victims[s.ID] = true
-		out = append(out, s.ID)
-		total -= s.Bytes
 	}
 	return out
 }

@@ -94,6 +94,9 @@ func New(cfg config.Config) (*Server, error) {
 	}, nil
 }
 
+// EnsureSubstreams adds missing `<name>_sub` streams for saved cameras.
+func (s *Server) EnsureSubstreams() { s.cams.EnsureSubstreams() }
+
 func (s *Server) Close() error {
 	s.recorderStop()
 	s.streams.StopAll()
@@ -167,10 +170,10 @@ func secHeaders(w http.ResponseWriter) {
 	w.Header().Set("Referrer-Policy", "same-origin")
 }
 
-// resolveSrc mirrors resolveStreamSrc in the TS server: tunnel clients get the
-// low-bandwidth `<name>_sub` stream when both streams exist.
-func (s *Server) resolveSrc(tunnel bool, src string) string {
-	if !tunnel || src == "" || strings.HasPrefix(src, "__") || strings.HasSuffix(src, "_sub") {
+// resolveSrc mirrors resolveStreamSrc in the TS server: tunnel clients and
+// clients asking for low quality get the `<name>_sub` stream when both exist.
+func (s *Server) resolveSrc(tunnel, low bool, src string) string {
+	if (!tunnel && !low) || src == "" || strings.HasPrefix(src, "__") || strings.HasSuffix(src, "_sub") {
 		return src
 	}
 	if len(s.repo.Sources(src)) > 0 && len(s.repo.Sources(src+"_sub")) > 0 {
@@ -845,7 +848,8 @@ func envOr(key, fallback string) string {
 }
 
 func (s *Server) handleWS(w http.ResponseWriter, r *http.Request, tunnel bool) {
-	src := s.resolveSrc(tunnel, r.URL.Query().Get("src"))
+	low := r.URL.Query().Get("low") == "1"
+	src := s.resolveSrc(tunnel, low, r.URL.Query().Get("src"))
 	if !config.NameRE.MatchString(src) {
 		writeError(w, 400, "Nama kamera tidak valid.")
 		return
@@ -933,7 +937,8 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request, tunnel bool) {
 }
 
 func (s *Server) handleHLSPlaylist(w http.ResponseWriter, r *http.Request, tunnel bool) {
-	src := s.resolveSrc(tunnel, r.URL.Query().Get("src"))
+	low := r.URL.Query().Get("low") == "1"
+	src := s.resolveSrc(tunnel, low, r.URL.Query().Get("src"))
 	if !config.NameRE.MatchString(src) {
 		writeError(w, 400, "Nama kamera tidak valid.")
 		return
@@ -954,7 +959,7 @@ func (s *Server) handleHLSPlaylist(w http.ResponseWriter, r *http.Request, tunne
 }
 
 func (s *Server) handleHLSInit(w http.ResponseWriter, r *http.Request, tunnel bool) {
-	src := s.resolveSrc(tunnel, r.URL.Query().Get("src"))
+	src := s.resolveSrc(tunnel, false, r.URL.Query().Get("src"))
 	cs := s.getStream(src)
 	if cs == nil {
 		writeError(w, 404, "Kamera tidak ditemukan.")
@@ -971,7 +976,7 @@ func (s *Server) handleHLSInit(w http.ResponseWriter, r *http.Request, tunnel bo
 }
 
 func (s *Server) handleHLSSegment(w http.ResponseWriter, r *http.Request, tunnel bool) {
-	src := s.resolveSrc(tunnel, r.URL.Query().Get("src"))
+	src := s.resolveSrc(tunnel, false, r.URL.Query().Get("src"))
 	seq, err := strconv.ParseUint(r.URL.Query().Get("seq"), 10, 64)
 	if err != nil {
 		writeError(w, 400, "Nomor segmen tidak valid.")

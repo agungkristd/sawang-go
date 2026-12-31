@@ -35,7 +35,7 @@ After a factory reset, connect the STB to Wi-Fi, open ADB from its settings menu
 
 The script installs everything, reboots the STB, and checks that Sawang and the tunnel come back by themselves. It also enables the **Buka ADB** button. It needs three files that are not in git: `tmp/cf/cloudflared-stb-arm`, `tmp/tunnel-token` and `tmp/boot-apk/SawangBoot.apk`. Back up `tmp/boot-apk/` and the token.
 
-To record to a USB drive, open **Setelan > Rekaman** afterwards, choose **Ganti folder**, and pick the drive's shortcut.
+To record to a USB drive, open **Setelan > Rekaman** afterwards, choose **Ganti folder**, and pick the drive's shortcut. Turn **Rekam kamera** off to stop recording; while it is off, settings can be saved even when the drive is missing. On touch screens live video uses the camera's `<name>_sub` substream when present; **Setelan > Tampilan > Kualitas video live** can force high or low quality.
 
 ### Open ADB again
 

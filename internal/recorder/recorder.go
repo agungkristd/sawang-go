@@ -166,12 +166,14 @@ func (s *Service) Sync() {
 	}
 	settings := s.st.GetSettings()
 	want := map[string]bool{}
-	for name := range streams {
-		if !domain.IsCameraStream(name) {
-			continue
-		}
-		if settings.Cameras == nil || contains(settings.Cameras, name) {
-			want[name] = true
+	if settings.Enabled {
+		for name := range streams {
+			if !domain.IsCameraStream(name) {
+				continue
+			}
+			if settings.Cameras == nil || contains(settings.Cameras, name) {
+				want[name] = true
+			}
 		}
 	}
 	s.mu.Lock()

@@ -73,6 +73,27 @@ func randomPreviewName() string {
 
 var previewNameRE = regexp.MustCompile(`^__test_[a-z0-9]{8}$`)
 
+// EnsureSubstreams adds missing `<name>_sub` streams for saved cameras (older
+// installs lack them). Probes run one camera at a time in the background.
+func (s *Service) EnsureSubstreams() {
+	streams, _, err := s.cfg.Streams()
+	if err != nil {
+		return
+	}
+	for name, sources := range streams {
+		if !domain.IsCameraStream(name) || len(sources) == 0 || len(streams[name+"_sub"]) > 0 {
+			continue
+		}
+		sub, ok := domain.SubStreamURL(sources[0])
+		if !ok {
+			continue
+		}
+		if _, ok := s.probeMapped(sub); ok {
+			_ = s.cfg.PutStream(name+"_sub", sub)
+		}
+	}
+}
+
 func (s *Service) probeMapped(u string) (string, bool) {
 	err := s.Probe(u)
 	if err == nil {

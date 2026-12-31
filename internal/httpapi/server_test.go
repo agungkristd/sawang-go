@@ -65,7 +65,7 @@ streams:
 		t.Fatal(err)
 	} else {
 		_ = seed.SaveSettings(domain.RecordingSettings{
-			Dir: filepath.Join(dir, "recordings"), MaxDays: 7, MaxGB: 30, SegmentMinutes: 1, Cameras: []string{},
+			Enabled: true, Dir: filepath.Join(dir, "recordings"), MaxDays: 7, MaxGB: 30, SegmentMinutes: 1, Cameras: []string{},
 		})
 		_ = seed.Close()
 	}
@@ -514,22 +514,25 @@ func TestLoginLegacyHashAndRateLimit(t *testing.T) {
 
 func TestResolveSrcTunnelSubStream(t *testing.T) {
 	srv, _, _ := newTestServer(t)
-	if got := srv.resolveSrc(true, "teras"); got != "teras" {
+	if got := srv.resolveSrc(true, false, "teras"); got != "teras" {
 		t.Fatalf("no sub stream: %q", got)
 	}
 	if err := srv.repo.PutStream("teras_sub", "rtsp://admin:pass@192.168.110.169/Streaming/Channels/102"); err != nil {
 		t.Fatal(err)
 	}
-	if got := srv.resolveSrc(true, "teras"); got != "teras_sub" {
+	if got := srv.resolveSrc(true, false, "teras"); got != "teras_sub" {
 		t.Fatalf("tunnel sub = %q", got)
 	}
-	if got := srv.resolveSrc(false, "teras"); got != "teras" {
+	if got := srv.resolveSrc(false, false, "teras"); got != "teras" {
 		t.Fatalf("local must stay on main stream: %q", got)
 	}
-	if got := srv.resolveSrc(true, "teras_sub"); got != "teras_sub" {
+	if got := srv.resolveSrc(false, true, "teras"); got != "teras_sub" {
+		t.Fatalf("low quality = %q", got)
+	}
+	if got := srv.resolveSrc(true, true, "teras_sub"); got != "teras_sub" {
 		t.Fatalf("already sub: %q", got)
 	}
-	if got := srv.resolveSrc(true, "tidakada"); got != "tidakada" {
+	if got := srv.resolveSrc(true, false, "tidakada"); got != "tidakada" {
 		t.Fatalf("unknown camera: %q", got)
 	}
 }

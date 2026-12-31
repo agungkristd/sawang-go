@@ -11,8 +11,8 @@ func TestValidateSettings(t *testing.T) {
 	if _, err := ValidateSettings(map[string]any{"dir": "relative/path"}, def); err == nil || err.Error() != "Folder harus path absolut." {
 		t.Fatalf("relative dir = %v", err)
 	}
-	if _, err := ValidateSettings(map[string]any{"maxDays": 0.0}, def); err == nil {
-		t.Fatal("maxDays 0 accepted")
+	if _, err := ValidateSettings(map[string]any{"maxDays": -1.0}, def); err == nil {
+		t.Fatal("maxDays -1 accepted")
 	}
 	if _, err := ValidateSettings(map[string]any{"maxGB": 99999.0}, def); err == nil {
 		t.Fatal("maxGB 99999 accepted")
@@ -23,7 +23,7 @@ func TestValidateSettings(t *testing.T) {
 	if _, err := ValidateSettings(map[string]any{"segmentMinutes": 0.0}, def); err == nil || err.Error() != "Durasi rekaman harus 1–15 menit." {
 		t.Fatalf("segment 0 = %v", err)
 	}
-	if _, err := ValidateSettings(map[string]any{"maxDays": "abc"}, def); err == nil || err.Error() != "Umur simpan harus 1–365 hari." {
+	if _, err := ValidateSettings(map[string]any{"maxDays": "abc"}, def); err == nil || err.Error() != "Umur simpan harus 0–365 hari." {
 		t.Fatalf("nan days = %v", err)
 	}
 	got, err := ValidateSettings(map[string]any{
@@ -33,13 +33,20 @@ func TestValidateSettings(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := RecordingSettings{Dir: "/rec", MaxDays: 3, MaxGB: 10, SegmentMinutes: 5, Cameras: []string{"a", "b"}}
+	want := RecordingSettings{Enabled: true, Dir: "/rec", MaxDays: 3, MaxGB: 10, SegmentMinutes: 5, Cameras: []string{"a", "b"}}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %+v want %+v", got, want)
 	}
 	got, err = ValidateSettings(map[string]any{"cameras": nil}, def)
 	if err != nil || got.Cameras != nil {
 		t.Fatalf("null cameras: %v %+v", err, got)
+	}
+	if _, err := ValidateSettings(map[string]any{"enabled": "no"}, def); err == nil || err.Error() != "Data tidak valid." {
+		t.Fatalf("bad enabled = %v", err)
+	}
+	got, err = ValidateSettings(map[string]any{"enabled": false}, def)
+	if err != nil || got.Enabled {
+		t.Fatalf("enabled false: %v %+v", err, got)
 	}
 	got, err = ValidateSettings(map[string]any{}, def)
 	if err != nil || !reflect.DeepEqual(got, def) {
@@ -79,4 +86,9 @@ func TestRetentionVictims(t *testing.T) {
 	check(7, 100, []int64{1})
 	check(30, 3, []int64{1, 2})
 	check(30, 10, []int64{})
+	// Zero turns a limit off: the other one still applies on its own.
+	check(0, 10, []int64{})
+	check(0, 3, []int64{1, 2})
+	check(7, 0, []int64{1})
+	check(0, 0, []int64{})
 }

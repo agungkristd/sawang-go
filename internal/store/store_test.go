@@ -83,7 +83,7 @@ func TestSettingsRoundTripAndFallback(t *testing.T) {
 		t.Fatalf("defaults: got %+v want %+v", got, def)
 	}
 	want := domain.RecordingSettings{
-		Dir: "/data/recordings", MaxDays: 14, MaxGB: 5, SegmentMinutes: 7,
+		Enabled: true, Dir: "/data/recordings", MaxDays: 14, MaxGB: 5, SegmentMinutes: 7,
 		Cameras: []string{"teras", "tengah"},
 	}
 	if err := st.SaveSettings(want); err != nil {
@@ -92,7 +92,7 @@ func TestSettingsRoundTripAndFallback(t *testing.T) {
 	if got := st.GetSettings(); !reflect.DeepEqual(got, want) {
 		t.Fatalf("roundtrip: got %+v want %+v", got, want)
 	}
-	if err := st.SetSetting("record_max_days", "0"); err != nil {
+	if err := st.SetSetting("record_max_days", "-1"); err != nil {
 		t.Fatal(err)
 	}
 	if got := st.GetSettings(); !reflect.DeepEqual(got, def) {

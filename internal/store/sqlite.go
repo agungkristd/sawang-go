@@ -122,6 +122,9 @@ func (s *Store) GetSettings() domain.RecordingSettings {
 	if rows.Err() != nil {
 		return def
 	}
+	if v, ok := values["record_enabled"]; ok {
+		raw["enabled"] = v == "1"
+	}
 	if v, ok := values["record_dir"]; ok {
 		raw["dir"] = v
 	} else {
@@ -167,7 +170,12 @@ func (s *Store) SaveSettings(v domain.RecordingSettings) error {
 	}
 	defer tx.Rollback()
 	const q = "INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value"
+	enabled := "0"
+	if v.Enabled {
+		enabled = "1"
+	}
 	for _, kv := range [][2]string{
+		{"record_enabled", enabled},
 		{"record_dir", v.Dir},
 		{"record_max_days", strconv.Itoa(v.MaxDays)},
 		{"record_max_gb", strconv.Itoa(v.MaxGB)},
